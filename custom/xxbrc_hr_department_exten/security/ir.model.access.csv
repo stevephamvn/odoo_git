@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_department_decision_user,hr.department.decision.user,model_hr_department_decision,base.group_user,1,1,1,0
+access_hr_department_decision_manager,hr.department.decision.manager,model_hr_department_decision,hr.group_hr_manager,1,1,1,1
+access_hr_staffing_plan_user,hr.staffing.plan.user,model_hr_staffing_plan,base.group_user,1,1,1,0
+access_hr_staffing_plan_manager,hr.staffing.plan.manager,model_hr_staffing_plan,base.group_user,1,1,1,1
+access_hr_staffing_plan_line_user,hr.staffing.plan.line.user,model_hr_staffing_plan_line,base.group_user,1,1,1,0
+access_hr_staffing_plan_line_manager,hr.staffing.plan.line.manager,model_hr_staffing_plan_line,base.group_user,1,1,1,1
+access_hr_staffing_plan_import_wizard,hr.staffing.plan.import.wizard,model_hr_staffing_plan_import_wizard,base.group_user,1,1,1,1
+access_hr_staffing_plan_export_wizard,hr.staffing.plan.export.wizard,model_hr_staffing_plan_export_wizard,base.group_user,1,1,1,1

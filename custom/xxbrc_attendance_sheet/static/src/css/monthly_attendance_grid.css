@@ -1,0 +1,683 @@
+/* Monthly Attendance Grid Styles - Clean & Professional (Based on Template) */
+
+.o_monthly_attendance_grid {
+    padding: 15px;
+    background: #f8f9fa;
+    height: 100%;
+    overflow: auto;
+}
+
+.o_grid_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dee2e6;
+}
+
+.o_grid_title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.o_grid_controls button {
+    margin-left: 8px;
+}
+
+.o_grid_loading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 400px;
+    color: #6b7280;
+}
+
+/* Table Container */
+.o_grid_table_container {
+    background: #ffffff;
+    border-radius: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    overflow-x: auto;
+    overflow-y: auto;
+    padding: 0;
+    position: relative;
+    border: 1px solid #cbd5e0;
+}
+
+.o_attendance_grid_table {
+    width: max-content;
+    min-width: 100%;
+    margin-bottom: 0;
+    font-size: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* =========================================================
+   HEADER STYLES - Navy Blue như hình mẫu
+   ========================================================= */
+
+.o_attendance_grid_table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1e3a8a;
+    color: #ffffff;
+    border: 1px solid #1e40af;
+}
+
+.o_grid_header_row {
+    background: #1e3a8a;
+}
+
+.o_grid_cell_header {
+    padding: 10px 6px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    border: 1px solid #1e40af;
+    background: #1e3a8a;
+    color: #ffffff;
+    white-space: nowrap;
+    min-width: 40px;
+    z-index: 5 !important;
+}
+
+.o_grid_cell_day {
+    padding: 8px 4px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    border: 1px solid #1e40af;
+    background: #1e3a8a;
+    color: #ffffff;
+    min-width: 40px;
+}
+
+/* Chủ nhật & Thứ 7 - Màu vàng nhạt như hình mẫu */
+.o_grid_cell_day.weekend {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1e3a8a;
+    color: #ffffff;
+    border: 1px solid #1e40af;
+}
+
+.o_grid_cell_day.saturday {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1e3a8a;
+    color: #ffffff;
+    border: 1px solid #1e40af;
+}
+
+/* =========================================================
+   STICKY COLUMNS - STT, Số hiệu, Họ tên
+   ========================================================= */
+
+.sticky-col {
+    position: -webkit-sticky;
+    position: sticky;
+    background-color: #ffffff !important;
+    z-index: 100 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 2px solid #cbd5e0 !important;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.06) !important;
+    clip-path: inset(0 -10px 0 0);
+}
+
+/* Sticky ở THEAD - Navy blue */
+.o_attendance_grid_table thead .sticky-col {
+    background: #1e3a8a !important;
+    color: #ffffff !important;
+    z-index: 200 !important;
+    border: 1px solid #1e40af !important;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Cột STT */
+.o_attendance_grid_table th.sticky-col:nth-child(1),
+.o_attendance_grid_table td.sticky-col:nth-child(1) {
+    left: 0 !important;
+    min-width: 50px;
+    width: 50px;
+    max-width: 50px;
+    z-index: 103 !important;
+}
+
+/* Cột Số hiệu */
+.o_attendance_grid_table th.sticky-col:nth-child(2),
+.o_attendance_grid_table td.sticky-col:nth-child(2) {
+    left: 50px !important;
+    min-width: 80px;
+    width: auto;
+    max-width: 120px;
+    z-index: 102 !important;
+}
+
+/* Cột Họ tên */
+.o_attendance_grid_table th.sticky-col:nth-child(3),
+.o_attendance_grid_table td.sticky-col:nth-child(3) {
+    left: calc(50px + var(--mans-width, 100px)) !important;
+    min-width: 180px;
+    width: auto;
+    max-width: 250px;
+    z-index: 101 !important;
+}
+
+/* Header sticky cao hơn */
+.o_attendance_grid_table thead th.sticky-col:nth-child(1) {
+    z-index: 203 !important;
+}
+
+.o_attendance_grid_table thead th.sticky-col:nth-child(2) {
+    z-index: 202 !important;
+}
+
+.o_attendance_grid_table thead th.sticky-col:nth-child(3) {
+    z-index: 201 !important;
+}
+
+/* =========================================================
+   GRID ROWS & CELLS
+   ========================================================= */
+
+.o_grid_row {
+    transition: background-color 0.15s;
+}
+
+.o_grid_row:hover {
+    background-color: #f9fafb;
+}
+
+/* Ô ngày */
+.o_grid_cell {
+    padding: 6px 4px;
+    text-align: center;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    min-width: 38px;
+    max-width: 60px;
+    height: 36px;
+    vertical-align: middle;
+    background: #fff;
+    position: relative;
+    z-index: 1 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_grid_cell:hover {
+    background: #eff6ff !important;
+    border-color: #3b82f6;
+    z-index: 2;
+}
+
+.o_grid_cell_content {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Cell types - Clean colors */
+.cell-empty {
+    background-color: #ffffff;
+}
+
+.cell-work {
+    background: #d1f4e0;
+    color: #065f46;
+    font-weight: 500;
+    border-color: #a7f3d0;
+}
+
+.cell-leave {
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 500;
+    border-color: #bfdbfe;
+}
+
+.cell-unpaid {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 500;
+    border-color: #fecaca;
+}
+
+.cell-off {
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 500;
+    border-color: #d1d5db;
+}
+
+.o_grid_cell.weekend {
+    background: #fef3c7;
+    border-color: #fde68a;
+}
+
+/* Employee info columns */
+.o_grid_cell_number {
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #d1d5db;
+    padding: 8px 6px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_grid_cell_mans {
+    text-align: center;
+    border: 1px solid #d1d5db;
+    padding: 8px 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: #374151;
+    background: #ffffff;
+    font-weight: 500;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_grid_cell_name {
+    text-align: left;
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    background: #ffffff;
+    font-weight: 500;
+    font-size: 12px;
+    color: #1f2937;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_grid_cell_total {
+    text-align: center;
+    border: 1px solid #d1d5db;
+    padding: 8px 6px;
+    background: #f9fafb;
+    font-weight: 600;
+    min-width: 60px;
+    max-width: 80px;
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Total cells colors */
+.o_grid_cell_work {
+    background: #d1f4e0 !important;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+.o_grid_cell_leave {
+    background: #dbeafe !important;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+.o_grid_cell_unpaid {
+    background: #fee2e2 !important;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.o_grid_cell_percentage {
+    background: #fef3c7 !important;
+    color: #92400e;
+    font-weight: 600;
+    border-color: #fde68a;
+}
+
+.o_grid_cell_maternity {
+    background: #f7d6e6 !important;
+    color: #85144b;
+}
+
+.o_grid_cell_holiday {
+    background: #d1ecf1 !important;
+    color: #0c5460;
+}
+
+.o_grid_cell_bereavement {
+    background: #e2e3e5 !important;
+    color: #383d41;
+}
+
+.o_grid_cell_wedding {
+    background: #ffe5cc !important;
+    color: #cc5200;
+}
+
+/* Empty state */
+.o_grid_empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.o_grid_empty p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* =========================================================
+   MODALS & DROPDOWNS
+   ========================================================= */
+
+/* Employee Modal */
+.o_employee_modal_backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_employee_modal {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.o_modal_header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.o_modal_header h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.o_modal_header .btn-link {
+    padding: 0;
+    color: #6c757d;
+    font-size: 20px;
+}
+
+.o_modal_body {
+    padding: 20px;
+}
+
+.o_modal_body .form-group {
+    margin-bottom: 16px;
+}
+
+.o_modal_body .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.o_modal_body .form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.o_modal_body .form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.o_modal_footer {
+    padding: 16px 20px;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Context Menu */
+.o_context_menu {
+    position: fixed;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1060;
+    min-width: 180px;
+}
+
+.o_context_menu_item {
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.o_context_menu_item:hover {
+    background: #f8f9fa;
+}
+
+.o_context_menu_item.o_context_menu_danger {
+    color: #dc3545;
+}
+
+.o_context_menu_item.o_context_menu_danger:hover {
+    background: #fee;
+}
+
+.o_context_menu_item i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Attendance code dropdown */
+.o_attendance_code_dropdown {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 200px;
+    max-width: 250px;
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_attendance_code_dropdown.o_dropdown_upward {
+    flex-direction: column;
+}
+
+.o_dropdown_header {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dee2e6;
+    background: #f8f9fa;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.o_dropdown_content {
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+}
+
+.o_dropdown_item {
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.o_dropdown_item:hover {
+    background: #f0f0f0;
+}
+
+/* Highlight style for important items like "Chi tiết ngày công" */
+.o_dropdown_item.o_dropdown_highlight {
+    padding: 10px 12px;
+    font-weight: 500;
+}
+
+.o_dropdown_item.o_dropdown_highlight:hover {
+    background: #e6f3ff;
+    border-left-color: #0056b3 !important;
+}
+
+.o_dropdown_category {
+    padding: 12px 12px;
+    font-weight: 500;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.o_dropdown_category:last-child {
+    border-bottom: none;
+}
+
+.o_code_label {
+    font-weight: 600;
+    min-width: 40px;
+    font-family: monospace;
+}
+
+.o_code_name {
+    color: #666;
+}
+
+/* Edit mode styles */
+.o_grid_cell_editable {
+    cursor: pointer;
+    position: relative;
+}
+
+.o_grid_cell_editable:hover {
+    background-color: #e3f2fd !important;
+    box-shadow: inset 0 0 0 2px #2196f3;
+}
+
+.o_grid_cell_edit_icon {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 8px;
+    color: #999;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.o_grid_cell_editable:hover .o_grid_cell_edit_icon {
+    opacity: 1;
+}
+
+/* =========================================================
+   READONLY MODE STYLES - Khi bảng công đã duyệt
+   ========================================================= */
+
+.o_grid_cell_readonly {
+    cursor: not-allowed;
+    position: relative;
+}
+
+.o_grid_cell_readonly:hover {
+    background-color: #f1f5f9 !important;
+    box-shadow: none;
+}
+
+.o_grid_cell_readonly .o_grid_cell_edit_icon {
+    display: none !important;
+}
+
+/* Banner thông báo đã duyệt */
+.o_grid_approved_banner {
+    background: #dcfce7;
+    border: 1px solid #22c55e;
+    border-radius: 4px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    color: #166534;
+    font-weight: 500;
+}
+
+.o_grid_approved_banner i {
+    margin-right: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE & PRINT
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .o_attendance_grid_table {
+        font-size: 11px;
+    }
+
+    .o_grid_cell {
+        min-width: 32px;
+        height: 32px;
+    }
+}
+
+@media print {
+    .o_grid_header {
+        box-shadow: none;
+    }
+
+    .o_grid_controls {
+        display: none;
+    }
+
+    .o_attendance_grid_table {
+        font-size: 10px;
+    }
+
+    .o_attendance_code_dropdown {
+        display: none !important;
+    }
+
+    .o_grid_cell_edit_icon {
+        display: none !important;
+    }
+}

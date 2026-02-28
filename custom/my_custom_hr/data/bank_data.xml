@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Một số ngân hàng phổ biến tại Việt Nam -->
+        <record id="bank_vietcombank" model="res.bank">
+            <field name="name">Vietcombank</field>
+            <field name="bic">VCBVVNVX</field>
+        </record>
+
+        <record id="bank_vietinbank" model="res.bank">
+            <field name="name">VietinBank</field>
+            <field name="bic">ICBVVNVX</field>
+        </record>
+
+        <record id="bank_bidv" model="res.bank">
+            <field name="name">BIDV</field>
+            <field name="bic">BIDVVNVX</field>
+        </record>
+
+        <record id="bank_agribank" model="res.bank">
+            <field name="name">Agribank</field>
+            <field name="bic">VBAAVNVX</field>
+        </record>
+
+        <record id="bank_techcombank" model="res.bank">
+            <field name="name">Techcombank</field>
+            <field name="bic">VTCBVNVX</field>
+        </record>
+    </data>
+</odoo>

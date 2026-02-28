@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form view cho wizard -->
+        <record id="view_unpost_confirm_wizard_form" model="ir.ui.view">
+            <field name="name">unpost.confirm.wizard.form</field>
+            <field name="model">unpost.confirm.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Xác nhận Unpost">
+                    <sheet>
+                        <group>
+                            <field name="invoice_id" invisible="1"/>
+                            <field name="message" nolabel="1" 
+                                   widget="text" 
+                                   style="font-size: 14px; font-weight: bold;"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button string="Xác nhận" 
+                                name="action_confirm_unpost" 
+                                type="object" 
+                                class="btn-primary"/>
+                        <button string="Hủy" 
+                                name="action_cancel" 
+                                type="object" 
+                                class="btn btn-warning"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

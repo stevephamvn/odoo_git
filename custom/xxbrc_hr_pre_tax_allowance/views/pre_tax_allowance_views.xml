@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form View -->
+        <record id="pre_tax_allowance_form_view" model="ir.ui.view">
+            <field name="name">pre.tax.allowance.form</field>
+            <field name="model">pre.tax.allowance</field>
+            <field name="arch" type="xml">
+                <form string="Lương thu trước thuê bao">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="VD: Cấu hình Q1 2025"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <group string="⏰ Thời gian hiệu lực" class="alert alert-info" style="background-color: #e3f2fd; border: 2px solid #2196f3; padding: 10px; border-radius: 5px;">
+                                    <label for="date_from" string="Từ ngày" style="font-weight: bold; color: #1976d2;"/>
+                                    <div class="o_row">
+                                        <field name="date_from" class="oe_inline" required="1" style="font-weight: bold; font-size: 15px; color: #1565c0;"/>
+                                        <span class="oe_inline" style="font-weight: bold; font-size: 16px; color: #1976d2;"> → </span>
+                                        <field name="date_to" class="oe_inline" required="1" style="font-weight: bold; font-size: 15px; color: #1565c0;"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </group>
+                        
+                        <group string="Lương thu trước thuê bao">
+                            <field name="currency_id" invisible="1"/>
+                            <group>
+                                <field name="thc" widget="monetary"/>
+                                <field name="internet" widget="monetary"/>
+                                <field name="digital_service" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="total" widget="monetary" 
+                                       class="oe_subtotal_footer_separator" 
+                                       readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- List/Tree View -->
+        <record id="pre_tax_allowance_tree_view" model="ir.ui.view">
+            <field name="name">pre.tax.allowance.tree</field>
+            <field name="model">pre.tax.allowance</field>
+            <field name="arch" type="xml">
+                <list string="Lương thu trước thuê bao" default_order="date_from desc">
+                    <field name="name"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="thc" widget="monetary"/>
+                    <field name="internet" widget="monetary"/>
+                    <field name="digital_service" widget="monetary"/>
+                    <field name="total" widget="monetary" sum="Tổng"/>
+                    <field name="active" widget="boolean_toggle" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="pre_tax_allowance_search_view" model="ir.ui.view">
+            <field name="name">pre.tax.allowance.search</field>
+            <field name="model">pre.tax.allowance</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm Lương thu trước thuê bao">
+                    <field name="name"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    
+                    <filter string="Đang áp dụng" name="active_configs" 
+                            domain="[('active', '=', True), ('date_from', '&lt;=', context_today()), ('date_to', '&gt;=', context_today())]"/>
+                    
+                    <filter string="Sắp áp dụng" name="future_configs" 
+                            domain="[('active', '=', True), ('date_from', '&gt;', context_today())]"/>
+                    
+                    <filter string="Đã hết hạn" name="expired_configs" 
+                            domain="[('date_to', '&lt;', context_today())]"/>
+                    
+                    <separator/>
+                    
+                    <filter string="Kích hoạt" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Không kích hoạt" name="inactive" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+                        <filter string="Trạng thái" name="group_active" context="{'group_by': 'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="pre_tax_allowance_action" model="ir.actions.act_window">
+            <field name="name">Lương thu trước thuê bao</field>
+            <field name="res_model">pre.tax.allowance</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active_configs': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Chưa có cấu hình lương thu trước thuê bao nào.
+                </p>
+                <p>
+                    Nhấn "Tạo mới" để thêm cấu hình với khoảng thời gian áp dụng.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu trong Bảng lương -->
+        <menuitem
+            id="menu_pre_tax_allowance"
+            name="Lương thu trước thuê bao"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            action="pre_tax_allowance_action"
+            sequence="101"/>
+
+    </data>
+</odoo>

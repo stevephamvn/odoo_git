@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_partner_bank_form_inherit_branch_name" model="ir.ui.view">
+    <field name="name">res.partner.bank.form.inherit.branch.name</field>
+    <field name="model">res.partner.bank</field>
+
+    <!-- KẾ THỪA ĐÚNG VIEW ĐANG ACTIVE -->
+    <field name="inherit_id" ref="account.view_partner_bank_form_inherit_account"/>
+
+    <!-- Ưu tiên cao hơn -->
+    <field name="priority" eval="50"/>
+
+    <field name="arch" type="xml">
+
+      <!-- Chèn Chi nhánh ngay sau Ngân hàng -->
+      <xpath expr="//field[@name='bank_id']" position="after">
+        <field name="branch_name" string="Chi nhánh"/>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

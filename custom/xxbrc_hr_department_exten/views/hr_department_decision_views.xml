@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view for Department Decisions -->
+    <record id="view_hr_department_decision_list" model="ir.ui.view">
+        <field name="name">hr.department.decision.list</field>
+        <field name="model">hr.department.decision</field>
+        <field name="arch" type="xml">
+            <list string="Quyết định phòng ban" decoration-muted="status == 'inactive'">
+                <field name="decision_type" string="Loại quyết định"/>
+                <field name="decision_number" string="Số quyết định"/>
+                <field name="name" string="Tên quyết định"/>
+                <field name="department_id" string="Phòng ban"/>
+                <field name="decision_date" string="Ngày ký"/>
+                <field name="effective_date" string="Ngày hiệu lực"/>
+                <button type="object" name="action_download_attachment" 
+                        string="Tải file"
+                        icon="fa-download" 
+                        title="Tải file quyết định"
+                        class="btn-link"
+                        invisible="not attachment_ids"/>
+                <field name="attachment_ids" column_invisible="1"/>
+                <field name="status" string="Trạng thái" widget="badge" 
+                       decoration-success="status == 'active'"
+                       decoration-danger="status == 'inactive'"/>
+                
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view for Department Decisions -->
+    <record id="view_hr_department_decision_form" model="ir.ui.view">
+        <field name="name">hr.department.decision.form</field>
+        <field name="model">hr.department.decision</field>
+        <field name="arch" type="xml">
+            <form string="Quyết định phòng ban">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" 
+                                class="oe_stat_button" icon="fa-check-circle"
+                                invisible="status != 'active'">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Hiệu lực</span>
+                            </div>
+                        </button>
+                        <button name="toggle_active" type="object" 
+                                class="oe_stat_button" icon="fa-times-circle"
+                                invisible="status != 'inactive'">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Hết hiệu lực</span>
+                            </div>
+                        </button>
+                        <button name="action_download_attachment" type="object" 
+                                class="oe_stat_button" icon="fa-download"
+                                invisible="not attachment_ids"
+                                title="Tải file quyết định">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Tải file</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group name="basic_info">
+                            <field name="department_id" options="{'no_create': True}"/>
+                            <field name="decision_type"/>
+                            <field name="decision_number"/>
+                            <field name="name"/>
+                        </group>
+                        <group name="dates_status">
+                            <field name="decision_date"/>
+                            <field name="effective_date"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                    <group name="description">
+                        <field name="description" nolabel="1" placeholder="Mô tả chi tiết nội dung quyết định..."/>
+                    </group>
+                    <group name="attachments">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view for Department Decisions -->
+    <record id="view_hr_department_decision_search" model="ir.ui.view">
+        <field name="name">hr.department.decision.search</field>
+        <field name="model">hr.department.decision</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm quyết định">
+                <field name="name" string="Tên quyết định"/>
+                <field name="decision_number" string="Số quyết định"/>
+                <field name="department_id" string="Phòng ban"/>
+                <filter string="Hiệu lực" name="filter_active" 
+                        domain="[('status', '=', 'active')]"/>
+                <filter string="Hết hiệu lực" name="filter_inactive" 
+                        domain="[('status', '=', 'inactive')]"/>
+                <separator/>
+                <filter string="Quyết định Chức năng, nhiệm vụ" name="filter_function"
+                        domain="[('decision_type', '=', 'function')]"/>
+                <filter string="Quyết định thành lập" name="filter_establishment"
+                        domain="[('decision_type', '=', 'establishment')]"/>
+                <filter string="Quyết định sát nhập" name="filter_merger"
+                        domain="[('decision_type', '=', 'merger')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Phòng ban" name="group_department" 
+                            context="{'group_by': 'department_id'}"/>
+                    <filter string="Loại quyết định" name="group_type" 
+                            context="{'group_by': 'decision_type'}"/>
+                    <filter string="Trạng thái" name="group_status" 
+                            context="{'group_by': 'status'}"/>
+                    <filter string="Tháng ký" name="group_decision_month" 
+                            context="{'group_by': 'decision_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action to open Department Decisions -->
+    <record id="action_hr_department_decision" model="ir.actions.act_window">
+        <field name="name">Quyết định phòng ban</field>
+        <field name="res_model">hr.department.decision</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo quyết định mới cho phòng ban
+            </p>
+            <p>
+                Quản lý các quyết định liên quan đến phòng ban như quyết định thành lập, 
+                quyết định chức năng nhiệm vụ, quyết định sát nhập, v.v.
+            </p>
+        </field>
+    </record>
+
+    <!-- Ẩn menu Phòng ban cũ từ module HR gốc -->
+    <record id="hr.menu_hr_department_kanban" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+
+    <!-- Menu cha "Phòng ban" - không có action, chỉ là folder -->
+    <menuitem id="menu_hr_department_root"
+              name="Phòng ban"
+              parent="hr.menu_hr_root"
+              sequence="5"/>
+    
+    <!-- Submenu 1: Danh sách Phòng ban -->
+    <menuitem id="menu_hr_department_list"
+              name="Phòng ban"
+              parent="menu_hr_department_root"
+              action="hr.hr_department_kanban_action"
+              sequence="10"/>
+    
+    <!-- Submenu 2: Quyết định phòng ban -->
+    <menuitem id="menu_hr_department_decision"
+              name="Quyết định phòng ban"
+              parent="menu_hr_department_root"
+              action="action_hr_department_decision"
+              sequence="20"/>
+</odoo>

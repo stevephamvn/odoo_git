@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hr_payroll_quick_access.Dashboard" owl="1">
+        <div class="o_hrqa_page">
+            <div class="o_hrqa_header">
+                <div class="o_hrqa_header__inner">
+                    <div>
+                        <div class="o_hrqa_title">Trung tâm Nhân sự</div>
+                        <div class="o_hrqa_subtitle">Truy cập nhanh các ứng dụng và nghiệp vụ quan trọng</div>
+                    </div>
+                    <div class="o_hrqa_search">
+                        <i class="fa fa-search o_hrqa_search__icon"/>
+                        <input type="text"
+                               class="o_hrqa_search__input"
+                               placeholder="Tìm nhanh: nhân viên, hợp đồng, báo cáo..."
+                               t-on-input="onSearchInput"
+                               t-att-value="state.query"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_hrqa_content">
+                <t t-if="state.loading">
+                    <div class="o_hrqa_loading">
+                        <i class="fa fa-spinner fa-spin fa-2x"/>
+                        <div>Đang tải...</div>
+                    </div>
+                </t>
+
+                <t t-elif="sections.length">
+                    <t t-foreach="sections" t-as="section" t-key="section.key">
+                        <div class="o_hrqa_section">
+                            <div class="o_hrqa_section__title">
+                                <span t-esc="section.title"/>
+                                <span class="o_hrqa_section__count" t-esc="section.cards.length"/>
+                            </div>
+
+                            <div class="o_hrqa_grid">
+                                <t t-foreach="section.cards" t-as="card" t-key="card.key">
+                                    <button type="button"
+                                            class="o_hrqa_card"
+                                            t-att-class="'o_hrqa_card--' + card.color"
+                                            t-att-data-card-key="card.key"
+                                            t-on-click="onCardClick">
+                                        <div class="o_hrqa_card__icon">
+                                            <i t-att-class="'fa ' + card.icon"/>
+                                        </div>
+                                        <div class="o_hrqa_card__body">
+                                            <div class="o_hrqa_card__title" t-esc="card.title"/>
+                                            <div class="o_hrqa_card__subtitle" t-esc="card.subtitle"/>
+                                        </div>
+                                        <div class="o_hrqa_card__chev">
+                                            <i class="fa fa-arrow-right"/>
+                                        </div>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+
+                <t t-else="">
+                    <div class="o_hrqa_empty">
+                        <div class="o_hrqa_empty__title">Không có kết quả</div>
+                        <div class="o_hrqa_empty__hint">Thử từ khóa khác hoặc cấu hình thêm cards.</div>
+                    </div>
+                </t>
+
+                <div class="o_hrqa_footer">
+                    <div class="o_hrqa_footer__note">
+                        <i class="fa fa-info-circle"/>
+                        <span>Quản lý cards: </span>
+                        <button type="button" class="o_hrqa_footer__link btn btn-link p-0" t-on-click="onConfigClick">Cấu hình Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

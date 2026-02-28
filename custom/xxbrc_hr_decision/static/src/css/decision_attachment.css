@@ -1,0 +1,45 @@
+/* Odoo 18 - many2many_binary: chỉ hiện icon cho file đính kèm */
+
+
+/* xếp nhiều icon trên 1 hàng */
+.o_qd_signed_files_icon .o_attachments {
+    display: inline-flex !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+}
+
+/* bỏ style card/khung */
+.o_qd_signed_files_icon .o_attachment.o_attachment_many2many {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Ẩn tên file + dòng ext (pdf) */
+.o_qd_signed_files_icon .o_attachment_wrap .caption,
+.o_qd_signed_files_icon .o_attachment_wrap .caption.small {
+    display: none !important;
+}
+
+/* (Tuỳ chọn) Ẩn dấu tick đã upload */
+.o_qd_signed_files_icon .o_attachment_uploaded {
+    display: none !important;
+}
+
+/* Giữ icon và làm nó gọn đẹp */
+.o_qd_signed_files_icon .o_image_box {
+    float: none !important;
+    /* tránh float làm lệch layout */
+    margin: 0 !important;
+}
+
+/* Icon file (PDF) */
+.o_qd_signed_files_icon .o_image_box .o_image {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 2px;
+    cursor: pointer;
+}

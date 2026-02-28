@@ -1,0 +1,246 @@
+/* ===== FUEL ALLOWANCE MODULE - CALIBRI FONT ===== */
+
+/* Global Font Override */
+.o_web_client {
+    --fuel-font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Apply Calibri to all fuel allowance elements */
+.o_form_view[data-view-type="form"],
+.o_list_view,
+.o_fuel_code,
+.o_fuel_period,
+.o_fuel_summary,
+.o_field_total_amount,
+.o_field_households {
+    font-family: var(--fuel-font-family);
+}
+
+/* Form View - Title & Code */
+.o_fuel_code {
+    color: var(--o-gray-900);
+    font-size: 2.2em;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    font-family: var(--fuel-font-family);
+}
+
+/* Form View - Period Display */
+.o_fuel_period {
+    background: var(--o-gray-100);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--o-primary);
+    font-family: var(--fuel-font-family);
+}
+
+.o_fuel_period .o_field_widget {
+    font-size: 1.2em;
+    font-weight: 500;
+    font-family: var(--fuel-font-family);
+}
+
+/* Form View - Summary Group */
+.o_fuel_summary {
+    background: linear-gradient(135deg, var(--o-primary-lighter) 0%, var(--o-gray-50) 100%);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--o-gray-200);
+    font-family: var(--fuel-font-family);
+}
+
+.o_fuel_summary .o_td_label {
+    font-weight: 500;
+    color: var(--o-gray-700);
+    font-size: 0.95em;
+    font-family: var(--fuel-font-family);
+}
+
+/* Households Fields */
+.o_field_households {
+    font-size: 1.15em;
+    font-weight: 500;
+    color: var(--o-info-dark);
+    font-family: var(--fuel-font-family);
+}
+
+/* Total Amount - Primary Highlight */
+.o_field_total_amount {
+    font-size: 1.9em !important;
+    font-weight: 700 !important;
+    color: var(--o-success-dark) !important;
+    background: var(--o-success-lighter);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 4px solid var(--o-success);
+    margin-top: 10px;
+    font-family: var(--fuel-font-family) !important;
+}
+
+/* Notebook Styling */
+.o_notebook {
+    margin-top: 20px;
+    border: 1px solid var(--o-gray-200);
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.o_notebook .nav-link {
+    font-weight: 500;
+    padding: 12px 20px;
+    font-family: var(--fuel-font-family);
+}
+
+.o_notebook .nav-link.active {
+    color: var(--o-primary);
+    border-bottom: 2px solid var(--o-primary);
+}
+
+/* List View - Employee Code - Keep Monospace */
+.o_list_view .o_field_widget[name="x_manhanvien"] {
+    font-family: 'Courier New', 'Consolas', monospace;
+    background: var(--o-gray-100);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--o-purple);
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+/* List View - All other fields use Calibri */
+.o_list_view .o_data_cell {
+    font-family: var(--fuel-font-family);
+}
+
+/* List View - Total Amount Column */
+.o_list_view .o_data_cell[name="total_amount"] {
+    font-weight: 700;
+    color: var(--o-success-dark);
+    font-family: var(--fuel-font-family);
+}
+
+.o_list_view .o_list_number[name="total_amount"] {
+    font-size: 1.05em;
+    font-family: var(--fuel-font-family);
+}
+
+/* List View - Footer Totals */
+.o_list_view tfoot .o_list_number {
+    font-weight: 700;
+    background: var(--o-gray-50);
+    padding: 8px;
+    border-radius: 4px;
+    font-family: var(--fuel-font-family);
+}
+
+.o_list_view tfoot .o_list_number[name="total_amount"] {
+    font-size: 1.3em;
+    color: var(--o-success-dark);
+    background: linear-gradient(135deg, var(--o-success-lighter) 0%, var(--o-gray-50) 100%);
+    border: 1px solid var(--o-success-light);
+    font-family: var(--fuel-font-family);
+}
+
+/* Main List View - Name Column */
+.o_list_view .o_data_cell[name="name"] {
+    font-family: var(--fuel-font-family);
+    font-weight: 600;
+}
+
+/* Button Box - Import/Export Buttons */
+.oe_stat_button[icon="fa-file-excel-o"],
+.oe_stat_button[icon="fa-download"] {
+    transition: all 0.2s ease;
+    font-family: var(--fuel-font-family);
+}
+
+.oe_stat_button[icon="fa-file-excel-o"]:hover {
+    background: var(--o-success-lighter);
+}
+
+.oe_stat_button[icon="fa-download"]:hover {
+    background: var(--o-info-lighter);
+}
+
+/* State Badge Enhancements */
+.o_field_badge[name="state"] .badge {
+    padding: 6px 12px;
+    font-weight: 500;
+    font-size: 0.85em;
+    font-family: var(--fuel-font-family);
+}
+
+/* Ribbon Widget */
+.o_web_ribbon {
+    font-weight: 600;
+    font-size: 0.9em;
+    font-family: var(--fuel-font-family);
+}
+
+/* Handle Widget */
+.o_row_handle {
+    cursor: move;
+    color: var(--o-gray-400);
+}
+
+.o_row_handle:hover {
+    color: var(--o-primary);
+}
+
+/* Percentage Widget */
+.o_field_percentage {
+    color: var(--o-info);
+    font-weight: 500;
+    font-family: var(--fuel-font-family);
+}
+
+/* Monetary Fields - Use Calibri for better readability */
+.o_list_view .o_field_monetary {
+    font-family: var(--fuel-font-family);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Empty State Enhancement */
+.o_view_nocontent_smiling_face {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.o_nocontent_help p {
+    font-size: 1.1em;
+    color: var(--o-gray-600);
+    line-height: 1.6;
+    font-family: var(--fuel-font-family);
+}
+
+/* Table Headers */
+.o_list_view thead th {
+    font-family: var(--fuel-font-family);
+    font-weight: 600;
+}
+
+/* Form Labels */
+.o_form_label {
+    font-family: var(--fuel-font-family);
+}
+
+/* Search Panel */
+.o_search_panel {
+    font-family: var(--fuel-font-family);
+}
+
+/* Control Panel */
+.o_control_panel {
+    font-family: var(--fuel-font-family);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .o_field_total_amount {
+        font-size: 1.4em !important;
+    }
+    
+    .o_fuel_period .o_field_widget {
+        font-size: 1em;
+    }
+}

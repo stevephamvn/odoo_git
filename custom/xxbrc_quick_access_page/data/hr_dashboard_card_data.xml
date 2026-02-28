@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ========================================== -->
+        <!-- DEFAULT CARDS - NHÂN SỰ -->
+        <!-- ========================================== -->
+        <record id="card_employees" model="hr.dashboard.card">
+            <field name="name">Nhân viên</field>
+            <field name="subtitle">Hồ sơ nhân viên</field>
+            <field name="icon">fa-id-card</field>
+            <field name="color">indigo</field>
+            <field name="url">/odoo/employees</field>
+            <field name="section">hr</field>
+            <field name="sequence">1</field>
+            <field name="tags">employee, hr, nhân sự, nhân viên</field>
+        </record>
+
+        <record id="card_contracts" model="hr.dashboard.card">
+            <field name="name">Hợp đồng</field>
+            <field name="subtitle">Hợp đồng lao động</field>
+            <field name="icon">fa-file-text-o</field>
+            <field name="color">amber</field>
+            <field name="url">/odoo/hr.contract</field>
+            <field name="section">hr</field>
+            <field name="sequence">2</field>
+            <field name="tags">contract, hr, hợp đồng</field>
+        </record>
+
+        <record id="card_attendance" model="hr.dashboard.card">
+            <field name="name">Chấm công</field>
+            <field name="subtitle">Quản lý chấm công</field>
+            <field name="icon">fa-calendar</field>
+            <field name="color">teal</field>
+            <field name="url">/odoo/attendances</field>
+            <field name="section">hr</field>
+            <field name="sequence">3</field>
+            <field name="tags">attendance, chấm công, hr</field>
+        </record>
+
+        <record id="card_leaves" model="hr.dashboard.card">
+            <field name="name">Ngày nghỉ</field>
+            <field name="subtitle">Quản lý ngày nghỉ</field>
+            <field name="icon">fa-calendar-minus-o</field>
+            <field name="color">emerald</field>
+            <field name="url">/odoo/time-off</field>
+            <field name="section">hr</field>
+            <field name="sequence">4</field>
+            <field name="tags">leave, nghỉ phép, hr, ngày nghỉ</field>
+        </record>
+
+        <record id="card_rewards" model="hr.dashboard.card">
+            <field name="name">Khen thưởng, kỷ luật</field>
+            <field name="subtitle">Quản lý khen thưởng/kỷ luật</field>
+            <field name="icon">fa-trophy</field>
+            <field name="color">rose</field>
+            <field name="url">/odoo/hr.announcement</field>
+            <field name="section">hr</field>
+            <field name="sequence">5</field>
+            <field name="tags">reward, khen thưởng, kỷ luật, hr</field>
+        </record>
+
+        <record id="card_hr_decisions" model="hr.dashboard.card">
+            <field name="name">Quản lý quyết định</field>
+            <field name="subtitle">Quyết định nhân sự</field>
+            <field name="icon">fa-file-pdf-o</field>
+            <field name="color">violet</field>
+            <field name="url">/odoo/hr.decision</field>
+            <field name="section">hr</field>
+            <field name="sequence">6</field>
+            <field name="tags">decision, quyết định, hr</field>
+        </record>
+
+        <record id="card_resignation" model="hr.dashboard.card">
+            <field name="name">Nghỉ việc</field>
+            <field name="subtitle">Quản lý nghỉ việc</field>
+            <field name="icon">fa-user-times</field>
+            <field name="color">red</field>
+            <field name="url">/odoo/hr.resignation</field>
+            <field name="section">hr</field>
+            <field name="sequence">7</field>
+            <field name="tags">resignation, nghỉ việc, hr</field>
+        </record>
+
+        <record id="card_departments" model="hr.dashboard.card">
+            <field name="name">Phòng/Ban</field>
+            <field name="subtitle">Cơ cấu tổ chức</field>
+            <field name="icon">fa-sitemap</field>
+            <field name="color">blue</field>
+            <field name="url">/odoo/hr.department</field>
+            <field name="section">hr</field>
+            <field name="sequence">8</field>
+            <field name="tags">department, org, hr, phòng ban</field>
+        </record>
+
+        <record id="card_dept_decisions" model="hr.dashboard.card">
+            <field name="name">Quyết định PB</field>
+            <field name="subtitle">Quyết định phòng ban</field>
+            <field name="icon">fa-folder-open-o</field>
+            <field name="color">cyan</field>
+            <field name="url">/odoo/hr.department.decision</field>
+            <field name="section">hr</field>
+            <field name="sequence">9</field>
+            <field name="tags">decision, quyết định, phòng ban</field>
+        </record>
+
+        <record id="card_staffing" model="hr.dashboard.card">
+            <field name="name">Định biên</field>
+            <field name="subtitle">Kế hoạch định biên</field>
+            <field name="icon">fa-users</field>
+            <field name="color">purple</field>
+            <field name="url">/odoo/hr.staffing.plan</field>
+            <field name="section">hr</field>
+            <field name="sequence">10</field>
+            <field name="tags">staffing, định biên, hr</field>
+        </record>
+
+        <!-- ========================================== -->
+        <!-- DEFAULT CARDS - TIỀN LƯƠNG -->
+        <!-- ========================================== -->
+        <record id="card_payroll" model="hr.dashboard.card">
+            <field name="name">Bảng lương</field>
+            <field name="subtitle">Quản lý bảng lương</field>
+            <field name="icon">fa-list-alt</field>
+            <field name="color">emerald</field>
+            <field name="url">/odoo/hr.payslip</field>
+            <field name="section">payroll</field>
+            <field name="sequence">1</field>
+            <field name="tags">payroll, lương, salary, bảng lương</field>
+        </record>
+
+        <record id="card_overtime" model="hr.dashboard.card">
+            <field name="name">Lương Ngoài giờ, Khoán</field>
+            <field name="subtitle">OT, lương khoán</field>
+            <field name="icon">fa-archive</field>
+            <field name="color">orange</field>
+            <field name="url">/odoo/hr.payslip</field>
+            <field name="section">payroll</field>
+            <field name="sequence">2</field>
+            <field name="tags">overtime, OT, khoán, payroll</field>
+        </record>
+
+        <record id="card_meal" model="hr.dashboard.card">
+            <field name="name">Tiền ăn</field>
+            <field name="subtitle">Phụ cấp tiền ăn</field>
+            <field name="icon">fa-ticket</field>
+            <field name="color">lime</field>
+            <field name="url">/odoo/hr.payslip</field>
+            <field name="section">payroll</field>
+            <field name="sequence">3</field>
+            <field name="tags">meal, tiền ăn, phụ cấp</field>
+        </record>
+
+        <!-- ========================================== -->
+        <!-- DEFAULT CARDS - CÔNG CỤ -->
+        <!-- ========================================== -->
+        <record id="card_settings" model="hr.dashboard.card">
+            <field name="name">Cấu hình HR</field>
+            <field name="subtitle">Thiết lập HR</field>
+            <field name="icon">fa-gear</field>
+            <field name="color">slate</field>
+            <field name="url">/odoo/settings</field>
+            <field name="section">tools</field>
+            <field name="sequence">1</field>
+            <field name="tags">setting, config, cấu hình</field>
+        </record>
+
+    </data>
+</odoo>

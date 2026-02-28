@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="hr_employee_import_template_wizard_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.import.template.wizard.form</field>
+        <field name="model">hr.employee.import.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất mẫu nhập thông tin nhân viên">
+                <group>
+                    <group>
+                        <field name="include_sample_data"/>
+                        <field name="include_data_validation"/>
+                    </group>
+                </group>
+                <separator/>
+                <div class="alert alert-info" role="alert">
+                    <strong>Hướng dẫn:</strong>
+                    <ul>
+                        <li><strong>Bao gồm dữ liệu mẫu:</strong> Thêm 1 dòng dữ liệu mẫu để tham khảo cách nhập</li>
+                        <li><strong>Bao gồm gợi ý nhập liệu:</strong> Thêm sheet hướng dẫn các giá trị hợp lệ cho các trường lựa chọn</li>
+                    </ul>
+                    <p>File Excel sẽ chứa các cột thông tin từ:</p>
+                    <ul>
+                        <li>Thông tin cơ bản (header form)</li>
+                        <li>Tab Thông tin chung</li>
+                        <li>Tab Thông tin công việc</li>
+                    </ul>
+                </div>
+                <footer>
+                    <button name="action_export_template" string="Tải mẫu Excel" type="object" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="hr_employee_import_template_wizard_action" model="ir.actions.act_window">
+        <field name="name">Tải mẫu nhập thông tin nhân viên</field>
+        <field name="res_model">hr.employee.import.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item - thêm vào menu Nhân viên -->
+    <menuitem id="menu_hr_employee_import_template"
+              name="Tải mẫu nhập nhân viên"
+              parent="hr.menu_hr_employee_payroll"
+              action="hr_employee_import_template_wizard_action"
+              sequence="100"/>
+</odoo>

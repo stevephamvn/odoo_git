@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="import_maintenance_salary_wizard_form_view" model="ir.ui.view">
+            <field name="name">import.maintenance.salary.wizard.form</field>
+            <field name="model">import.maintenance.salary.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Lương Khoán Bảo trì từ Excel">
+                    <sheet>
+                        <group>
+                            <field name="sheet_id" readonly="1"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" 
+                                   widget="binary" 
+                                   string="Chọn file Excel"/>
+                        </group>
+
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                <h4>📋 Hướng dẫn Import Lương Khoán Bảo trì:</h4>
+                                <p>File Excel cần có 3 cột, theo đúng thứ tự (hàng tiêu đề sẽ được bỏ qua):</p>
+                                
+                                <ul>
+                                    <li><strong>Cột A: Mã Nhân Viên (Custom)</strong> (Bắt buộc)</li>
+                                    <li><strong>Cột B: Họ tên</strong> (Không bắt buộc, chỉ để tham khảo)</li>
+                                    <li><strong>Cột C: Điểm HTCV</strong> (Vd: 98)</li>
+                                </ul>
+                                <p><em>Lưu ý: "Ngày công", "Nghỉ phép", và các cột lương/hệ số sẽ được tự động tra cứu.</em></p>
+                            </div>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_import_file" string="Import" 
+                                type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="import_maintenance_salary_results_wizard_form_view" model="ir.ui.view">
+            <field name="name">import.maintenance.salary.results.wizard.form</field>
+            <field name="model">import.maintenance.salary.results.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Kết quả Import (Có lỗi)">
+                    <group>
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Đã tìm thấy lỗi!</strong>
+                            <p>Quá trình import đã bị dừng lại. Vui lòng sửa các lỗi sau trong file Excel và thử lại:</p>
+                        </div>
+                        <field name="error_log" nolabel="1" widget="text"/>
+                    </group>
+                    <footer>
+                        <button string="Đóng" class="btn-primary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_import_maintenance_salary" model="ir.actions.act_window">
+            <field name="name">Import Lương Khoán Bảo trì</field>
+            <field name="res_model">import.maintenance.salary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

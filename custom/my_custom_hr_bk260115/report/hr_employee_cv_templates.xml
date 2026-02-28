@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Báo cáo lý lịch trích ngang -->
+    <template id="report_employee_cv_horizontal">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="employee">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">LÝ LỊCH TRÍCH NGANG</h2>
+                        <br/>
+                        
+                        <table class="table table-bordered">
+                            <tr>
+                                <td width="25%"><strong>Họ và tên:</strong></td>
+                                <td width="25%"><span t-field="employee.name"/></td>
+                                <td width="25%"><strong>Mã nhân viên:</strong></td>
+                                <td width="25%"><span t-field="employee.x_manhanvien"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ngày sinh:</strong></td>
+                                <td><span t-field="employee.birthday"/></td>
+                                <td><strong>Giới tính:</strong></td>
+                                <td><span t-field="employee.gender"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Số CMND/CCCD:</strong></td>
+                                <td><span t-field="employee.identification_id"/></td>
+                                <td><strong>Ngày cấp:</strong></td>
+                                <td><span t-field="employee.x_identification_issue_date" t-if="employee.x_identification_issue_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nơi sinh:</strong></td>
+                                <td><span t-field="employee.place_of_birth"/></td>
+                                <td><strong>Quê quán:</strong></td>
+                                <td><span t-field="employee.x_nguyen_quan"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dân tộc:</strong></td>
+                                <td><span t-field="employee.x_dan_toc"/></td>
+                                <td><strong>Tôn giáo:</strong></td>
+                                <td><span t-field="employee.x_ton_giao"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phòng ban:</strong></td>
+                                <td><span t-field="employee.department_id"/></td>
+                                <td><strong>Chức vụ:</strong></td>
+                                <td><span t-field="employee.job_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Địa chỉ thường trú:</strong></td>
+                                <td colspan="3"><span t-field="employee.x_hk_street"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Số điện thoại:</strong></td>
+                                <td><span t-field="employee.mobile_phone"/></td>
+                                <td><strong>Email:</strong></td>
+                                <td><span t-field="employee.work_email"/></td>
+                            </tr>
+                        </table>
+                        
+                        <br/>
+                        <h4>TRÌNH ĐỘ HỌC VẤN</h4>
+                        <table class="table table-bordered">
+                            <tr>
+                                <td width="25%"><strong>Trình độ:</strong></td>
+                                <td width="25%"><span t-field="employee.x_trinh_do_van_hoa"/></td>
+                                <td width="25%"><strong>Chuyên ngành:</strong></td>
+                                <td width="25%"><span t-field="employee.x_trinh_do_chuyen_mon"/></td>
+                            </tr>
+                        </table>
+                        
+                        <br/>
+                        <h4>THÔNG TIN CÔNG VIỆC</h4>
+                        <table class="table table-bordered">
+                            <tr>
+                                <td width="25%"><strong>Ngày vào làm:</strong></td>
+                                <td width="25%"><span t-field="employee.joining_date"/></td>
+                                <td width="25%"><strong>Loại nhân viên:</strong></td>
+                                <td width="25%"><span t-field="employee.employee_type"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hợp đồng hiện tại:</strong></td>
+                                <td colspan="3"><span t-field="employee.contract_id"/></td>
+                            </tr>
+                        </table>
+                        
+                        <!-- Thông tin gia đình nếu có -->
+                        <t t-if="employee.family_info_ids">
+                            <br/>
+                            <h4>QUAN HỆ GIA ĐÌNH</h4>
+                            <table class="table table-bordered table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Quan hệ</th>
+                                        <th>Họ và tên</th>
+                                        <th>Ngày sinh</th>
+                                        <th>Liên hệ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="employee.family_info_ids" t-as="family">
+                                        <tr>
+                                            <td><span t-field="family.relation_id"/></td>
+                                            <td><span t-field="family.member_name"/></td>
+                                            <td><span t-field="family.birth_date"/></td>
+                                            <td><span t-field="family.member_contact"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>Ngày .... tháng .... năm ......</p>
+                                <p><strong>Người lập</strong></p>
+                                <br/><br/><br/>
+                                <p>(Ký, ghi rõ họ tên)</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Ngày .... tháng .... năm ......</p>
+                                <p><strong>Phòng Nhân sự</strong></p>
+                                <br/><br/><br/>
+                                <p>(Ký, đóng dấu)</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Báo cáo lý lịch mẫu 2C-98 -->
+    <template id="report_employee_cv_2c98">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="employee">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center">
+                            <h3>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</h3>
+                            <p>Độc lập - Tự do - Hạnh phúc</p>
+                            <p>-------o0o-------</p>
+                        </div>
+                        
+                        <h2 class="text-center mt-4">SƠ YẾU LÝ LỊCH</h2>
+                        <h4 class="text-center">(Theo mẫu 2C-98)</h4>
+                        
+                        <table class="table table-sm mt-4">
+                            <tr>
+                                <td width="40%">I. THÔNG TIN CÁ NHÂN</td>
+                                <td width="60%"></td>
+                            </tr>
+                            <tr>
+                                <td>1. Họ và tên khai sinh (viết chữ IN HOA):</td>
+                                <td><strong><span t-field="employee.name"/></strong></td>
+                            </tr>
+                            <tr>
+                                <td>2. Tên gọi khác:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>3. Ngày, tháng, năm sinh:</td>
+                                <td><span t-field="employee.birthday"/></td>
+                            </tr>
+                            <tr>
+                                <td>4. Nơi sinh:</td>
+                                <td><span t-field="employee.place_of_birth"/></td>
+                            </tr>
+                            <tr>
+                                <td>5. Quê quán:</td>
+                                <td><span t-field="employee.x_nguyen_quan"/></td>
+                            </tr>
+                            <tr>
+                                <td>6. Dân tộc:</td>
+                                <td><span t-field="employee.x_dan_toc"/></td>
+                            </tr>
+                            <tr>
+                                <td>7. Tôn giáo:</td>
+                                <td><span t-field="employee.x_ton_giao"/></td>
+                            </tr>
+                            <tr>
+                                <td>8. Số CMND/CCCD:</td>
+                                <td><span t-field="employee.identification_id"/></td>
+                            </tr>
+                            <tr>
+                                <td>9. Ngày cấp:</td>
+                                <td><span t-field="employee.x_identification_issue_date" t-if="employee.x_identification_issue_date"/></td>
+                            </tr>
+                            <tr>
+                                <td>10. Nơi cấp:</td>
+                                <td></td>
+                            </tr>
+                        </table>
+                        
+                        <table class="table table-sm mt-3">
+                            <tr>
+                                <td width="40%">II. TRÌNH ĐỘ HỌC VẤN</td>
+                                <td width="60%"></td>
+                            </tr>
+                            <tr>
+                                <td>11. Trình độ văn hóa:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>12. Trình độ chuyên môn cao nhất:</td>
+                                <td><span t-field="employee.certificate"/></td>
+                            </tr>
+                            <tr>
+                                <td>13. Chuyên ngành đào tạo:</td>
+                                <td><span t-field="employee.study_field"/></td>
+                            </tr>
+                            <tr>
+                                <td>14. Năm tốt nghiệp:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>15. Hình thức đào tạo:</td>
+                                <td></td>
+                            </tr>
+                        </table>
+                        
+                        <table class="table table-sm mt-3">
+                            <tr>
+                                <td width="40%">III. CÔNG TÁC HIỆN NAY</td>
+                                <td width="60%"></td>
+                            </tr>
+                            <tr>
+                                <td>16. Chức vụ:</td>
+                                <td><span t-field="employee.job_id"/></td>
+                            </tr>
+                            <tr>
+                                <td>17. Đơn vị công tác:</td>
+                                <td><span t-field="employee.department_id"/></td>
+                            </tr>
+                            <tr>
+                                <td>18. Ngày vào làm việc:</td>
+                                <td><span t-field="employee.joining_date"/></td>
+                            </tr>
+                        </table>
+                        
+                        <table class="table table-sm mt-3">
+                            <tr>
+                                <td width="40%">IV. THÔNG TIN LIÊN HỆ</td>
+                                <td width="60%"></td>
+                            </tr>
+                            <tr>
+                                <td>19. Nơi thường trú:</td>
+                                <td><span t-field="employee.private_street"/></td>
+                            </tr>
+                            <tr>
+                                <td>20. Nơi ở hiện nay:</td>
+                                <td><span t-field="employee.x_tt_street"/></td>
+                            </tr>
+                            <tr>
+                                <td>21. Điện thoại:</td>
+                                <td><span t-field="employee.mobile_phone"/></td>
+                            </tr>
+                            <tr>
+                                <td>22. Email:</td>
+                                <td><span t-field="employee.work_email"/></td>
+                            </tr>
+                        </table>
+                        
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>...., ngày .... tháng .... năm ......</p>
+                                <p><strong>Người khai</strong></p>
+                                <br/><br/><br/>
+                                <p>(Ký, ghi rõ họ tên)</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>...., ngày .... tháng .... năm ......</p>
+                                <p><strong>Thủ trưởng đơn vị</strong></p>
+                                <br/><br/><br/>
+                                <p>(Ký, đóng dấu)</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Định nghĩa báo cáo -->
+    <record id="action_report_employee_cv_horizontal" model="ir.actions.report">
+        <field name="name">Lý lịch trích ngang</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_cv_horizontal</field>
+        <field name="report_file">my_custom_hr.report_employee_cv_horizontal</field>
+        <field name="print_report_name">'Ly_lich_trich_ngang_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_employee_cv_2c98" model="ir.actions.report">
+        <field name="name">Lý lịch mẫu 2C-98</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_cv_2c98</field>
+        <field name="report_file">my_custom_hr.report_employee_cv_2c98</field>
+        <field name="print_report_name">'Ly_lich_2C98_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,63 @@
+/* ==========================================
+   Odoo 18 - Editable OT Line Grid
+   ========================================== */
+
+   .o_list_view.overtime_line_tree {
+
+    /* Cho phép table co giãn thông minh hơn */
+    table {
+        table-layout: auto;
+    }
+
+    /* Cột Tổng lương */
+    th.o_col_total_salary,
+    td.o_col_total_salary {
+        min-width: 160px;
+        white-space: nowrap;
+        text-align: right;
+        font-weight: 600;
+    }
+
+    /* Các cột tiền khác */
+    th.o_monetary_cell,
+    td.o_monetary_cell {
+        min-width: 120px;
+        white-space: nowrap;
+        text-align: right;
+    }
+}
+/* =====================================================
+   Odoo 18 - Editable One2many Grid
+   Fix che cột Tổng lương
+   ===================================================== */
+
+.o_list_view.overtime_line_tree {
+
+    /* Cho phép bảng co giãn tốt hơn */
+    table {
+        table-layout: auto;
+    }
+
+    /* Cột Tổng lương: ưu tiên hiển thị */
+    td.o_col_total_salary,
+    th.o_col_total_salary {
+        min-width: 160px;
+        white-space: nowrap;
+        text-align: right;
+        font-weight: 600;
+    }
+
+    /* Các cột tiền khác */
+    td.o_monetary_cell,
+    th.o_monetary_cell {
+        min-width: 120px;
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    /* Tránh input bị ép quá nhỏ khi edit */
+    td .o_input,
+    td input {
+        min-width: 100%;
+    }
+}

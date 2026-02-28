@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payroll_worksheet_user,payroll.worksheet user,model_payroll_worksheet,base.group_user,1,1,1,1
+access_payroll_worksheet_line_user,payroll.worksheet.line user,model_payroll_worksheet_line,base.group_user,1,1,1,1

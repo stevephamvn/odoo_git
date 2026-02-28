@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- List View cho Line - ĐÃ THÊM CỘT MÃ NV -->
+        <record id="fuel_allowance_line_list_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.line.list</field>
+            <field name="model">fuel.allowance.line</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" default_order="sequence, employee_id">
+                    <field name="sequence" widget="handle" width="50px"/>
+                    <field name="x_manhanvien" string="Mã nhân viên" width="100px"/>
+                    <field name="employee_id" string="Nhân viên" width="180px"/>
+                    <field name="households_collected" string="Số hộ thu được" width="120px"/>
+                    <field name="households_advance" string="Số hộ thu trước" width="120px"/>
+                    <field name="collection_rate" string="Tỷ lệ % thu" width="100px"/>
+                    <field name="price_advance" string="Đơn giá thu trước 6T" widget="monetary" width="140px"/>
+                    <field name="price_debt" string="Đơn giá công nợ" widget="monetary" width="140px"/>
+                    <field name="total_amount" string="Số tiền phụ cấp" widget="monetary" sum="Tổng cộng" width="140px"/>
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="note" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View cho Header -->
+        <record id="fuel_allowance_sheet_form_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.sheet.form</field>
+            <field name="model">fuel.allowance.sheet</field>
+            <field name="arch" type="xml">
+                <form string="Bảng tính phụ cấp xăng xe">
+                    <header>
+                        <button name="action_confirm" string="Xác nhận" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_done" string="Hoàn thành" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'confirmed'"/>
+                        <button name="action_draft" string="Đặt về nháp" 
+                                type="object"
+                                invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar" 
+                               statusbar_visible="draft,confirmed,done"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_import_fuel_allowance)d" 
+                                    string="Import Excel" 
+                                    type="action" 
+                                    class="oe_stat_button" 
+                                    icon="fa-upload"
+                                    invisible="state != 'draft'">
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <label for="month" string="Tháng/Năm"/>
+                                <div class="o_row">
+                                    <field name="month" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                    <span class="oe_inline"> / </span>
+                                    <field name="year" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"
+                                       readonly="state != 'draft'"/>
+                                <field name="total_households_collected"/>
+                                <field name="total_households_advance"/>
+                                <field name="total_amount" widget="monetary"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="📋 Chi tiết nhân viên">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="line_ids" 
+                                       readonly="state == 'done'">
+                                </field>
+                            </page>
+                            <page string="📝 Ghi chú">
+                                <field name="note" placeholder="Ghi chú thêm..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View cho Header -->
+        <record id="fuel_allowance_sheet_list_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.sheet.list</field>
+            <field name="model">fuel.allowance.sheet</field>
+            <field name="arch" type="xml">
+                <list string="Bảng tính phụ cấp xăng xe" 
+                      default_order="year desc, month desc">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="total_households_collected" sum="Tổng"/>
+                    <field name="total_households_advance" sum="Tổng"/>
+                    <field name="total_amount" widget="monetary" sum="Tổng cộng"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'done'"
+                           decoration-info="state == 'confirmed'"
+                           decoration-muted="state == 'draft'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="fuel_allowance_sheet_search_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.sheet.search</field>
+            <field name="model">fuel.allowance.sheet</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm bảng tính">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    
+                    <filter string="Nháp" name="draft" 
+                            domain="[('state', '=', 'draft')]"/>
+                    <filter string="Đã xác nhận" name="confirmed" 
+                            domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Hoàn thành" name="done" 
+                            domain="[('state', '=', 'done')]"/>
+                    
+                    <separator/>
+                    
+                    <filter string="Tháng này" name="this_month" 
+                            domain="[('month', '=', context_today().strftime('%-m')), 
+                                     ('year', '=', context_today().strftime('%Y'))]"/>
+                    <filter string="Năm nay" name="this_year" 
+                            domain="[('year', '=', context_today().strftime('%Y'))]"/>
+                    
+                    <separator/>
+                    
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Tháng" name="group_month" 
+                                context="{'group_by': 'month'}"/>
+                        <filter string="Năm" name="group_year" 
+                                context="{'group_by': 'year'}"/>
+                        <filter string="Công ty" name="group_company" 
+                                context="{'group_by': 'company_id'}"/>
+                        <filter string="Trạng thái" name="group_state" 
+                                context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Pivot View for Analysis -->
+        <record id="fuel_allowance_sheet_pivot_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.sheet.pivot</field>
+            <field name="model">fuel.allowance.sheet</field>
+            <field name="arch" type="xml">
+                <pivot string="Phân tích phụ cấp">
+                    <field name="year" type="row"/>
+                    <field name="month" type="row"/>
+                    <field name="total_amount" type="measure"/>
+                    <field name="total_households_collected" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Graph View -->
+        <record id="fuel_allowance_sheet_graph_view" model="ir.ui.view">
+            <field name="name">fuel.allowance.sheet.graph</field>
+            <field name="model">fuel.allowance.sheet</field>
+            <field name="arch" type="xml">
+                <graph string="Biểu đồ phụ cấp" type="bar">
+                    <field name="month"/>
+                    <field name="total_amount" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="fuel_allowance_sheet_action" model="ir.actions.act_window">
+            <field name="name">Bảng tính phụ cấp xăng xe</field>
+            <field name="res_model">fuel.allowance.sheet</field>
+            <field name="view_mode">list,form,pivot,graph</field>
+            <field name="context">{'search_default_this_year': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Chưa có bảng tính nào.
+                </p>
+                <p>
+                    Nhấn "Tạo mới" để thêm bảng tính phụ cấp xăng xe theo tháng.<br/>
+                    Chọn nhân viên từ danh sách HR và import hoặc nhập liệu thủ công.
+                </p>
+            </field>
+        </record>
+
+        <!-- MENU: Con của menu Thuê bao -->
+        <menuitem
+            id="menu_fuel_allowance_sheet"
+            name="Bảng tính phụ cấp xăng xe"
+            parent="xxbrc_hr_subscription_price.menu_subscription_parent"
+            action="fuel_allowance_sheet_action"
+            sequence="20"/>
+
+        <!-- Sequence -->
+        <record id="seq_fuel_allowance_sheet" model="ir.sequence">
+            <field name="name">Fuel Allowance Sheet</field>
+            <field name="code">fuel.allowance.sheet</field>
+            <field name="prefix">FUEL</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

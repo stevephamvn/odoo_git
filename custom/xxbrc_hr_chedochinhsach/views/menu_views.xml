@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for policy code -->
+    <record id="seq_hr_employee_policy" model="ir.sequence">
+        <field name="name">Phiếu Chính sách Chế độ</field>
+        <field name="code">hr.employee.policy</field>
+        <field name="prefix">CSCD/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_hr_policy_root"
+        name="Chế độ Chính sách"
+        web_icon="xxbrc_hr_chedochinhsach,static/description/icon.png"
+        sequence="25"/>
+
+    <!-- Submenu: Phiếu chính sách -->
+    <menuitem id="menu_hr_employee_policy"
+        name="Phiếu Chính sách"
+        parent="menu_hr_policy_root"
+        action="hr_employee_policy_action"
+        sequence="10"/>
+
+    <!-- Submenu: Danh mục -->
+    <menuitem id="menu_hr_policy_config"
+        name="Cấu hình"
+        parent="menu_hr_policy_root"
+        sequence="90"/>
+
+    <menuitem id="menu_hr_policy_category"
+        name="Danh mục Chính sách"
+        parent="menu_hr_policy_config"
+        action="hr_policy_category_action"
+        sequence="10"/>
+</odoo>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form -->
+        <record id="import_installation_salary_wizard_form" model="ir.ui.view">
+            <field name="name">import.installation.salary.wizard.form</field>
+            <field name="model">import.installation.salary.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Lương Lắp Đặt">
+                    <group>
+                        <field name="sheet_id" invisible="1"/>
+                        <group>
+                            <label for="file_data" string="Chọn file Excel"/>
+                            <div>
+                                <field name="file_data" filename="file_name" widget="binary"/>
+                                <field name="file_name" invisible="1"/>
+                            </div>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="📋 Hướng dẫn Import Lương Lắp đặt">
+                            <group>
+                                <div class="alert alert-info" role="alert">
+                                    <p><strong>File Excel cần có 25 cột, theo đúng thứ tự (thứ tự cột là quan trọng):</strong></p>
+                                    
+                                    <h4>📌 Thông tin nhân viên:</h4>
+                                    <ul>
+                                        <li><strong>Cột A: Mã Nhân Viên</strong> (Bắt buộc, dùng để tìm NV)</li>
+                                        <li><strong>Cột B: Họ tên</strong> (Không bắt buộc, chỉ để tham khảo)</li>
+                                    </ul>
+                                    
+                                    <h4>📺 Tab 1: TRUYỀN HÌNH CÁP (4 cột - C đến F):</h4>
+                                    <ul>
+                                        <li><strong>Cột C:</strong> SL Lắp đặt THC Analog trọn gói</li>
+                                        <li><strong>Cột D:</strong> SL Lắp đặt điểm phụ THC Analog</li>
+                                        <li><strong>Cột E:</strong> SL Lắp đặt điểm chính THC KTS</li>
+                                        <li><strong>Cột F:</strong> SL Lắp đặt điểm phụ KTS</li>
+                                    </ul>
+                                    
+                                    <h4>🌐 Tab 2: INTERNET VÀ CÁC DỊCH VỤ GIA TĂNG (12 cột - G đến R):</h4>
+                                    <ul>
+                                        <li><strong>Cột G:</strong> SL Lắp đặt Internet</li>
+                                        <li><strong>Cột H:</strong> SL Lắp đầu KTS riêng lẻ</li>
+                                        <li><strong>Cột I:</strong> SL Lắp đặt VoD, Android</li>
+                                        <li><strong>Cột J:</strong> SL Lắp đặt đầu KTS DVB T, KTS HD</li>
+                                        <li><strong>Cột K:</strong> SL Lắp đặt Phòng khách sạn</li>
+                                        <li><strong>Cột L:</strong> SL Di dời trong địa bàn</li>
+                                        <li><strong>Cột M:</strong> SL Di dời từ ngoài địa bàn</li>
+                                        <li><strong>Cột N:</strong> SL Tháo dây thu hồi thiết bị di dời</li>
+                                        <li><strong>Cột O:</strong> SL Di dời Internet trong địa bàn</li>
+                                        <li><strong>Cột P:</strong> SL Di dời đầu KTS, VoD</li>
+                                        <li><strong>Cột Q:</strong> SL Cài đặt SCTVonline nội mạng</li>
+                                        <li><strong>Cột R:</strong> SL Cài đặt SCTVonline ngoại mạng</li>
+                                    </ul>
+                                    
+                                    <h4>🔌 Tab 3: INTERNET &amp; TRUYỀN HÌNH HẠ TẦNG GPON (7 cột - S đến Y):</h4>
+                                    <ul>
+                                        <li><strong>Cột S:</strong> SL Thi công cáp quang thuê bao</li>
+                                        <li><strong>Cột T:</strong> SL Lắp đặt hệ thống truyền hình</li>
+                                        <li><strong>Cột U:</strong> SL Lắp đặt hệ thống Internet</li>
+                                        <li><strong>Cột V:</strong> SL Di dời trong địa bàn (GPON)</li>
+                                        <li><strong>Cột W:</strong> SL Di dời từ ngoài địa bàn (GPON)</li>
+                                        <li><strong>Cột X:</strong> SL Tháo dây di dời (GPON)</li>
+                                        <li><strong>Cột Y:</strong> SL Di dời Internet (GPON)</li>
+                                    </ul>
+                                    
+                                    <hr/>
+                                    <p><strong>📝 Lưu ý quan trọng:</strong></p>
+                                    <ul>
+                                        <li>✅ Dòng 1 phải là tiêu đề (header)</li>
+                                        <li>✅ Dữ liệu bắt đầu từ dòng 2</li>
+                                        <li>✅ Chỉ có cột A (Mã NV) là bắt buộc</li>
+                                        <li>✅ Các cột số lượng để trống hoặc 0 nếu không có</li>
+                                        <li>✅ Mã Nhân Viên phải tồn tại trong hệ thống</li>
+                                        <li>✅ File phải là định dạng .xlsx</li>
+                                        <li>⚠️ Đơn giá sẽ tự động điền từ bảng giá hiện tại</li>
+                                    </ul>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                    
+                    <footer>
+                        <button string="Import" name="action_import_file" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard Action -->
+        <record id="action_import_installation_salary" model="ir.actions.act_window">
+            <field name="name">Import Lương Lắp Đặt</field>
+            <field name="res_model">import.installation.salary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_installation_salary_sheet"/>
+            <field name="binding_view_types">form</field>
+        </record>
+
+    </data>
+</odoo>

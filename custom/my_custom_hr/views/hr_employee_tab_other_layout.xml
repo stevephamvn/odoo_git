@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_employee_form_other_info_layout_vn" model="ir.ui.view">
+    <field name="name">hr.employee.form.other.info.layout.vn</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="priority" eval="130000"/>
+    <field name="arch" type="xml">
+
+      <!-- 1) Đổi tên tab -->
+      <xpath expr="//page[@name='x_other_info']" position="attributes">
+        <attribute name="string">Thông tin bản thân</attribute>
+      </xpath>
+
+      <!-- 2) Nội dung tab: 2 grid -->
+      <xpath expr="//page[@name='x_other_info']" position="inside">
+
+        <group string="Quá trình học tập" col="1">
+            <div class="o_hr_grid_wrap">
+                <field name="x_education_line_ids" nolabel="1">
+                    <list editable="bottom" class="o_list_table_bordered">
+                        <field name="school_name" string="Trường đào tạo"/>
+                        <field name="major" string="Ngành đào tạo"/>
+                        <field name="level" string="Trình độ"/>
+                        <field name="degree" string="Học vị"/>
+                        <field name="study_form" string="Hình thức"/>
+                        <field name="graduation_year" string="Năm tốt nghiệp"/>
+                        <field name="certificate_type" string="Loại bằng"/>
+                        <field name="attachment_ids" string="File" widget="many2many_binary"/>
+                    </list>
+                </field>
+            </div>
+        </group>
+
+        <!-- <separator string=""/> -->
+
+        <group string="Thông tin gia đình" col="1">
+            <div>    
+                <field name="family_info_ids" nolabel="1">
+                    <list editable="bottom" class="o_list_table_bordered">
+                        <field name="relation" string="Quan hệ" required="1"/>
+                        <field name="member_name" string="Họ và tên" required="1"/>
+                        <field name="gender" string="Giới tính"/>
+                        <field name="birth_date" string="Ngày sinh"/>
+                        <field name="job_title_workplace" string="Chức danh công tác, nơi làm việc"/>
+                        <field name="address" string="Nơi ở"/>
+                        <field name="identification_id" string="CMND/CCCD"/>
+                        <field name="member_contact" string="Số điện thoại"/>
+                    </list>
+                </field>
+            </div>
+        </group>
+
+        <!-- <separator string=""/> -->
+
+        <group string="Người phụ thuộc" col="1">
+          <div>
+            <field name="dependent_ids" nolabel="1">
+              <list editable="bottom" class="o_list_table_bordered">
+                <field name="relation" string="Mối quan hệ" required="1"/>
+                <field name="name" string="Họ tên" required="1"/>
+                <field name="birth_date" string="Ngày sinh"/>
+                <field name="identification_id" string="CCCD"/>
+                <field name="tax_code" string="Mã số thuế"/>
+                <field name="is_active" string="Đang sử dụng"/>
+                <field name="attachment_ids" string="File đính kèm" widget="many2many_binary"/>
+              </list>
+            </field>
+          </div>
+        </group>
+
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

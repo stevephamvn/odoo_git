@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_custom_id" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.custom.id</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Thêm button xuất Word vào header -->
+            <xpath expr="//form/header" position="inside">
+                <button
+                    name="action_export_2c_98_word"
+                    type="object"
+                    string="Xuất Word 2C-98"
+                    class="btn-primary"/>
+            </xpath>
+
+            
+            <xpath expr="//group[@name='passport_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <xpath expr="//group[@name='identification_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='certificate']/.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+          
+
+            <xpath expr="//field[@name='work_location_id']/.." position="before">
+                <group string="THÔNG TIN ĐẢNG/ĐOÀN" name="thong_tin_dang_doan">
+                    <field name="x_chuc_vu_dang_id" placeholder="VD: Bí thư, Đảng viên..."/>
+                    <field name="x_chuc_vu_cong_doan_id" widget="selection_placeholder" placeholder="VD: Chủ tịch công đoàn..."/>
+                    <field name="x_chuc_vu_doan_tncs_hcm" widget="selection_placeholder" placeholder="VD: Bí thư, Đảng viên..."/>
+                    <field name="x_chuc_vu_hoi_ccb" widget="selection_placeholder"/>
+                </group>
+            </xpath>
+
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='category_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="string">Chức vụ chính quyền</attribute>
+            </xpath>
+            <xpath expr="//field[@name='ssnid']" position="attributes">
+                <attribute name="invisible">1</attribute>
+              </xpath>
+              <xpath expr="//field[@name='country_of_birth']" position="attributes">
+                <attribute name="invisible">1</attribute>
+              </xpath>
+
+            <xpath expr="//field[@name='coach_id']" position="after">
+                <field name="joining_date" string="Ngày vào làm" />
+                <field name="x_trang_thai_id" placeholder="VD: Đang làm việc, Thai sản,Thử việc..."/>
+                
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="replace"/>
+            <xpath expr="//field[@name='gender']" position="replace"/>
+            <xpath expr="//field[@name='place_of_birth']" position="after">
+                <field  name="gender"/>
+            </xpath>
+            <xpath expr="//field[@name='gender']" position="after">
+                <field  name="country_id"/>
+                <field name="x_nguyen_quan" placeholder="VD: Hà Nội"/>
+                <field name="x_ton_giao" placeholder="VD: Không, Phật giáo, Công giáo..."/>
+                <field name="x_dan_toc" placeholder="VD: Kinh, Tày, Thái, Mường..."/>  
+            </xpath>
+
+
+
+            <xpath expr="//field[@name='country_id']/.." position="after">
+                <group string="THÔNG TIN ĐỊNH DANH" name="thong_tin_dinh_danh">
+                    <field name="x_ngay_vao_dang" placeholder="VD: 01/01/2020"/>
+                    <field name="x_ngay_vao_cong_doan" placeholder="VD: 01/01/2020"/>
+                    <field name="x_ngay_vao_doan" placeholder="VD: 01/01/2020"/>
+                    <field name="identification_id" string="Số CMND/ CCCD" placeholder="VD: 012345678 (12 số)"/>
+                    <field name="x_identification_issue_place" placeholder="VD: Cục QLHC về TTXH ..."/>
+                    <field name="x_identification_issue_date" placeholder="VD: 01/01/2020"/>   
+                    <field name="ssnid" string="Số sổ BHXH" placeholder="VD: 012345678"/>                                
+                    <field name="x_ssnid_issue_place" placeholder="VD: Cơ quan cấp SSNID"/>
+                    <field name="x_ssnid_issue_date" placeholder="VD: 01/01/2020"/>
+                    <field name="passport_id" placeholder="VD: B0123456789"/>
+                </group>
+            </xpath>
+
+           <xpath expr="//group[@name='emergency']" position="before">
+                <group string="GIÁO DỤC" name="custom_education_group">
+                    <field name="x_trinh_do_van_hoa" widget="selection_placeholder"/>
+                    <field name="x_trinh_do_chuyen_mon" widget="selection_placeholder" />
+                    <field name="study_school"  placeholder="VD: Trường Đại học Bách Khoa Hà Nội"/>
+                    <field name="x_loai_hinh_dao_tao" widget="selection_placeholder"/>
+                    <field name="x_loai_tot_nghiep" widget="selection_placeholder"/>
+                    <field name="x_trinh_do_chinh_tri" widget="selection_placeholder"/>
+                    <field name="x_hoc_ham" widget="selection_placeholder"/>
+                    <field name="certificate"  widget="selection_placeholder" string="Học vị"/>
+                    <field name="x_chuyen_nganh" placeholder="VD: Kỹ thuật phần mềm, Kỹ thuật máy tính, Kỹ thuật viễn thông..."/>
+                    <field name="x_trinh_do_ngoai_ngu" placeholder="VD: Tiếng Anh A1/A2/B1/B2, Tiếng Pháp, Tiếng Trung..."/>
+                    <!-- <field name="study_field"  placeholder="VD: Kỹ thuật phần mềm"/>                    -->
+                </group>
+            </xpath>
+
+            <xpath expr="//label[@for='private_street']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//div[field[@name='private_street']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//div[field[@name='private_street']]" position="after">
+                
+                <label for="x_hk_street" string="Địa chỉ thường trú"/>
+                <div class="o_address_format">
+                    <field name="x_hk_street" placeholder="Số nhà, đường..." class="o_address_street"/>
+                    <field name="x_hk_country_id" placeholder="Quốc gia..." class="o_address_country"
+                           options="{'no_open': True, 'no_create': True}"/>
+                    <field name="x_hk_city_id" placeholder="Tỉnh/Thành phố..." class="o_address_state" 
+                           domain="[('is_active', '=', True), ('country_id', '=', x_hk_country_id)]" 
+                           context="{'default_country_id': x_hk_country_id}"
+                           options="{'no_open': True, 'no_create': True}"/>
+                    <!-- <field name="x_hk_district_id" placeholder="Quận/Huyện..." class="o_address_city"
+                           domain="[('state_id', '=', x_hk_city_id)]"
+                           context="{'default_state_id': x_hk_city_id}"
+                           options="{'no_open': True, 'no_create': True}"/> -->
+
+                    <field name="x_hk_ward_id" placeholder="Phường/Xã..." class="o_address_street"
+                           domain="[('state_id', '=', x_hk_city_id)]"
+                           context="{'default_state_id': x_hk_city_id, 'default_district_id': x_hk_district_id}"
+                           options="{'no_open': True, 'no_create': True}"/>
+                    
+                </div>
+
+                <field name="x_is_temporary_residence"/>
+                <label for="x_tt_street" string="Địa chỉ tạm trú" invisible="not x_is_temporary_residence"/>
+                <div class="o_address_format" invisible="not x_is_temporary_residence">
+                    <field name="x_tt_street" placeholder="Số nhà, đường..." class="o_address_street"/>
+                    <field name="x_tt_country_id" placeholder="Quốc gia..." class="o_address_country"
+                           options="{'no_open': True, 'no_create': True}"/>
+                    <!-- <field name="x_tt_district_id" placeholder="Quận/Huyện..." class="o_address_city"
+                           domain="[('state_id', '=', x_tt_city_id)]"
+                           context="{'default_state_id': x_tt_city_id}"
+                           options="{'no_open': True, 'no_create': True}"/> -->                   
+                    <field name="x_tt_city_id" placeholder="Tỉnh/Thành phố..." class="o_address_state" 
+                           domain="[('is_active', '=', True), ('country_id', '=', x_tt_country_id)]"
+                           context="{'default_country_id': x_tt_country_id}"
+                           options="{'no_open': True, 'no_create': True}"/>
+                    <field name="x_tt_ward_id" placeholder="Phường/Xã..." class="o_address_street"
+                           domain="[('state_id', '=', x_tt_city_id)]"
+                           context="{'default_state_id': x_tt_city_id, 'default_district_id': x_tt_district_id}"
+                           options="{'no_open': True, 'no_create': True}"/>                   
+                </div>               
+            </xpath>
+
+        
+            <xpath expr="//field[@name='bank_account_id']" position="before">
+                <field name="x_bank_id" placeholder="Tên ngân hàng..."/>
+            </xpath>
+
+            <!-- Hide gamification badges tab -->
+            <!-- <xpath expr="//page[@name='received_badges']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath> -->
+            <xpath expr="//field[@name='distance_home_work']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='private_car_plate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='distance_home_work_unit']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        <xpath expr="//group[@name='emergency']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+
+      
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,28 @@
+// Styles for custom SSNID fields on Employee form
+.o_form_view {
+  // General spacing/width for our SSNID fields
+  .oe_ssnid_meta {
+    min-width: 260px;
+  }
+
+  // Show the two SSNID fields side by side on larger screens
+  @media (min-width: 992px) {
+    .oe_ssnid_meta {
+      width: 48%;
+      display: inline-block;
+      vertical-align: top;
+    }
+  }
+
+  // Optional fine-tuning per field
+  .oe_ssnid_place .o_input {
+    // Keep normal casing; adjust if needed
+    text-transform: none;
+  }
+
+  .oe_ssnid_date .o_datepicker_input {
+    width: 100%;
+  }
+}
+
+

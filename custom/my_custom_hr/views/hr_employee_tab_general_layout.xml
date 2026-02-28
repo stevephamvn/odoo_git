@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_employee_form_general_info_layout_vn" model="ir.ui.view">
+    <field name="name">hr.employee.form.general.info.layout.vn</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="priority" eval="110000"/>
+    <field name="arch" type="xml">
+
+      <!-- Xóa placeholder "(Khung tab...)" nếu bạn còn để -->
+      <xpath expr="//page[@name='x_general_info']//div[@class='o_form_label']" position="replace"/>
+
+      <!-- Nội dung tab Thông tin chung -->
+      <xpath expr="//page[@name='x_general_info']" position="inside">
+
+        <group col="3">
+
+          <!-- HÀNG 1 -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Mã định danh cá nhân (CCCD)</div>
+              <field name="identification_id" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày cấp</div>
+              <field name="x_identification_issue_date" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Nơi cấp</div>
+              <field name="x_identification_issue_place" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- HÀNG 2 -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày sinh</div>
+              <field name="birthday" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Nơi sinh</div>
+              <field name="place_of_birth" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Giới tính</div>
+              <field name="gender" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- HÀNG 3 -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Quốc tịch</div>
+              <field name="country_id" nolabel="1"
+                     options="{'no_open': True, 'no_create': True}"/>
+            </div>
+          </group>
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Quê quán (xã, phường)</div>
+              <field name="x_nguyen_quan" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Dân tộc</div>
+              <field name="x_dan_toc" nolabel="1"/>
+            </div>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Tôn giáo</div>
+              <field name="x_ton_giao" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- HÀNG 4 -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Địa chỉ thường trú</div>
+              <field name="private_street" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Địa chỉ tạm trú</div>
+              <field name="x_tt_street" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Thành phần gia đình</div>
+              <field name="x_thanhphangiadinh" nolabel="1"/>
+            </div>
+          
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Nghề nghiệp trước khi tuyển dụng</div>
+              <field name="x_nghenghieptruoc" nolabel="1"/>
+            </div>
+          </group>
+        
+
+        <!-- HÀNG 6 -->
+        <group>
+          <div class="o_field_box o_hr_box mb-2">
+            <div class="o_form_label">Trình độ văn hóa</div>
+            <field name="x_trinh_do_van_hoa" nolabel="1"/>
+          </div>
+        </group>
+
+        <group>
+          <div class="o_field_box o_hr_box mb-2">
+            <div class="o_form_label">Học hàm, học vị cao nhất</div>
+            <field name="certificate" nolabel="1"/>
+          </div>
+        </group>
+
+        <group>
+          <div class="o_field_box o_hr_box mb-2">
+            <div class="o_form_label">Chuyên ngành chính</div>
+            <field name="x_chuyen_nganh" nolabel="1"/>
+          </div>
+          <div class="o_field_box o_hr_box mb-2">
+            <div class="o_form_label">Trình độ Ngoại ngữ</div>
+            <field name="x_trinh_do_ngoai_ngu" nolabel="1"/>
+          </div>
+        </group>
+      </group>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

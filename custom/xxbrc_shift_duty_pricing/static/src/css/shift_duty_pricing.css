@@ -1,0 +1,40 @@
+/* Shift Duty Pricing Custom Styles */
+
+/* Group headers styling */
+.o_group_shift_1 .o_horizontal_separator,
+.o_group_shift_2 .o_horizontal_separator,
+.o_group_shift_3 .o_horizontal_separator,
+.o_group_shift_4 .o_horizontal_separator {
+    font-weight: bold;
+    color: #667eea;
+    background-color: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* Improve input field styling */
+.o_field_monetary input {
+    font-weight: 500;
+}
+
+/* Add subtle border to groups */
+.o_group_shift_1,
+.o_group_shift_2,
+.o_group_shift_3,
+.o_group_shift_4 {
+    border: 1px solid #e9ecef;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+}
+
+/* Highlight group on hover */
+.o_group_shift_1:hover,
+.o_group_shift_2:hover,
+.o_group_shift_3:hover,
+.o_group_shift_4:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s ease;
+}

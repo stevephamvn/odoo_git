@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="hr_resignation.hr_resignation_menu_root" 
+              name="Nghỉ việc" 
+              sequence="21"/>
+
+    <record id="hr_resignation.hr_resignation_action" model="ir.actions.act_window">
+        <field name="name">Yêu cầu nghỉ việc</field>
+    </record>
+
+    <record id="hr_resignation.hr_resignation_approved_action" model="ir.actions.act_window">
+        <field name="name">Nghỉ việc đã duyệt</field>
+    </record>
+
+    <menuitem id="hr_resignation.hr_resignation_menu_request" 
+              name="Yêu cầu nghỉ việc"
+              parent="hr_resignation.hr_resignation_menu_root"
+              action="hr_resignation.hr_resignation_action"
+              sequence="4"/>
+
+    <menuitem id="hr_resignation.hr_resignation_menu_approved_request" 
+              name="Nghỉ việc đã duyệt"
+              parent="hr_resignation.hr_resignation_menu_root"
+              action="hr_resignation.hr_resignation_approved_action"
+              sequence="4"/>
+
+    
+    <record id="view_hr_resignation_form_inherit_vn" model="ir.ui.view">
+        <field name="name">hr.resignation.form.inherit.vn</field>
+        <field name="model">hr.resignation</field>
+        <field name="inherit_id" ref="hr_resignation.hr_resignation_view_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Đơn xin nghỉ việc</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_confirm_resignation']" position="attributes">
+                <attribute name="string">Xác nhận</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel_resignation']" position="attributes">
+                <attribute name="string">Hủy bỏ</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_approve_resignation']" position="attributes">
+                <attribute name="string">Phê duyệt</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reject_resignation']" position="attributes">
+                <attribute name="string">Từ chối</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reset_to_draft']" position="attributes">
+                <attribute name="string">Thiết lập về nháp</attribute>
+            </xpath>
+
+            <xpath expr="//sheet/group/group[1]" position="attributes">
+                <attribute name="string">Thông tin nhân viên</attribute>
+            </xpath>
+            
+            <xpath expr="//sheet/group/group[2]" position="attributes">
+                <attribute name="string">Các mốc thời gian</attribute>
+            </xpath>
+            
+            <xpath expr="//sheet/group/group[3]" position="attributes">
+                <attribute name="string">Chi tiết thôi việc</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='resignation_type']" position="attributes">
+                <attribute name="string">Loại</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

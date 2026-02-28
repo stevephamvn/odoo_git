@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- LIST VIEW - Danh sách Kế hoạch Định biên -->
+    <!-- ========================================== -->
+    <record id="view_hr_staffing_plan_list" model="ir.ui.view">
+        <field name="name">hr.staffing.plan.list</field>
+        <field name="model">hr.staffing.plan</field>
+        <field name="arch" type="xml">
+            <list string="Kế hoạch Định biên" decoration-muted="status == 'cancelled'">
+                <field name="code" string="Mã kế hoạch"/>
+                <field name="company_id" string="Công ty"/>
+                <field name="year" string="Năm"/>
+                <field name="decision_number" string="Số quyết định"/>
+                <field name="decision_date" string="Ngày ký"/>
+                <field name="total_staffing" string="Tổng định biên" sum="Tổng"/>
+                <field name="total_actual" string="Tổng thực tế" sum="Tổng"/>
+                <button type="object" name="action_download_attachment" 
+                        string="Tải file"
+                        icon="fa-download" 
+                        title="Tải file quyết định"
+                        class="btn-link"
+                        invisible="not attachment_ids"/>
+                <field name="attachment_ids" column_invisible="1"/>
+                <field name="status" string="Trạng thái" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-success="status == 'confirmed'"
+                       decoration-danger="status == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- FORM VIEW - Form Kế hoạch Định biên -->
+    <!-- ========================================== -->
+    <record id="view_hr_staffing_plan_form" model="ir.ui.view">
+        <field name="name">hr.staffing.plan.form</field>
+        <field name="model">hr.staffing.plan</field>
+        <field name="arch" type="xml">
+            <form string="Kế hoạch Định biên">
+                <header>
+                    <button name="action_export_template" string="Xuất Template" type="object"
+                            class="btn-secondary" icon="fa-download"
+                            title="Xuất file Excel template để nhập định biên"/>
+                    <button name="action_import_wizard" string="Import Định biên" type="object"
+                            class="btn-secondary" icon="fa-upload"
+                            title="Import dữ liệu định biên từ file Excel"/>
+                    <button name="action_confirm" string="Xác nhận" type="object"
+                            class="btn-primary" invisible="status != 'draft'"/>
+                    <button name="action_cancel" string="Hủy" type="object"
+                            class="btn-secondary" invisible="status != 'confirmed'"/>
+                    <button name="action_draft" string="Đưa về nháp" type="object"
+                            class="btn-secondary" invisible="status == 'draft'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="code" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="info_left">
+                            <field name="decision_number"/>
+                            <field name="decision_date"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                        <group name="info_right">
+                            <field name="year"/>
+                            <field name="total_staffing"/>
+                            <field name="total_actual"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Danh sách Định biên" name="staffing_lines">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="department_id" 
+                                           options="{'no_create': True}"
+                                           string="Phòng ban"/>
+                                    <field name="department_name" column_invisible="1"/>
+                                    <field name="staffing_count"/>
+                                    <field name="actual_count"/>
+                                    <field name="difference" 
+                                           decoration-success="difference >= 0"
+                                           decoration-danger="difference &lt; 0"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Đính kèm &amp; Ghi chú" name="notes">
+                            <group string="Bản scan Quyết định">
+                                <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                            </group>
+                            <group string="Ghi chú">
+                                <field name="description" nolabel="1" 
+                                       placeholder="Ghi chú về kế hoạch định biên..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- SEARCH VIEW - Tìm kiếm Định biên -->
+    <!-- ========================================== -->
+    <record id="view_hr_staffing_plan_search" model="ir.ui.view">
+        <field name="name">hr.staffing.plan.search</field>
+        <field name="model">hr.staffing.plan</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Định biên">
+                <field name="code" string="Mã kế hoạch"/>
+                <field name="decision_number" string="Số quyết định"/>
+                <field name="company_id" string="Công ty"/>
+                <field name="year" string="Năm"/>
+                <filter string="Nháp" name="filter_draft" 
+                        domain="[('status', '=', 'draft')]"/>
+                <filter string="Đã duyệt" name="filter_confirmed" 
+                        domain="[('status', '=', 'confirmed')]"/>
+                <filter string="Đã hủy" name="filter_cancelled" 
+                        domain="[('status', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Năm hiện tại" name="filter_current_year"
+                        domain="[('year', '=', context_today().year)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Công ty" name="group_company" 
+                            context="{'group_by': 'company_id'}"/>
+                    <filter string="Năm" name="group_year" 
+                            context="{'group_by': 'year'}"/>
+                    <filter string="Trạng thái" name="group_status" 
+                            context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- IMPORT WIZARD - Form Import Định biên -->
+    <!-- ========================================== -->
+    <record id="view_hr_staffing_plan_import_wizard_form" model="ir.ui.view">
+        <field name="name">hr.staffing.plan.import.wizard.form</field>
+        <field name="model">hr.staffing.plan.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Định biên">
+                <group>
+                    <field name="plan_id" readonly="1"/>
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- ACTION - Mở danh sách Định biên -->
+    <!-- ========================================== -->
+    <record id="action_hr_staffing_plan" model="ir.actions.act_window">
+        <field name="name">Kế hoạch Định biên</field>
+        <field name="res_model">hr.staffing.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_confirmed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo kế hoạch định biên mới
+            </p>
+            <p>
+                Quản lý định biên nhân sự theo từng phòng ban, theo từng năm.
+            </p>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- MENU - Định biên (trong menu Phòng ban) -->
+    <!-- ========================================== -->
+    <menuitem id="menu_hr_staffing_plan"
+              name="Định biên"
+              parent="menu_hr_department_root"
+              action="action_hr_staffing_plan"
+              sequence="30"/>
+
+    <!-- ========================================== -->
+    <!-- EXPORT WIZARD - Xuất báo cáo Định biên -->
+    <!-- ========================================== -->
+    <record id="view_hr_staffing_plan_export_wizard_form" model="ir.ui.view">
+        <field name="name">hr.staffing.plan.export.wizard.form</field>
+        <field name="model">hr.staffing.plan.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất báo cáo Định biên">
+                <group>
+                    <group string="Điều kiện lọc">
+                        <field name="year"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="status"/>
+                    </group>
+                    <group string="Lọc theo ngày ký">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_export" string="Xuất Excel" type="object" class="btn-primary" icon="fa-file-excel-o"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_staffing_plan_export_wizard" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo Định biên</field>
+        <field name="res_model">hr.staffing.plan.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu xuất báo cáo -->
+    <menuitem id="menu_hr_staffing_plan_export"
+              name="Xuất báo cáo Định biên"
+              parent="menu_hr_department_root"
+              action="action_hr_staffing_plan_export_wizard"
+              sequence="35"/>
+    <!-- ========================================== -->
+    <!-- SEQUENCE - Mã kế hoạch tự sinh -->
+    <!-- ========================================== -->
+    <record id="seq_hr_staffing_plan" model="ir.sequence">
+        <field name="name">Mã kế hoạch định biên</field>
+        <field name="code">hr.staffing.plan</field>
+        <field name="prefix">DB/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

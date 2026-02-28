@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xxbrc_bhxh_wizard_form" model="ir.ui.view">
+        <field name="name">xxbrc.bhxh.report.wizard.form</field>
+        <field name="model">xxbrc.bhxh.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất báo cáo BHXH">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <i class="fa fa-file-excel-o text-success"/>
+                            Báo Cáo Trích Nộp BHXH, BHYT, BHTN
+                        </h1>
+                    </div>
+                    <div class="text-muted mb-3">
+                        <p>Xuất báo cáo chi tiết trích nộp bảo hiểm theo mẫu CN6</p>
+                    </div>
+                    <group>
+                        <group string="Thời Gian Báo Cáo">
+                            <field name="month" widget="selection"/>
+                            <field name="year" widget="selection"/>
+                        </group>
+                        <group string="Đơn Vị">
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Thông Tin Báo Cáo" name="info">
+                            <group>
+                                <group string="Nội dung báo cáo">
+                                    <p class="text-muted">
+                                        Báo cáo này bao gồm:
+                                        <ul>
+                                            <li>Bảo hiểm xã hội (BHXH): 17% (CTY) + 8% (NV) = 25%</li>
+                                            <li>Bảo hiểm y tế (BHYT): 3% (CTY) + 1.5% (NV) = 4.5%</li>
+                                            <li>Bảo hiểm thất nghiệp (BHTN): 1% (CTY) + 1% (NV) = 2%</li>
+                                            <li>Bảo hiểm tai nạn lao động (BHTNLĐ): 0.5% (CTY)</li>
+                                        </ul>
+                                    </p>
+                                </group>
+                                <group string="Lưu ý">
+                                    <p class="text-warning">
+                                        <i class="fa fa-info-circle"/>
+                                        Chỉ xuất các nhân viên có hợp đồng đang hoạt động trong tháng được chọn.
+                                    </p>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_print_excel" 
+                            string="Xuất File Excel" 
+                            type="object" 
+                            class="btn-primary"
+                            icon="fa-file-excel-o"/>
+                    <button string="Hủy Bỏ" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xxbrc_bhxh_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo trích nộp BHXH</field>
+        <field name="res_model">xxbrc.bhxh.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_xxbrc_bhxh_report"
+              name="Báo cáo BHXH (CN6)"
+              parent="om_hr_payroll.menu_hr_payroll_root"
+              action="action_xxbrc_bhxh_wizard"
+              sequence="50"/>
+</odoo>

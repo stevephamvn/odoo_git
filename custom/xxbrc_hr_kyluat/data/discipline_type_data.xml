@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Loại kỷ luật mặc định -->
+        <record id="discipline_type_other" model="hr.discipline.type">
+            <field name="name">Khác</field>
+            <field name="code">KHAC</field>
+            <field name="sequence">0</field>
+            <field name="description">Loại kỷ luật khác</field>
+        </record>
+        
+        <record id="discipline_type_warning" model="hr.discipline.type">
+            <field name="name">Khiển trách</field>
+            <field name="code">KHIEN_TRACH</field>
+            <field name="sequence">1</field>
+            <field name="description">Hình thức khiển trách bằng văn bản</field>
+        </record>
+        
+        <record id="discipline_type_demotion" model="hr.discipline.type">
+            <field name="name">Hạ bậc lương</field>
+            <field name="code">HA_BAC_LUONG</field>
+            <field name="sequence">2</field>
+            <field name="description">Hạ bậc lương trong thời gian nhất định</field>
+        </record>
+        
+        <record id="discipline_type_dismiss" model="hr.discipline.type">
+            <field name="name">Cách chức</field>
+            <field name="code">CACH_CHUC</field>
+            <field name="sequence">3</field>
+            <field name="description">Cách chức vụ đang đảm nhận</field>
+        </record>
+        
+        <record id="discipline_type_termination" model="hr.discipline.type">
+            <field name="name">Sa thải</field>
+            <field name="code">SA_THAI</field>
+            <field name="sequence">4</field>
+            <field name="description">Chấm dứt hợp đồng lao động do vi phạm kỷ luật</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <record id="maintenance_fund_line_list_view" model="ir.ui.view">
+            <field name="name">maintenance.fund.line.list</field>
+            <field name="model">maintenance.fund.line</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" default_order="sequence">
+                    <field name="sequence" widget="handle" width="50px"/>
+                    <field name="service_name" width="350px"/>
+                    <field name="fixed_price" widget="monetary" width="120px"/>
+                    <field name="qty_q1" width="120px"/>
+                    <field name="qty_cc_ks" width="120px"/>
+                    <field name="total_qty" readonly="1" width="150px" sum="Tổng SL"/>
+                    <field name="total_salary" readonly="1" widget="monetary" sum="Tổng lương" decoration-success="1" width="200px"/>
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="maintenance_fund_sheet_form_view" model="ir.ui.view">
+            <field name="name">maintenance.fund.sheet.form</field>
+            <field name="model">maintenance.fund.sheet</field>
+            <field name="arch" type="xml">
+                <form string="Bảng tính Quỹ lương Bảo trì">
+                    <header>
+                        <button name="action_confirm" string="Xác nhận" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_done" string="Hoàn thành" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'confirmed'"/>
+                        <button name="action_draft" string="Đặt về nháp" 
+                                type="object"
+                                invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar" 
+                               statusbar_visible="draft,confirmed,done"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_import_maintenance_fund)d" 
+                                    string="Import Excel" 
+                                    type="action" 
+                                    class="oe_stat_button" 
+                                    icon="fa-upload"
+                                    invisible="state != 'draft'">
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <label for="month" string="Tháng/Năm"/>
+                                <div class="o_row">
+                                    <field name="month" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                    <span class="oe_inline"> / </span>
+                                    <field name="year" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"
+                                       readonly="state != 'draft'"/>
+                                
+                                <field name="department_id" 
+                                       readonly="state != 'draft'"
+                                       options="{'no_create': True}"/>
+                                
+                                <field name="total_monthly_salary_fund" widget="monetary"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="📋 Chi tiết Quỹ lương">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="line_ids" 
+                                       readonly="state == 'done'"/>
+                            </page>
+                            <page string="📝 Ghi chú">
+                                <field name="note" placeholder="Ghi chú thêm..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                </form>
+            </field>
+        </record>
+
+        <record id="maintenance_fund_sheet_list_view" model="ir.ui.view">
+            <field name="name">maintenance.fund.sheet.list</field>
+            <field name="model">maintenance.fund.sheet</field>
+            <field name="arch" type="xml">
+                <list string="Quỹ lương Bảo trì" 
+                      default_order="year desc, month desc">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="department_id" optional="show"/>
+                    <field name="total_monthly_salary_fund" widget="monetary" sum="Tổng cộng"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'done'"
+                           decoration-info="state == 'confirmed'"
+                           decoration-muted="state == 'draft'"/>
+                </list>
+            </field>
+        </record>
+        <record id="maintenance_fund_sheet_action" model="ir.actions.act_window">
+            <field name="name">Quỹ lương tháng Bảo trì</field>
+            <field name="res_model">maintenance.fund.sheet</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            id="menu_hr_maintenance_root"
+            name="Bảo trì"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            sequence="170"/>
+
+        <menuitem
+            id="menu_maintenance_fund_sheet"
+            name="Quỹ lương tháng Bảo trì"
+            parent="menu_hr_maintenance_root"
+            action="maintenance_fund_sheet_action"
+            sequence="10"/>
+
+        <record id="seq_maintenance_fund_sheet" model="ir.sequence">
+            <field name="name">Maintenance Fund Sheet</field>
+            <field name="code">maintenance.fund.sheet</field>
+            <field name="prefix">QUYLUONG-BT</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

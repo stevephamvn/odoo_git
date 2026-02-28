@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="hr_employee_policy_view_tree" model="ir.ui.view">
+        <field name="name">hr.employee.policy.view.tree</field>
+        <field name="model">hr.employee.policy</field>
+        <field name="arch" type="xml">
+            <list string="Phiếu Chính sách Chế độ">
+                
+                <field name="name" optional="hide"/>
+                <field name="decision_number"/>
+                <field name="policy_category_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_from" optional="show "/>
+                <field name="date_to" optional="show"/>
+                <field name="quota" optional="show"/>
+                <field name="quota_type" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-muted="state == 'draft'" decoration-info="state == 'confirmed'" decoration-success="state == 'approved'" decoration-danger="state == 'cancelled'"/>
+                
+                <button name="action_download_attachments" type="object" icon="fa-download" title="Tải file đính kèm"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="hr_employee_policy_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.policy.view.form</field>
+        <field name="model">hr.employee.policy</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu Chính sách Chế độ">
+                <header>
+                    <button name="action_confirm" string="Xác nhận" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Duyệt" type="object" class="btn-success" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Hủy" type="object" class="btn-danger" invisible="state in ('cancelled', 'approved')"/>
+                    <button name="action_draft" string="Đặt về nháp" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="File đính kèm"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="decision_number"/>
+                            <field name="policy_category_id"/>
+                            <field name="proposal_attachment_ids" widget="many2many_binary" string="Đính kèm tờ trình"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Thông tin nhân viên">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="job_id"/>
+                        </group>
+                    </group>
+                    <group string="Thời gian và Định mức">
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="quota_type"/>
+                            <field name="quota"/>
+                            <field name="currency_id" invisible="quota_type != 'amount'"/>
+                        </group>
+                    </group>
+                    <group string="File đính kèm">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Ghi chú">
+                        <field name="note" nolabel="1" colspan="2" placeholder="Nhập ghi chú..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="hr_employee_policy_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.policy.view.search</field>
+        <field name="model">hr.employee.policy</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Phiếu Chính sách">
+                <field name="name"/>
+                <field name="decision_number"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <separator/>
+                <filter string="Nháp" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Xác nhận" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Đã duyệt" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Đã hủy" name="filter_cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Tháng này" name="filter_this_month" domain="[('date_from', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')), ('date_from', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Nhân viên" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Phòng ban" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Tháng" name="group_month" context="{'group_by': 'date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="hr_employee_policy_action" model="ir.actions.act_window">
+        <field name="name">Phiếu Chính sách Chế độ</field>
+        <field name="res_model">hr.employee.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo phiếu chính sách chế độ mới
+            </p>
+            <p>
+                Quản lý các phiếu chính sách chế độ của nhân viên như ốm đau, thai sản, hiếu hỷ...
+            </p>
+        </field>
+    </record>
+</odoo>

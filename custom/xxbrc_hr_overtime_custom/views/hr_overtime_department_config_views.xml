@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="view_hr_department_overtime_calc_type_list" model="ir.ui.view">
+    <field name="name">hr.department.overtime.calc.type.list</field>
+    <field name="model">hr.department</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="overtime_calc_type"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_department_overtime_calc_type_form" model="ir.ui.view">
+    <field name="name">hr.department.overtime.calc.type.form</field>
+    <field name="model">hr.department</field>
+    <field name="arch" type="xml">
+      <form string="Cấu hình tính lương ngoài giờ, trực theo phòng ban">
+        <sheet>
+          <group>
+            <field name="name" readonly="1"/>
+            <field name="company_id" readonly="1"/>
+            <field name="overtime_calc_type"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_hr_department_overtime_calc_type" model="ir.actions.act_window">
+    <field name="name">Cấu hình tính lương ngoài giờ, trực theo phòng ban</field>
+    <field name="res_model">hr.department</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_hr_department_overtime_calc_type_list"/>
+    <field name="domain">[('company_id', 'in', context.get('allowed_company_ids', []))]</field>
+    <field name="context">{'default_company_id': (context.get('allowed_company_ids') or [False])[0]}</field>
+  </record>
+
+</odoo>
+
+

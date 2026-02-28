@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Work Entry Type: OT Ngày thường -->
+        <record id="work_entry_type_ot_normal" model="hr.work.entry.type">
+            <field name="name">OT Ngày thường</field>
+            <field name="code">OT_NORMAL</field>
+            <field name="sequence">21</field>
+            <field name="color">2</field>
+        </record>
+        
+        <!-- Work Entry Type: OT Ngày nghỉ -->
+        <record id="work_entry_type_ot_weekend" model="hr.work.entry.type">
+            <field name="name">OT Ngày nghỉ</field>
+            <field name="code">OT_WEEKEND</field>
+            <field name="sequence">22</field>
+            <field name="color">4</field>
+        </record>
+        
+        <!-- Work Entry Type: OT Ngày lễ -->
+        <record id="work_entry_type_ot_holiday" model="hr.work.entry.type">
+            <field name="name">OT Ngày lễ</field>
+            <field name="code">OT_HOLIDAY</field>
+            <field name="sequence">23</field>
+            <field name="color">1</field>
+        </record>
+    </data>
+</odoo>

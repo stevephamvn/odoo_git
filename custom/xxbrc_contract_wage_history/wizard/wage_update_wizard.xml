@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wage_update_wizard_form" model="ir.ui.view">
+        <field name="name">wage.update.wizard.form</field>
+        <field name="model">wage.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Điều chỉnh Lương Hợp đồng">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Điều Chỉnh Lương</h1>
+                    </div>
+                    <group>
+                        <field name="contract_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <group string="Thông Tin Lương">
+                            <field name="current_wage" widget="monetary" readonly="1"/>
+                            <field name="new_wage" widget="monetary" class="oe_inline"/>
+                        </group>
+                        <group string="Chi Tiết Điều Chỉnh">
+                            <field name="date_apply"/>
+                            <field name="reason" placeholder="Ví dụ: Tăng lương định kỳ, thăng chức, đánh giá hiệu suất..."/>
+                        </group>
+                    </group>
+                    <group string="Tài Liệu Đính Kèm">
+                        <field name="attachment_ids" widget="many2many_binary" 
+                               string="Đính kèm File (PDF, Ảnh)"
+                               options="{'accepted_file_extensions': '.pdf,.png,.jpg,.jpeg,.gif'}"/>
+                        <div class="text-muted">
+                            <small>Có thể đính kèm quyết định điều chỉnh lương, biên bản thỏa thuận, hoặc tài liệu liên quan khác</small>
+                        </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_wage_change" string="Xác Nhận &amp; Lưu" type="object" class="btn-primary"/>
+                    <button string="Hủy bỏ" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

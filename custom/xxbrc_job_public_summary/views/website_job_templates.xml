@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="xxbrc_job_detail_use_description" inherit_id="website_hr_recruitment.detail">
+    <xpath expr="//div[@t-field='job.website_description']" position="replace">
+
+      <section class="xxbrc-job-summary-wrap">
+        <div class="container">
+          <div class="xxbrc-job-summary-card">
+            <h3 class="xxbrc-job-summary-title">Tóm tắt công việc</h3>
+
+            <t t-if="job.description">
+              <div class="xxbrc-job-summary-content" t-field="job.description"/>
+            </t>
+            <t t-else="">
+              <p class="xxbrc-job-empty">Chưa cập nhật tóm tắt công việc.</p>
+            </t>
+
+          </div>
+        </div>
+      </section>
+
+    </xpath>
+  </template>
+</odoo>

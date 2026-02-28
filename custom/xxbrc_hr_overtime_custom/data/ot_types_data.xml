@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- 1. Ngày thường -->
+  <record id="ot_type_weekday_shift1" model="hr.overtime.type">
+    <field name="name">Ngày thường - Ca 1 (5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NT_CA1</field>
+  </record>
+  <record id="ot_type_weekday_shift2_95" model="hr.overtime.type">
+    <field name="name">Ngày thường - Ca 2 (9,5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NT_CA2_95</field>
+  </record>
+  <record id="ot_type_weekday_shift2_145" model="hr.overtime.type">
+    <field name="name">Ngày thường - Ca 2 (14,5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NT_CA2_145</field>
+  </record>
+
+  <!-- 2. Ngày nghỉ -->
+  <record id="ot_type_offday_shift1" model="hr.overtime.type">
+    <field name="name">Ngày nghỉ - Ca 1 (5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NN_CA1</field>
+  </record>
+  <record id="ot_type_offday_shift2_95" model="hr.overtime.type">
+    <field name="name">Ngày nghỉ - Ca 2 (9,5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NN_CA2_95</field>
+  </record>
+  <record id="ot_type_offday_shift2_145" model="hr.overtime.type">
+    <field name="name">Ngày nghỉ - Ca 2 (14,5g)</field>
+    <field name="rate">0</field>
+    <field name="code">OT_NN_CA2_145</field>
+  </record>
+
+  <!-- 3. Ngày lễ -->
+  <record id="ot_type_holiday_shift" model="hr.overtime.type">
+    <field name="name">Ngày lễ</field>
+    <field name="rate">3.0</field>
+    <field name="code">OT_LE</field>
+  </record>
+</odoo>

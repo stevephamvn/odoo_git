@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit form Tài khoản ngân hàng (res.partner.bank) -->
+    <record id="view_partner_bank_form_inherit_my_custom_hr" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.inherit.my.custom.hr</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <!-- Đổi nhãn cho một số trường quan trọng -->
+            <xpath expr="//field[@name='bank_id']" position="attributes">
+                <attribute name="string">Ngân hàng</attribute>
+            </xpath>
+            <xpath expr="//field[@name='acc_number']" position="attributes">
+                <attribute name="string">Số tài khoản</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit form Ngân hàng (res.bank) 
+    <record id="view_bank_form_inherit_my_custom_hr" model="ir.ui.view">
+        <field name="name">res.bank.form.inherit.my.custom.hr</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.view_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Tên ngân hàng</attribute>
+            </xpath>
+        </field>
+    </record>-->
+</odoo>

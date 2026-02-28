@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="view_ot_summary_m_wizard_form" model="ir.ui.view">
+    <field name="name">ot.summary.m.wizard.form</field>
+    <field name="model">ot.summary.m.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Bảng thanh toán Lương ngoài giờ">
+        <header>
+          <button name="action_export_excel" string="Xuất Excel" type="object" class="btn-primary"/>
+          <field name="filename" invisible="1"/>
+          <field name="file" filename="filename" readonly="1" invisible="not file"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="department_id" options="{'no_create': True}"/>
+              <field name="payroll_year"/>
+              <field name="payroll_period"/>
+              
+            </group>
+          </group>
+          <field name="summary_html" nolabel="1"/>
+        </sheet>
+        <footer>
+          <button string="Đóng" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_ot_summary_m_wizard" model="ir.actions.act_window">
+    <field name="name">Bảng thanh toán Lương ngoài giờ</field>
+    <field name="res_model">ot.summary.m.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_ot_summary_m_wizard_form"/>
+    <field name="target">current</field>
+  </record>
+
+</odoo>
+
+

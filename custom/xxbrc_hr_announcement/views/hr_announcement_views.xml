@@ -1,0 +1,173 @@
+<odoo>
+    <!-- Kế thừa view tree từ module gốc hr_reward_warning -->
+    <record id="hr_announcement_view_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.announcement.view.tree.inherit</field>
+        <field name="model">hr.announcement</field>
+        <field name="inherit_id" ref="hr_reward_warning.hr_announcement_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Thay đổi string của list -->
+            <list position="attributes">
+                <attribute name="string">Thi đua khen thưởng</attribute>
+            </list>
+            <!-- Xóa field announcement_reason -->
+            <field name="announcement_reason" position="replace"/>
+            <!-- Thay thế field state với widget badge -->
+            <field name="state" position="replace">
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'to_approve'"/>
+            </field>
+            <!-- Thêm các field mới sau field name -->
+            <field name="name" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="string">Tên hồ sơ</attribute>
+            </field>
+            <field name="name" position="after">
+                <field name="submission_code" optional="hide"/>
+                <field name="decision_number"/>
+                <field name="decision_date"/>
+                <field name="reward_level" widget="badge" 
+                       decoration-info="reward_level == 'ldtt'" 
+                       decoration-success="reward_level == 'bk_cp'"/>
+                <field name="decision_summary"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Kế thừa view form từ module gốc hr_reward_warning -->
+    <record id="hr_announcement_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.announcement.view.form.inherit</field>
+        <field name="model">hr.announcement</field>
+        <field name="inherit_id" ref="hr_reward_warning.hr_announcement_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thay đổi string của form -->
+            <form position="attributes">
+                <attribute name="string">Chi tiết Thi đua khen thưởng</attribute>
+            </form>
+            <!-- Thay đổi header buttons -->
+            <button name="action_sent_announcement" position="replace">
+                <button string="Gửi duyệt" class="btn-primary" type="object" name="action_sent_announcement" invisible="state != 'draft'"/>
+            </button>
+            <button name="action_approve_announcement" position="replace">
+                <button string="Duyệt" class="btn-success" groups="hr.group_hr_manager" type="object" name="action_approve_announcement" invisible="state != 'to_approve'"/>
+            </button>
+            <button name="action_reject_announcement" position="replace">
+                <button string="Từ chối" class="btn-secondary" groups="hr.group_hr_manager" type="object" name="action_reject_announcement" invisible="state != 'to_approve'"/>
+            </button>
+            <!-- Thêm button Về nháp -->
+            <button name="action_reject_announcement" position="after">
+                <button string="Về nháp" type="object" name="action_reset_draft" invisible="state not in ['rejected', 'approved']"/>
+            </button>
+            <!-- Thay đổi statusbar -->
+            <field name="state" position="attributes">
+                <attribute name="statusbar_visible">draft,to_approve,approved</attribute>
+            </field>
+            <!-- Thay đổi title section -->
+            <label for="name" position="replace">
+                <label for="name" string="Tên hồ sơ"/>
+            </label>
+			<label for="announcement_reason" position="replace">
+                <label for="announcement_reason" string="Tiêu đề đầy đủ"/>
+            </label>
+            <field name="name" position="attributes">
+                <attribute name="placeholder">VD: Khen thưởng nhân viên xuất sắc quý I...</attribute>
+                <attribute name="readonly">state != 'draft'</attribute>
+            </field>
+            <!-- Thay đổi is_announcement trong options_active -->
+            <label for="is_announcement" position="replace">
+                <label for="is_announcement" class="oe_inline" string="Thông báo chung"/>
+            </label>
+            <field name="is_announcement" position="attributes">
+                <attribute name="readonly">name != False</attribute>
+            </field>
+            <!-- Thêm submission_code sau h1 -->
+            <h1 position="after">
+                <label for="submission_code"/>
+                <h2><field name="submission_code" placeholder="Mã tờ trình (VD: TTR-2024-001)" readonly="state != 'draft'"/></h2>
+            </h1>
+            <!-- Thay thế group đầu tiên (group chứa announcement_reason) từ form cũ -->
+            <xpath expr="//div[@class='oe_title']/following-sibling::group[1]" position="replace">
+                <group>
+                    <label for="announcement_reason" string="Tiêu đề đầy đủ"/>
+                    <div>
+                        <field name="announcement_reason" readonly="state != 'draft'"/>
+                    </div>
+                </group>
+            </xpath>
+            <!-- Thay thế group thứ 2 (group chứa date_start, employee_ids, requested_date, etc.) từ form cũ -->
+            <xpath expr="//group[./group/field[@name='requested_date']]" position="replace">
+                <group>
+                    <group string="Phạm vi &amp; Đối tượng">
+                    <field name="decision_scope" widget="radio" readonly="state != 'draft'" options="{'horizontal': true}"/>
+                    <field name="announcement_type" invisible="1"/>
+                    <field name="employee_ids" widget="many2many_tags" 
+                           invisible="decision_scope != 'individual'" 
+                           required="decision_scope == 'individual'"
+                           readonly="state != 'draft'"/>
+                    <field name="department_ids" widget="many2many_tags" 
+                           invisible="decision_scope != 'collective'"
+                           required="decision_scope == 'collective'"
+                           readonly="state != 'draft'"/>
+                    <field name="position_ids" widget="many2many_tags"
+                           invisible="decision_scope != 'individual' or announcement_type != 'job_position'"
+                           readonly="state != 'draft'"/>
+                    <field name="date_start" readonly="state != 'draft'"/>
+                    <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                </group>
+                <group string="Hồ sơ &amp; Tài liệu">
+                    <field name="date_end" readonly="state != 'draft'"/>
+                    <field name="achievement_report_filename" invisible="1"/>
+                    <field name="achievement_report_file" filename="achievement_report_filename" widget="binary" readonly="state != 'draft'"/>
+                    <field name="decision_filename" invisible="1"/>
+                    <field name="decision_file" filename="decision_filename" widget="binary" readonly="state != 'draft'"/>
+                    <field name="attachment_id" widget="many2many_binary" string="Đính kèm tờ trình" readonly="state != 'draft'"/>
+                    </group>
+                </group>
+            </xpath>
+            <!-- Thêm các group mới sau group đã replace -->
+            <group position="after">
+                <group string="Thông tin Quyết định Khen thưởng">
+                    <group>
+                        <field name="decision_number" readonly="state != 'draft'"/>
+                        <field name="decision_date" readonly="state != 'draft'"/>
+                        <field name="issuing_unit" placeholder="VD: UBND Thành phố..." readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <field name="signer_name" readonly="state != 'draft'"/>
+                        <field name="signer_position" readonly="state != 'draft'"/>
+                    </group>
+                </group>
+                <group string="Nội dung Khen thưởng">
+                    <group>
+                        <field name="emulation_title" readonly="state != 'draft'"/>
+                        <field name="reward_level" readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <field name="decision_summary" placeholder="Tóm tắt nội dung quyết định..." readonly="state != 'draft'"/>
+                    </group>
+                    <field name="reward_content" placeholder="Nội dung chi tiết hình thức khen thưởng..." readonly="state != 'draft'"/>
+                </group>
+            </group>
+            <!-- Thay đổi page name trong notebook -->
+            <page name="announcement" position="attributes">
+                <attribute name="string">Mẫu in Thông báo</attribute>
+            </page>
+        </field>
+    </record>
+
+    <!-- Kế thừa và sửa đổi action từ module gốc hr_reward_warning -->
+    <record id="hr_reward_warning.hr_announcement_action" model="ir.actions.act_window">
+        <field name="name">Hồ sơ thi đua khen thưởng</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Tạo mới hồ sơ thi đua khen thưởng
+          </p>
+        </field>
+    </record>
+
+    <!-- Kế thừa và sửa đổi menu gốc từ hr_reward_warning -->
+    <menuitem id="hr_reward_warning.hr_announcement_menu_root" 
+              name="Thi đua khen thưởng"
+              sequence="30"/>
+    <menuitem id="hr_reward_warning.hr_announcement_menu_view_announcements" 
+              name="Thi đua khen thưởng"/>
+
+</odoo>

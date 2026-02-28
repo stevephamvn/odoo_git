@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit hr.job form view to add sequence field -->
+    <record id="view_hr_job_form_inherit_sequence" model="ir.ui.view">
+        <field name="name">hr.job.form.inherit.sequence</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <!-- Add sequence field after name field -->
+            <xpath expr="//div[@class='oe_title']/h1/field[@name='name']" position="after">
+                <div class="o_row mt-2">
+                    <label for="sequence" string="Thứ tự:" class="me-2"/>
+                    <field name="sequence" class="oe_inline" style="width: 50px !important; font-size: 14px !important;"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit hr.contract.type form view to add sequence field -->
+    <record id="hr_contract_type_view_form_inherit_sequence" model="ir.ui.view">
+        <field name="name">hr.contract.type.form.inherit.sequence</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add sequence field at the beginning -->
+            <xpath expr="//group//field[@name='name']" position="after">
+                <field name="sequence"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

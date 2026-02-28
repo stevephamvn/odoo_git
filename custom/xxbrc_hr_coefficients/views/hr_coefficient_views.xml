@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_hr_coefficient_list" model="ir.ui.view">
+            <field name="name">hr.coefficient.list</field>
+            <field name="model">hr.coefficient</field>
+            <field name="arch" type="xml">
+                <list string="Hệ số CV/KSP">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="he_so_cv"/>
+                    <field name="he_so_ksp"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_coefficient_form" model="ir.ui.view">
+            <field name="name">hr.coefficient.form</field>
+            <field name="model">hr.coefficient</field>
+            <field name="arch" type="xml">
+                <form string="Hệ số CV/KSP">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Phạm vi Áp dụng">
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            
+                            <group string="Giá trị Hệ số">
+                                <field name="he_so_cv"/>
+                                <field name="he_so_ksp"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hr_coefficient" model="ir.actions.act_window">
+            <field name="name">Hệ số CV/KSP</field>
+            <field name="res_model">hr.coefficient</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            id="menu_hr_coefficient_root"
+            name="Quản lý Hệ số"
+            sequence="151"/>
+
+        <menuitem
+            id="menu_hr_coefficient_main"
+            name="Hệ số CV/KSP"
+            parent="menu_hr_coefficient_root"
+            action="action_hr_coefficient"
+            sequence="10"/>
+
+    </data>
+</odoo>

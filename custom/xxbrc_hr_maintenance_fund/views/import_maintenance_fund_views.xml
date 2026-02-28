@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View cho Wizard Upload File -->
+        <record id="import_maintenance_fund_wizard_form_view" model="ir.ui.view">
+            <field name="name">import.maintenance.fund.wizard.form</field>
+            <field name="model">import.maintenance.fund.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Quỹ lương từ Excel">
+                    <sheet>
+                        <group>
+                            <field name="sheet_id" readonly="1"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" 
+                                   widget="binary" 
+                                   string="Chọn file Excel"/>
+                        </group>
+
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                <h4>📋 Hướng dẫn Import Quỹ lương:</h4>
+                                <p>File Excel cần có 4 cột, theo đúng thứ tự (hàng tiêu đề sẽ được bỏ qua):</p>
+                                
+                                <ul>
+                                    <li><strong>Cột A: Dịch vụ</strong> (Vd: "Điểm chính (HFC)")</li>
+                                    <li><strong>Cột B: Đơn giá khoán</strong> (Vd: 1950)</li>
+                                    <li><strong>Cột C: Số lượng DV Q1</strong> (Vd: 100)</li>
+                                    <li><strong>Cột D: Số lượng DV CC-KS</strong> (Vd: 50)</li>
+                                </ul>
+                                <p><em>Lưu ý: "Tổng số lượng" và "Tổng lương" sẽ được tự động tính toán.</em></p>
+                            </div>
+                        </group>
+                    </sheet>
+
+                    <footer>
+                        <button name="action_import_file" string="Import" 
+                                type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action để mở Wizard -->
+        <record id="action_import_maintenance_fund" model="ir.actions.act_window">
+            <field name="name">Import Quỹ lương</field>
+            <field name="res_model">import.maintenance.fund.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Root Menu -->
+    <menuitem id="menu_shift_duty_root"
+              name="Quản lý ca trực"
+              sequence="60"
+              web_icon="shift_duty_pricing,static/description/icon.png"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_shift_duty_config"
+              name="Cấu hình"
+              parent="menu_shift_duty_root"
+              sequence="10"/>
+
+    <!-- Shift Duty Pricing Menu -->
+    <menuitem id="menu_shift_duty_pricing"
+              name="Đơn giá ca trực"
+              parent="menu_shift_duty_config"
+              action="action_shift_duty_pricing"
+              sequence="10"/>
+
+</odoo>

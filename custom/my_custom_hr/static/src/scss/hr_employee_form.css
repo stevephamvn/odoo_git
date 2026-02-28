@@ -1,0 +1,39 @@
+/* ===== HR EMPLOYEE – INPUT BORDER ===== */
+.o_hr_box .o_input,
+.o_hr_box input,
+.o_hr_box textarea,
+.o_hr_box select {
+    border: 1px solid #c9ccd6 !important;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background-color: #ffffff;
+}
+
+/* Khi focus */
+.o_hr_box .o_input:focus,
+.o_hr_box input:focus,
+.o_hr_box textarea:focus,
+.o_hr_box select:focus {
+    border-color: #5b9cff;
+    box-shadow: 0 0 0 1px rgba(91, 156, 255, 0.3);
+}
+
+/* Label phía trên */
+.o_hr_box .o_form_label {
+    font-weight: 500;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #3a3a3a;
+}
+
+.o_hr_readonly_box .o_field_widget {
+    border: 1px solid #ced4da;
+    /* giống input */
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    /* nền xám readonly */
+    padding: 6px 8px;
+    min-height: 38px;
+    /* chiều cao input */
+    margin-bottom: 8px;
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="subscription_price_line_list_view" model="ir.ui.view">
+            <field name="name">subscription.price.line.list</field>
+            <field name="model">subscription.price.line</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="percentage" string="Tỷ lệ % số hộ"/>
+                    <field name="thc" widget="monetary"/>
+                    <field name="net" widget="monetary"/>
+                    <field name="kts" widget="monetary"/>
+                    <field name="dvb_t2" widget="monetary"/>
+                    <field name="xang" widget="monetary"/>
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="subscription_price_header_form_view" model="ir.ui.view">
+            <field name="name">subscription.price.header.form</field>
+            <field name="model">subscription.price.header</field>
+            <field name="arch" type="xml">
+                <form string="Đơn giá trợ cấp thuê bao">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="VD: Bảng giá Q1 2025"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="active" widget="boolean_toggle"/>
+                                <label for="date_from" string="Thời gian hiệu lực"/>
+                                <div class="o_row">
+                                    <field name="date_from" required="1" class="oe_inline"/>
+                                    <span class="oe_inline"> → </span>
+                                    <field name="date_to" required="1" class="oe_inline"/>
+                                </div>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="📋 Bảng đơn giá">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="line_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="subscription_price_header_list_view" model="ir.ui.view">
+            <field name="name">subscription.price.header.list</field>
+            <field name="model">subscription.price.header</field>
+            <field name="arch" type="xml">
+                <list string="Đơn giá trợ cấp thuê bao" default_order="date_from desc">
+                    <field name="name"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="active" widget="boolean_toggle" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="subscription_price_header_search_view" model="ir.ui.view">
+            <field name="name">subscription.price.header.search</field>
+            <field name="model">subscription.price.header</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm Đơn giá trợ cấp">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    
+                    <filter string="Đang áp dụng" name="active_configs" 
+                            domain="[('active', '=', True), ('date_from', '&lt;=', context_today()), ('date_to', '&gt;=', context_today())]"/>
+                    
+                    <filter string="Sắp áp dụng" name="future_configs" 
+                            domain="[('active', '=', True), ('date_from', '&gt;', context_today())]"/>
+                    
+                    <filter string="Đã hết hạn" name="expired_configs" 
+                            domain="[('date_to', '&lt;', context_today())]"/>
+                    
+                    <separator/>
+                    
+                    <filter string="Kích hoạt" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Không kích hoạt" name="inactive" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+                        <filter string="Trạng thái" name="group_active" context="{'group_by': 'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="subscription_price_header_action" model="ir.actions.act_window">
+            <field name="name">Đơn giá trợ cấp thuê bao</field>
+            <field name="res_model">subscription.price.header</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active_configs': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Chưa có bảng giá nào.
+                </p>
+                <p>
+                    Nhấn "Tạo mới" để thêm bảng đơn giá theo thời gian áp dụng.
+                </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_subscription_parent"
+            name="Thuê bao"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            sequence="101"/>
+
+        <menuitem
+            id="menu_subscription_price"
+            name="Đơn giá trợ cấp thuê bao"
+            parent="menu_subscription_parent"
+            action="subscription_price_header_action"
+            sequence="20"/>
+
+    </data>
+</odoo>

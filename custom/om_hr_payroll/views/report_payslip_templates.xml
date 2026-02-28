@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 14px;">
+                        
+                        <h2 class="text-center mt16">PHIẾU LƯƠNG THÁNG <span t-esc="o.date_from.strftime('%m/%Y')"/></h2>
+                        <h4 class="text-center" t-field="o.name"/>
+
+                        <div class="row mt32 mb16" id="employee_info">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td style="width: 150px;"><strong>Nhân viên:</strong></td>
+                                        <td><span t-field="o.employee_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mã NV:</strong></td>
+                                        <td><span t-field="o.employee_id.x_manhanvien"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Chức vụ:</strong></td>
+                                        <td><span t-field="o.employee_id.job_id"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td style="width: 150px;"><strong>Kỳ lương:</strong></td>
+                                        <td>
+                                            <span t-field="o.date_from" t-options='{"format": "dd/MM/yyyy"}'/> - 
+                                            <span t-field="o.date_to" t-options='{"format": "dd/MM/yyyy"}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Số tham chiếu:</strong></td>
+                                        <td><span t-field="o.number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tài khoản NH:</strong></td>
+                                        <td><span t-field="o.employee_id.bank_account_id"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row" id="salary_details">
+                            
+                            <div class="col-6">
+                                <h4 style="border-bottom: 2px solid #999;">Thu Nhập</h4>
+                                <table class="table table-sm table-hover">
+                                    <t t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code not in ['DED', 'NET', 'GROSS'])" t-as="line">
+                                        <tr>
+                                            <td><span t-field="line.name"/></td>
+                                            <td class="text-right">
+                                                <span t-esc="line.total" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+
+                            <div class="col-6">
+                                <h4 style="border-bottom: 2px solid #999;">Khấu Trừ</h4>
+                                <table class="table table-sm table-hover">
+                                    <t t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'DED')" t-as="line">
+                                        <tr>
+                                            <td><span t-field="line.name"/></td>
+                                            <td class="text-right">
+                                                <span t-esc="line.total" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row justify-content-end mt16" id="salary_summary">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr class="table-light" style="border-top: 1px solid #ccc; border-bottom: 1px solid #ccc;">
+                                        <td class="font-weight-bold">TỔNG THU NHẬP (GROSS)</td>
+                                        <td class="text-right font-weight-bold">
+                                            <span t-esc="o.line_ids.filtered(lambda l: l.code == 'GROSS').total" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="font-weight-bold">TỔNG KHẤU TRỪ</td>
+                                        <td class="text-right font-weight-bold">
+                                            <t t-set="total_deduction" t-value="sum(l.total for l in o.line_ids if l.category_id.code == 'DED')"/>
+                                            <span t-esc="total_deduction" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+                                    <tr class="table-success" style="font-size: 1.2em; border-top: 2px solid #555; border-bottom: 2px solid #555;">
+                                        <td class="font-weight-bold">THỰC LĨNH (NET)</td>
+                                        <td class="text-right font-weight-bold">
+                                            <span t-esc="o.line_ids.filtered(lambda l: l.code == 'NET_LK').total" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 80px;" id="signatures">
+                            <div class="col-4 text-center">
+                                <p class="font-weight-bold">Người lập biểu</p>
+                                <p style="margin-top: 60px;">(Ký, họ tên)</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <p class="font-weight-bold">Kế toán trưởng</p>
+                                <p style="margin-top: 60px;">(Ký, họ tên)</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <p class="font-weight-bold">Giám đốc</p>
+                                <p style="margin-top: 60px;">(Ký, họ tên)</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

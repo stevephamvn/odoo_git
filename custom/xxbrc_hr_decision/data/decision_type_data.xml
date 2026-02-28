@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="decision_type_bo_nhiem" model="hr.decision.type">
+            <field name="name">Quyết định bổ nhiệm</field>
+            <field name="code">QD_BO_NHIEM</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="decision_type_mien_nhiem" model="hr.decision.type">
+            <field name="name">Quyết định miễn nhiệm/thôi nhiệm</field>
+            <field name="code">QD_MIEN_NHIEM</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="decision_type_dieu_dong" model="hr.decision.type">
+            <field name="name">Quyết định điều động</field>
+            <field name="code">QD_DIEU_DONG</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="decision_type_kiem_nhiem" model="hr.decision.type">
+            <field name="name">Quyết định kiêm nhiệm/thôi kiêm nhiệm</field>
+            <field name="code">QD_KIEM_NHIEM</field>
+            <field name="sequence">35</field>
+        </record>
+        <record id="decision_type_luan_chuyen" model="hr.decision.type">
+            <field name="name">Quyết định luân chuyển</field>
+            <field name="code">QD_LUAN_CHUYEN</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="decision_type_nang_luong" model="hr.decision.type">
+            <field name="name">Quyết định nâng lương/ giảm bậc/ xếp lương</field>
+            <field name="code">QD_NANG_LUONG</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="decision_type_nghi_viec" model="hr.decision.type">
+            <field name="name">Quyết định nghỉ việc</field>
+            <field name="code">QD_NGHI_VIEC</field>
+            <field name="sequence">60</field>
+        </record>     
+        <record id="decision_type_khac" model="hr.decision.type">
+            <field name="name">Quyết định khác</field>
+            <field name="code">QD_KHAC</field>
+            <field name="sequence">99</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Báo cáo danh sách nhân viên chi tiết -->
+    <template id="report_employee_list_detailed">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">DANH SÁCH NHÂN VIÊN CHI TIẾT</h2>
+                    <p class="text-center">
+                        <t t-if="data and data.get('date_from') and data.get('date_to')">
+                            Từ ngày <span t-esc="data['date_from']"/> đến ngày <span t-esc="data['date_to']"/>
+                        </t>
+                    </p>
+                    <br/>
+                    
+                    <t t-foreach="departments" t-as="dept_name" t-key="dept_name">
+                        <h4><t t-esc="dept_name"/></h4>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr style="background-color: #4472C4; color: white;">
+                                    <th>STT</th>
+                                    <th>Mã NV</th>
+                                    <th>Họ và tên</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Giới tính</th>
+                                    <th>Chức vụ</th>
+                                    <th>Ngày vào làm</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="idx" t-value="1"/>
+                                <t t-foreach="departments[dept_name]" t-as="emp" t-key="emp.id">
+                                    <tr>
+                                        <td><t t-esc="idx"/></td>
+                                        <td><span t-field="emp.x_manhanvien"/></td>
+                                        <td><span t-field="emp.name"/></td>
+                                        <td><span t-field="emp.birthday"/></td>
+                                        <td><span t-field="emp.gender"/></td>
+                                        <td><span t-field="emp.job_id"/></td>
+                                        <td><span t-field="emp.first_contract_date"/></td>
+                                        <td>
+                                            <t t-if="emp.active">Đang làm việc</t>
+                                            <t t-else="">Đã nghỉ việc</t>
+                                        </td>
+                                    </tr>
+                                    <t t-set="idx" t-value="idx + 1"/>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p><strong>Tổng: <t t-esc="len(departments[dept_name])"/> nhân viên</strong></p>
+                        <br/>
+                    </t>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12 text-right">
+                            <p><strong>TỔNG CỘNG: <t t-esc="len(employees)"/> nhân viên</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Báo cáo danh sách nhân viên tổng hợp -->
+    <template id="report_employee_list_summary">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">DANH SÁCH TỔNG HỢP NHÂN SỰ</h2>
+                    <p class="text-center">
+                        <t t-if="data and data.get('date_from') and data.get('date_to')">
+                            Từ ngày <span t-esc="data['date_from']"/> đến ngày <span t-esc="data['date_to']"/>
+                        </t>
+                    </p>
+                    <br/>
+                    
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr style="background-color: #4472C4; color: white;">
+                                <th class="text-center">STT</th>
+                                <th>Phòng ban</th>
+                                <th class="text-center">Đang làm việc</th>
+                                <th class="text-center">Đã nghỉ việc</th>
+                                <th class="text-center">Tổng cộng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_working" t-value="0"/>
+                            <t t-set="total_resigned" t-value="0"/>
+                            <t t-set="total_all" t-value="0"/>
+                            
+                            <t t-foreach="dept_stats" t-as="stat" t-key="stat_index">
+                                <tr>
+                                    <td class="text-center"><t t-esc="stat_index + 1"/></td>
+                                    <td><t t-esc="stat['department']"/></td>
+                                    <td class="text-center"><t t-esc="stat['working']"/></td>
+                                    <td class="text-center"><t t-esc="stat['resigned']"/></td>
+                                    <td class="text-center"><t t-esc="stat['total']"/></td>
+                                </tr>
+                                <t t-set="total_working" t-value="total_working + stat['working']"/>
+                                <t t-set="total_resigned" t-value="total_resigned + stat['resigned']"/>
+                                <t t-set="total_all" t-value="total_all + stat['total']"/>
+                            </t>
+                            
+                            <tr style="background-color: #4472C4; color: white; font-weight: bold;">
+                                <td colspan="2" class="text-center">TỔNG CỘNG</td>
+                                <td class="text-center"><t t-esc="total_working"/></td>
+                                <td class="text-center"><t t-esc="total_resigned"/></td>
+                                <td class="text-center"><t t-esc="total_all"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="row mt-5">
+                        <div class="col-6 text-center">
+                            <p>Ngày .... tháng .... năm ......</p>
+                            <p><strong>Người lập</strong></p>
+                            <br/><br/><br/>
+                            <p>(Ký, ghi rõ họ tên)</p>
+                        </div>
+                        <div class="col-6 text-center">
+                            <p>Ngày .... tháng .... năm ......</p>
+                            <p><strong>Phòng Nhân sự</strong></p>
+                            <br/><br/><br/>
+                            <p>(Ký, đóng dấu)</p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Báo cáo lịch sử nhân viên -->
+    <template id="report_employee_history">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">BÁO CÁO LỊCH SỬ NHÂN VIÊN</h2>
+                    <br/>
+                    
+                    <h4>I. THÔNG TIN CÁ NHÂN</h4>
+                    <table class="table table-bordered">
+                        <tr>
+                            <td width="25%"><strong>Họ và tên:</strong></td>
+                            <td width="25%"><span t-field="employee.name"/></td>
+                            <td width="25%"><strong>Mã nhân viên:</strong></td>
+                            <td width="25%"><span t-field="employee.x_manhanvien"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày sinh:</strong></td>
+                            <td><span t-field="employee.birthday"/></td>
+                            <td><strong>Giới tính:</strong></td>
+                            <td><span t-field="employee.gender"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phòng ban:</strong></td>
+                            <td><span t-field="employee.department_id"/></td>
+                            <td><strong>Chức vụ:</strong></td>
+                            <td><span t-field="employee.job_id"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày vào làm:</strong></td>
+                            <td><span t-field="employee.first_contract_date"/></td>
+                            <td><strong>Trạng thái:</strong></td>
+                            <td>
+                                <t t-if="employee.active">Đang làm việc</t>
+                                <t t-else="">Đã nghỉ việc</t>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <!-- Lịch sử hợp đồng -->
+                    <t t-if="data and data.get('include_contracts') and contracts">
+                        <br/>
+                        <h4>II. LỊCH SỬ HỢP ĐỒNG</h4>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr style="background-color: #4472C4; color: white;">
+                                    <th>STT</th>
+                                    <th>Tên hợp đồng</th>
+                                    <th>Loại hợp đồng</th>
+                                    <th>Ngày bắt đầu</th>
+                                    <th>Ngày kết thúc</th>
+                                    <th>Lương</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="contracts" t-as="contract" t-key="contract.id">
+                                    <tr>
+                                        <td><t t-esc="contract_index + 1"/></td>
+                                        <td><span t-field="contract.name"/></td>
+                                        <td><span t-field="contract.contract_type_id"/></td>
+                                        <td><span t-field="contract.date_start"/></td>
+                                        <td><span t-field="contract.date_end"/></td>
+                                        <td><span t-field="contract.wage"/></td>
+                                        <td><span t-field="contract.state"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    
+                    <!-- Thông tin gia đình -->
+                    <t t-if="data and data.get('include_family') and family">
+                        <br/>
+                        <h4>III. THÔNG TIN GIA ĐÌNH</h4>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr style="background-color: #4472C4; color: white;">
+                                    <th>STT</th>
+                                    <th>Quan hệ</th>
+                                    <th>Họ và tên</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Nghề nghiệp</th>
+                                    <th>Số điện thoại</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="family" t-as="member" t-key="member.id">
+                                    <tr>
+                                        <td><t t-esc="member_index + 1"/></td>
+                                        <td><span t-field="member.relation"/></td>
+                                        <td><span t-field="member.member_name"/></td>
+                                        <td><span t-field="member.birth_date"/></td>
+                                        <td><span t-field="member.job_title_workplace"/></td>
+                                        <td><span t-field="member.member_contact"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Định nghĩa báo cáo -->
+    <record id="action_report_employee_list_detailed" model="ir.actions.report">
+        <field name="name">Danh sách nhân viên chi tiết</field>
+        <field name="model">hr.employee.list.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_list_detailed</field>
+        <field name="report_file">my_custom_hr.report_employee_list_detailed</field>
+        <field name="print_report_name">'Danh_sach_nhan_vien_chi_tiet'</field>
+    </record>
+
+    <record id="action_report_employee_list_summary" model="ir.actions.report">
+        <field name="name">Danh sách nhân viên tổng hợp</field>
+        <field name="model">hr.employee.list.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_list_summary</field>
+        <field name="report_file">my_custom_hr.report_employee_list_summary</field>
+        <field name="print_report_name">'Danh_sach_nhan_vien_tong_hop'</field>
+    </record>
+
+    <record id="action_report_employee_statistics" model="ir.actions.report">
+        <field name="name">Thống kê nhân sự</field>
+        <field name="model">hr.employee.statistics.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_statistics</field>
+        <field name="report_file">my_custom_hr.report_employee_statistics</field>
+        <field name="print_report_name">'Thong_ke_nhan_su'</field>
+    </record>
+
+    <record id="action_report_employee_history" model="ir.actions.report">
+        <field name="name">Lịch sử nhân viên</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_employee_history</field>
+        <field name="report_file">my_custom_hr.report_employee_history</field>
+        <field name="print_report_name">'Lich_su_nhan_vien_%s' % (object.name)</field>
+    </record>
+
+    <record id="action_report_labor" model="ir.actions.report">
+        <field name="name">Báo cáo lao động</field>
+        <field name="model">hr.labor.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_custom_hr.report_labor</field>
+        <field name="report_file">my_custom_hr.report_labor</field>
+        <field name="print_report_name">'Bao_cao_lao_dong'</field>
+    </record>
+
+</odoo>

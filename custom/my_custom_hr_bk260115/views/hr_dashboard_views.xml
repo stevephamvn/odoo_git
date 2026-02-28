@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard view cho thống kê nhân sự -->
+    
+    <!-- Pivot view - Thống kê nhân sự theo phòng ban -->
+    <record id="view_hr_employee_pivot" model="ir.ui.view">
+        <field name="name">hr.employee.pivot</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <pivot string="Thống kê nhân sự">
+                <field name="department_id" type="row"/>
+                <field name="gender" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph view - Biểu đồ phân bổ nhân sự -->
+    <record id="view_hr_employee_graph" model="ir.ui.view">
+        <field name="name">hr.employee.graph</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ nhân sự" type="pie">
+                <field name="department_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dashboard action -->
+    <record id="action_hr_employee_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Nhân sự</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">graph,pivot,kanban</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dashboard tổng hợp thông tin nhân sự
+            </p>
+        </field>
+    </record>
+
+    <!-- Dashboard menu -->
+    <menuitem id="menu_hr_dashboard"
+              name="Dashboard"
+              parent="hr.menu_hr_root"
+              action="action_hr_employee_dashboard"
+              sequence="11"/>
+
+    <!-- Kanban view với thống kê -->
+    <record id="view_hr_employee_dashboard_kanban" model="ir.ui.view">
+        <field name="name">hr.employee.dashboard.kanban</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="gender"/>
+                <field name="birthday"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('hr.employee', 'image_128', record.id.raw_value)" alt="Employee"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="o_kanban_record_subtitle">
+                                    <field name="job_id"/>
+                                </div>
+                                <div class="o_kanban_tags_section">
+                                    <field name="department_id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- View thống kê theo độ tuổi -->
+    <record id="view_hr_employee_age_graph" model="ir.ui.view">
+        <field name="name">hr.employee.age.graph</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <graph string="Thống kê theo độ tuổi" type="bar">
+                <field name="department_id" type="row"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action riêng cho từng loại thống kê -->
+    
+    <!-- Thống kê theo giới tính -->
+    <record id="action_hr_employee_gender_stats" model="ir.actions.act_window">
+        <field name="name">Thống kê theo giới tính</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{
+            'search_default_active': 1,
+            'graph_measure': '__count__',
+            'graph_mode': 'pie',
+            'graph_groupbys': ['gender']
+        }</field>
+    </record>
+
+    <!-- Thống kê theo phòng ban -->
+    <record id="action_hr_employee_department_stats" model="ir.actions.act_window">
+        <field name="name">Thống kê theo phòng ban</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{
+            'search_default_active': 1,
+            'graph_measure': '__count__',
+            'graph_mode': 'bar',
+            'graph_groupbys': ['department_id']
+        }</field>
+    </record>
+
+    <!-- Thống kê theo trình độ -->
+    <record id="action_hr_employee_education_stats" model="ir.actions.act_window">
+        <field name="name">Thống kê theo trình độ</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{
+            'search_default_active': 1,
+            'graph_measure': '__count__',
+            'graph_mode': 'pie',
+            'graph_groupbys': ['certificate']
+        }</field>
+    </record>
+
+    <!-- Submenu cho các loại thống kê -->
+    <menuitem id="menu_hr_statistics_root"
+              name="Thống kê &amp; Phân tích"
+              parent="hr.menu_hr_root"
+              sequence="90"/>
+
+    <menuitem id="menu_hr_gender_stats"
+              name="Theo giới tính"
+              parent="menu_hr_statistics_root"
+              action="action_hr_employee_gender_stats"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_department_stats"
+              name="Theo phòng ban"
+              parent="menu_hr_statistics_root"
+              action="action_hr_employee_department_stats"
+              sequence="2"/>
+
+    <menuitem id="menu_hr_education_stats"
+              name="Theo trình độ"
+              parent="menu_hr_statistics_root"
+              action="action_hr_employee_education_stats"
+              sequence="3"/>
+
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_hr_overtime_payment_voucher_tree" model="ir.ui.view">
+    <field name="name">hr.overtime.payment.voucher.tree</field>
+    <field name="model">hr.overtime.payment.voucher</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="department_id"/>
+        <field name="payroll_period"/>
+        <field name="payroll_year"/>
+        <field name="total_amount" sum="Tổng tiền"/>
+        <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'confirmed'" decoration-muted="state == 'draft'"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_overtime_payment_voucher_form" model="ir.ui.view">
+    <field name="name">hr.overtime.payment.voucher.form</field>
+    <field name="model">hr.overtime.payment.voucher</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_confirm" string="Xác nhận" type="object"
+            class="btn-primary"
+            invisible="state != 'draft'"/>
+          <button name="action_post" string="Vào lương" type="object"
+            class="btn-success"
+            invisible="state != 'confirmed'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,posted"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="company_id"/>
+              <field name="department_id" options="{'no_create': True}"/>
+            </group>
+            <group>
+              <field name="payroll_period"/>
+              <field name="payroll_year"/>
+              <field name="total_amount" readonly="1"/>
+              <field name="batch_id" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_hr_overtime_payment_voucher_search" model="ir.ui.view">
+    <field name="name">hr.overtime.payment.voucher.search</field>
+    <field name="model">hr.overtime.payment.voucher</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="department_id"/>
+        <field name="payroll_period"/>
+        <field name="payroll_year"/>
+        <filter string="Nháp" name="draft" domain="[('state', '=', 'draft')]"/>
+        <filter string="Xác nhận" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+        <filter string="Đã vào lương" name="posted" domain="[('state', '=', 'posted')]"/>
+        <group expand="0" string="Nhóm">
+          <filter string="Theo Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+          <filter string="Theo Phòng ban" name="group_department" context="{'group_by': 'department_id'}"/>
+          <filter string="Theo Tháng" name="group_period" context="{'group_by': 'payroll_period'}"/>
+          <filter string="Theo Năm" name="group_year" context="{'group_by': 'payroll_year'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_hr_overtime_payment_voucher" model="ir.actions.act_window">
+    <field name="name">Quản lý List Phiếu chứng từ thanh toán</field>
+    <field name="res_model">hr.overtime.payment.voucher</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Tạo phiếu chứng từ thanh toán mới
+      </p>
+      <p>
+        Quản lý danh sách phiếu chứng từ thanh toán ngoài giờ, trực cho phòng ban.
+      </p>
+    </field>
+  </record>
+</odoo>
+

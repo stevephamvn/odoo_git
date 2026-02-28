@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="payroll_period_01" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 1</field>
+    <field name="code">01</field>
+  </record>
+  <record id="payroll_period_02" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 2</field>
+    <field name="code">02</field>
+  </record>
+  <record id="payroll_period_03" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 3</field>
+    <field name="code">03</field>
+  </record>
+  <record id="payroll_period_04" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 4</field>
+    <field name="code">04</field>
+  </record>
+  <record id="payroll_period_05" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 5</field>
+    <field name="code">05</field>
+  </record>
+  <record id="payroll_period_06" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 6</field>
+    <field name="code">06</field>
+  </record>
+  <record id="payroll_period_07" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 7</field>
+    <field name="code">07</field>
+  </record>
+  <record id="payroll_period_08" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 8</field>
+    <field name="code">08</field>
+  </record>
+  <record id="payroll_period_09" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 9</field>
+    <field name="code">09</field>
+  </record>
+  <record id="payroll_period_10" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 10</field>
+    <field name="code">10</field>
+  </record>
+  <record id="payroll_period_11" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 11</field>
+    <field name="code">11</field>
+  </record>
+  <record id="payroll_period_12" model="hr.overtime.payroll.period">
+    <field name="name">Tháng 12</field>
+    <field name="code">12</field>
+  </record>
+</odoo>
+

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_dashboard_card_user,hr.dashboard.card.user,model_hr_dashboard_card,base.group_user,1,0,0,0
+access_hr_dashboard_card_manager,hr.dashboard.card.manager,model_hr_dashboard_card,hr.group_hr_manager,1,1,1,1

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Ẩn các quan hệ tiếng Anh từ module gốc (set active=False) -->
+        <function model="hr.employee.relation" name="write">
+            <value model="hr.employee.relation" search="[('name', 'in', ['Spouse', 'Father', 'Mother', 'Child', 'Sibling'])]"/>
+            <value eval="{'active': False}"/>
+        </function>
+        
+        <!-- Quan hệ gia đình tiếng Việt -->
+        <record id="relation_bo" model="hr.employee.relation">
+            <field name="name">Bố</field>
+        </record>
+
+        <record id="relation_me" model="hr.employee.relation">
+            <field name="name">Mẹ</field>
+        </record>
+
+        <record id="relation_anh" model="hr.employee.relation">
+            <field name="name">Anh</field>
+        </record>
+
+        <record id="relation_chi" model="hr.employee.relation">
+            <field name="name">Chị</field>
+        </record>
+
+        <record id="relation_em_trai" model="hr.employee.relation">
+            <field name="name">Em trai</field>
+        </record>
+
+        <record id="relation_em_gai" model="hr.employee.relation">
+            <field name="name">Em gái</field>
+        </record>
+
+        <record id="relation_vo" model="hr.employee.relation">
+            <field name="name">Vợ</field>
+        </record>
+
+        <record id="relation_chong" model="hr.employee.relation">
+            <field name="name">Chồng</field>
+        </record>
+
+        <record id="relation_bo_vo_chong" model="hr.employee.relation">
+            <field name="name">Bố vợ (chồng)</field>
+        </record>
+
+        <record id="relation_me_vo_chong" model="hr.employee.relation">
+            <field name="name">Mẹ vợ (chồng)</field>
+        </record>
+
+        <record id="relation_con_trai" model="hr.employee.relation">
+            <field name="name">Con trai</field>
+        </record>
+
+        <record id="relation_con_gai" model="hr.employee.relation">
+            <field name="name">Con gái</field>
+        </record>
+
+        <record id="relation_anh_vo_chong" model="hr.employee.relation">
+            <field name="name">Anh vợ (chồng)</field>
+        </record>
+
+        <record id="relation_chi_vo_chong" model="hr.employee.relation">
+            <field name="name">Chị vợ (chồng)</field>
+        </record>
+
+        <record id="relation_em_trai_vo_chong" model="hr.employee.relation">
+            <field name="name">Em trai vợ (chồng)</field>
+        </record>
+
+        <record id="relation_em_gai_vo_chong" model="hr.employee.relation">
+            <field name="name">Em gái vợ (chồng)</field>
+        </record>
+
+        <record id="relation_bo_duong" model="hr.employee.relation">
+            <field name="name">Bố dượng</field>
+        </record>
+
+        <record id="relation_me_ke" model="hr.employee.relation">
+            <field name="name">Mẹ kế</field>
+        </record>
+
+        <record id="relation_bo_duong_vo_chong" model="hr.employee.relation">
+            <field name="name">Bố dượng vợ (chồng)</field>
+        </record>
+
+        <record id="relation_me_ke_vo_chong" model="hr.employee.relation">
+            <field name="name">Mẹ kế vợ (chồng)</field>
+        </record>
+    </data>
+</odoo>

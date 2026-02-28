@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form View cho Error Report Wizard -->
+        <record id="import_fuel_allowance_error_wizard_form" model="ir.ui.view">
+            <field name="name">import.fuel.allowance.error.wizard.form</field>
+            <field name="model">import.fuel.allowance.error.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Báo cáo Import">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="title" readonly="1" class="oe_inline"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="total_rows" readonly="1"/>
+                                <field name="success_count" readonly="1" 
+                                       decoration-success="success_count &gt; 0"/>
+                            </group>
+                            <group>
+                                <field name="error_count" readonly="1" 
+                                       decoration-danger="error_count &gt; 0"/>
+                                <field name="has_success" invisible="1"/>
+                            </group>
+                        </group>
+
+                        <!-- Success Message -->
+                        <div class="alert alert-success" role="alert" 
+                             style="margin: 20px 0;"
+                             invisible="success_count == 0">
+                            <h4 style="margin-top: 0;">
+                                <i class="fa fa-check-circle"/> Đã import thành công 
+                                <field name="success_count" readonly="1" class="oe_inline"/> dòng!
+                            </h4>
+                            <p style="margin-bottom: 0;">
+                                Dữ liệu đã được thêm vào bảng tính phụ cấp xăng xe.
+                            </p>
+                        </div>
+
+                        <!-- Error Details -->
+                        <div invisible="error_count == 0">
+                            <div class="alert alert-danger" role="alert" style="margin: 20px 0 10px 0;">
+                                <h4 style="margin-top: 0;">
+                                    <i class="fa fa-exclamation-triangle"/> 
+                                    Phát hiện <field name="error_count" readonly="1" class="oe_inline"/> lỗi:
+                                </h4>
+                            </div>
+                            
+                            <group>
+                                <field name="error_details" readonly="1" nolabel="1" 
+                                       widget="html" 
+                                       class="oe_import_error_report"
+                                       options="{'style-inline': true}"/>
+                            </group>
+                        </div>
+
+                        <!-- Instructions -->
+                        <div class="alert alert-info" role="alert" 
+                             style="margin: 20px 0;"
+                             invisible="error_count == 0">
+                            <h5 style="margin-top: 0;">
+                                <i class="fa fa-info-circle"/> Hướng dẫn khắc phục:
+                            </h5>
+                            <ol style="margin-bottom: 0; padding-left: 20px;">
+                                <li><strong>Mã nhân viên trống:</strong> Đảm bảo cột A (Mã NV) được điền đầy đủ cho mọi dòng</li>
+                                <li><strong>Mã nhân viên không tìm thấy:</strong> Kiểm tra mã NV có tồn tại trong hệ thống và thuộc đúng công ty</li>
+                                <li><strong>Nhân viên trùng lặp:</strong> Mỗi nhân viên chỉ được xuất hiện một lần trong file</li>
+                                <li><strong>Dữ liệu không hợp lệ:</strong> Kiểm tra các giá trị số phải là số nguyên dương</li>
+                            </ol>
+                        </div>
+
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Đóng" class="btn-primary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action để mở Error Wizard -->
+        <record id="action_import_fuel_allowance_error" model="ir.actions.act_window">
+            <field name="name">Báo cáo Import</field>
+            <field name="res_model">import.fuel.allowance.error.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

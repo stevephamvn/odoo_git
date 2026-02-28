@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Search View -->
+        <record id="installation_price_header_search_view" model="ir.ui.view">
+            <field name="name">installation.price.header.search</field>
+            <field name="model">installation.price.header</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm đơn giá lắp đặt">
+                    <field name="name" string="Tên bảng giá" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    
+                    <filter name="active" string="Đang hoạt động" 
+                            domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Không hoạt động" 
+                            domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="current" string="Hiệu lực hiện tại"
+                            domain="[('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')),
+                                    '|', ('date_to', '=', False), 
+                                    ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter name="future" string="Hiệu lực tương lai"
+                            domain="[('date_from', '&gt;', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter name="expired" string="Hết hiệu lực"
+                            domain="[('date_to', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                    
+                    <separator/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter name="group_company" string="Công ty" 
+                                context="{'group_by': 'company_id'}"
+                                groups="base.group_multi_company"/>
+                        <filter name="group_date_from" string="Ngày bắt đầu" 
+                                context="{'group_by': 'date_from'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="installation_price_header_form_view" model="ir.ui.view">
+            <field name="name">installation.price.header.form</field>
+            <field name="model">installation.price.header</field>
+            <field name="arch" type="xml">
+                <form string="Đơn giá lắp đặt">
+                    <sheet>
+                        <widget name="web_ribbon" title="Không hoạt động" 
+                                bg_color="text-bg-danger"
+                                invisible="active"/>
+                        
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="VD: Bảng giá Lắp đặt 2025" 
+                                       class="text-break"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <label for="date_from" string="Thời gian hiệu lực"/>
+                                <div class="o_row">
+                                    <field name="date_from" required="1"/>
+                                    <i class="fa fa-long-arrow-right mx-2" aria-label="Arrow icon" title="đến"/>
+                                    <field name="date_to" placeholder="Không giới hạn"/>
+                                </div>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <!-- Tab 1: KHÁCH HÀNG LẮP ĐẶT TRUYỀN HÌNH CÁP -->
+                            <page string="KHÁCH HÀNG LẮP ĐẶT TRUYỀN HÌNH CÁP" name="cable_tv">
+                                <group>
+                                    <label for="field_1_1" string="Lắp đặt THC Analog trọn gói (Điểm chính và các điểm phụ)" style="white-space: nowrap;"/>
+                                    <field name="field_1_1" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_1_2" string="Lắp đặt điểm phụ THC Analog (áp dụng khách hàng cũ chưa vào trọn gói)" style="white-space: nowrap;"/>
+                                    <field name="field_1_2" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_1_3" string="Lắp đặt điểm chính THC KTS (địa bàn các tỉnh/thành chỉ có KTS – không có Analog)" style="white-space: nowrap;"/>
+                                    <field name="field_1_3" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_1_4" string="Lắp đặt điểm phụ KTS (địa bàn các tỉnh/thành chỉ có KTS - không có Analog)" style="white-space: nowrap;"/>
+                                    <field name="field_1_4" nolabel="1" style="width: 200px;"/>
+                                </group>
+                            </page>
+                            
+                            <!-- Tab 2: KHÁCH HÀNG LẮP ĐẶT INTERNET VÀ CÁC DỊCH VỤ GIA TĂNG -->
+                            <page string="KHÁCH HÀNG LẮP ĐẶT INTERNET VÀ CÁC DỊCH VỤ GIA TĂNG" name="internet">
+                                <group>
+                                    <label for="field_2_1" string="Lắp đặt khách hàng Internet" style="white-space: nowrap;"/>
+                                    <field name="field_2_1" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_2" string="Lắp đầu KTS khách hàng riêng lẻ" style="white-space: nowrap;"/>
+                                    <field name="field_2_2" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_3" string="Lắp đặt dịch vụ VoD, Android" style="white-space: nowrap;"/>
+                                    <field name="field_2_3" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_4" string="Lắp đặt đầu KTS DVB T, KTS HD hoặc dò tín hiệu DVB T (Tivi nhà KH có DVB T) và phát sinh thuê bao" style="white-space: nowrap;"/>
+                                    <field name="field_2_4" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_5" string="Lắp đặt Phòng khách sạn (do SCTV đầu tư khai thác)" style="white-space: nowrap;"/>
+                                    <field name="field_2_5" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_6" string="Di dời trong địa bàn (trọn gói cho 1 hộ gia đình – bao gồm các dịch vụ SCTV KH đang sử dụng)" style="white-space: nowrap;"/>
+                                    <field name="field_2_6" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_7" string="Di dời từ ngoài địa bàn (trọn gói cho 1 hộ gia đình bao gồm các dịch vụ SCTV KH đang sử dụng) từ địa bàn khác đến" style="white-space: nowrap;"/>
+                                    <field name="field_2_7" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_8" string="Tháo dây, thu hồi thiết bị di dời chuyến đi địa bàn khác (trọn gói cho 1 hộ gia đình – bao gồm các dịch vụ SCTV KH đang sử dụng)" style="white-space: nowrap;"/>
+                                    <field name="field_2_8" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_9" string="Di dời Internet trong địa bàn (tháo lắp)" style="white-space: nowrap;"/>
+                                    <field name="field_2_9" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_10" string="Di dời đầu KTS, VoD trong địa bàn (tháo lắp)" style="white-space: nowrap;"/>
+                                    <field name="field_2_10" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_11" string="Cài đặt SCTVonline mua gói tính phí nội mạng" style="white-space: nowrap;"/>
+                                    <field name="field_2_11" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_2_12" string="Cài đặt SCTVonline mua gói tính phí ngoại mạng" style="white-space: nowrap;"/>
+                                    <field name="field_2_12" nolabel="1" style="width: 200px;"/>
+                                </group>
+                            </page>
+                            
+                            <!-- Tab 3: KHÁCH HÀNG LẮP ĐẶT INTERNET & TRUYỀN HÌNH HẠ TẦNG GPON -->
+                            <page string="KHÁCH HÀNG LẮP ĐẶT INTERNET &amp; TRUYỀN HÌNH HẠ TẦNG GPON" name="gpon">
+                                <group>
+                                    <label for="field_3_1" string="Thi công cáp quang thuê bao kết nối tín hiệu quang từ ODF vào đến thiết bị Mini optical receiver/ONT/ONU" style="white-space: nowrap;"/>
+                                    <field name="field_3_1" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_2" string="Lắp đặt hệ thống cung cấp dịch vụ truyền hình trọn gói hộ gia đình (từ Mini optical receiver đến các Tivi)" style="white-space: nowrap;"/>
+                                    <field name="field_3_2" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_3" string="Lắp đặt hệ thống cung cấp dịchVụ Internet (từ ONT/ONU đến các wifi/thiết bị sử dụng internet của KH)" style="white-space: nowrap;"/>
+                                    <field name="field_3_3" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_4" string="Di dời trong địa bàn (tháo, thu hồi thiết bị+lắp trọn gói cho 1 hộ gia đình - bao gồm các dịch vụ SCTV KH đang sử dụng)" style="white-space: nowrap;"/>
+                                    <field name="field_3_4" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_5" string="Di dời từ ngoài địa bàn (trọn gói cho 1 hộ gia đình – bao gồm các dịch vụ SCTV KH đang sử dụng) từ địa bàn khác đến" style="white-space: nowrap;"/>
+                                    <field name="field_3_5" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_6" string="Tháo dây, thu hồi thiết bị di dời chuyển đi địa bàn khác (trọn gói cho 1 hộ gia đình – bao gồm các dịch vụ SCTV KH đang sử dụng)" style="white-space: nowrap;"/>
+                                    <field name="field_3_6" nolabel="1" style="width: 200px;"/>
+                                    
+                                    <label for="field_3_7" string="Di dời Internet trong địa bàn (tháo lắp)" style="white-space: nowrap;"/>
+                                    <field name="field_3_7" nolabel="1" style="width: 200px;"/>
+                                </group>
+                            </page>
+                        </notebook>
+                        
+                        <field name="currency_id" invisible="1"/>
+                    </sheet>
+                    
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="installation_price_header_list_view" model="ir.ui.view">
+            <field name="name">installation.price.header.list</field>
+            <field name="model">installation.price.header</field>
+            <field name="arch" type="xml">
+                <list string="Đơn giá lắp đặt" 
+                      default_order="date_from desc"
+                      sample="1">
+                    <field name="name" string="Tên bảng giá"/>
+                    <field name="date_from" optional="show"/>
+                    <field name="date_to" optional="show"/>
+                    <field name="company_id" optional="show" groups="base.group_multi_company"/>
+                    <field name="active" widget="boolean_toggle" optional="show"/>
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="installation_price_header_action" model="ir.actions.act_window">
+            <field name="name">Đơn giá lắp đặt</field>
+            <field name="res_model">installation.price.header</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active': 1, 'search_default_current': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo bảng giá lắp đặt mới
+                </p>
+                <p>
+                    Quản lý đơn giá lắp đặt cho các dịch vụ truyền hình, internet và GPON.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem
+            id="menu_hr_installation_root"
+            name="Lắp Đặt"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            sequence="160"/>
+
+        <menuitem
+            id="menu_installation_price_header"
+            name="Đơn giá lắp đặt"
+            parent="menu_hr_installation_root"
+            action="installation_price_header_action"
+            sequence="10"/>
+
+    </data>
+</odoo>

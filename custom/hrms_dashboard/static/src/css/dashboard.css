@@ -1,0 +1,1843 @@
+.o_action_manager{
+overflow: auto !important;
+}
+
+.oh_dashboards{
+    padding-top :15px;
+    background-color: #f8faff !important;
+}
+
+.oh-card h4 {
+    font-size: 1.1rem;
+}
+.breadcrumbs {
+    margin-top: 0;
+}
+
+.buttons button {
+  margin: 2px 0; }
+
+/* Button Reset */
+.btn, .button {
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: all .15s ease-in-out;
+  border-radius: 0;
+  cursor: pointer; }
+
+
+/*    Widget One
+---------------------------*/
+.stat-content {
+    display: inline-block;
+    width: 66%;
+}
+.stat-icon{
+    display: inline-block;
+}
+
+.stat-widget-one .stat-icon {
+    vertical-align: top;
+    margin: auto;
+    width: 100%;
+    color: #01c490;
+}
+
+.stat-widget-one .stat-icon i {
+  font-size: 30px;
+  font-weight: 900;
+  display: inline-block;
+  color: #01c490;}
+
+.stat-widget-one .stat-text {
+    font-size: 14px;
+    color: #868e96;
+    font-weight: bold;
+
+}
+
+.stat-widget-one .stat-digit {
+  font-size: 24px;
+  color: #02448b; }
+
+.stat-count {
+  font-size: 20px;
+  text-align: center;
+  color: #00438b;}
+
+.stat-title {
+  font-size: 17px;
+  text-align: center;
+  color: #00438b; }
+
+.mb-0{
+    font-size: 1.083rem;
+    position: relative;
+    text-align: center;
+}
+.mb-0 .dash-title {
+    font-size: 1.083rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.81);
+}
+.hr_birthday {
+    font-size: 28px;
+    text-align: center;
+    padding: 20px 0;
+    color: #00438b;
+    font-weight: 600;
+}
+body .text-color {
+    color: black;
+}
+.slice {
+    stroke: #fff;
+    stroke-width: 0px;
+}
+
+/* Leave graph */
+
+path {  stroke: #fff; }
+path:hover {  opacity:0.9; }
+rect:hover {  fill:#934da5; }
+.axis {  font: 10px sans-serif; }
+.legend tr{    border-bottom:1px solid grey; }
+.legend tr:first-child{    border-top:1px solid grey; }
+
+.axis path,
+.axis line {
+  fill: none;
+  stroke: #000;
+  shape-rendering: crispEdges;
+}
+
+.x.axis path {  display: none; }
+.legend{
+    border-collapse: collapse;
+    border-spacing: 0px;
+    display: inline-block;
+}
+.leave_graph{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: 15px;
+}
+#lineChart {
+    width: 400px;
+    height: 250px;
+    display: block; /* Prevents canvas from being inline */
+}
+#attritionRateChart {
+    width: 500px;
+    height: 250px;
+    display: block;
+}
+#leaveTrendChart {
+    width: 500px;
+    height: 270px;
+    display: block;
+}
+
+.monthly_leave_graph_view .legend{
+    height: 250px;
+    overflow: scroll;
+    margin-left: 112px;
+    margin-top: 77px;
+    margin-bottom: -97px
+
+}
+.legend td, .legend .legend_col{
+    padding:4px 5px;
+    vertical-align:bottom;
+}
+.legendFreq, .legendPerc{
+    align:right;
+    width:50px;
+}
+
+/* Leave broadfactor graph */
+
+.broad_factor_graph .axis path,
+.broad_factor_graph .axis line {
+	fill: none;
+	stroke: black;
+	shape-rendering: crispEdges;
+}
+.broad_factor_graph .axis text {
+	font-family: sans-serif;
+	font-size: 11px;
+}
+
+.broad_factor_graph rect {
+	-moz-transition: all 0.3s;
+	-webkit-transition: all 0.3s;
+	-o-transition: all 0.3s;
+	transition: all 0.3s;
+}
+.broad_factor_graph rect:hover{
+	fill: #ff618a;
+}
+
+#broad_factor_pdf {
+    background-color: #ffffff;
+    border: 0;
+    color : #000000;
+    float: right;
+}
+#broad_factor_pdf i {
+    color: red;
+}
+
+.leave_broad_factor{
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    height: auto;
+}
+
+/*=====================New Dashboard===========================*/
+
+.oh_dashboards {
+    background-color: #f8faff !important;
+}
+.container-fluid.o_hr_dashboard {
+    padding: 0px !important;
+}
+.employee-prof {
+    /* Styles defined in responsive section below */
+}
+.employee-prof .oh-card:hover {
+
+    transform:none !important;
+    box-shadow: none !important;
+
+}
+
+/*.dummy{
+    height:130vh;
+}*/
+.oh-card {
+
+    padding-top: 0px;
+    padding: 0px;
+    margin-bottom: 1.5rem;
+    border-radius: 0px;
+    box-shadow: none;
+    background: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+
+}
+.oh-card:hover {
+
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+
+}
+.employee-prof .employee-icon {
+    float: left;
+    padding-right: 0px;
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+    background: #999999;
+
+}
+.employee-prof .employee-icon img{
+    width: 100%;
+    background: #fff;
+}
+
+.employee-prof .employee_name h2 {
+    text-align: center;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 18px;
+    margin-top: 12px;
+    margin-bottom: 2px;
+    color: #fff;
+
+}
+.media-body .employee_name {
+
+    background: #466b8d;
+    float: left;
+    margin: 0;
+    width: 100%
+
+}
+.employee-prof .employee_name p {
+
+    margin: 0 0 9px;
+    text-align: center;
+    font-size: 12px;
+    color: #f3f3f3;
+
+}
+.employee-prof p {
+    margin: 0 0 9px;
+    color: #fff;
+}
+.employee-gender {
+    width: 40%;
+    margin-left: 10%;
+    padding: 8% 10% 4%;
+    text-align: center;
+    border-right: 1px solid #4d769b;
+    margin-top: 14%;
+    float: left;
+    border-bottom: 1px solid #4d769b;
+}
+.employee-gender p {
+    margin: 0px 0 4px !important;
+    color: #fff;
+}
+.employee-age {
+    width: 40%;
+    margin-right: 10%;
+    padding: 4% 10% 7%;
+    text-align: center;
+    margin-top: 18%;
+    float: left;
+    border-bottom: 1px solid #4d769b;
+}
+.employee-age p {
+    margin: 0 0 1px;
+    color: #fff;
+}
+.employee-experience {
+    width: 100%;
+    text-align: center;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+}
+.employee-email {
+    width: 100%;
+    text-align: center;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+    border-top: 1px solid #4d769b;
+}
+.employee-country {
+    width: 40%;
+    margin-left: 10%;
+    padding: 9% 0% 4%;
+    text-align: center;
+    border-right: 1px solid #4d769b;
+    margin-top: 2%;
+    float: left;
+    border-top: 1px solid #4d769b;
+
+}
+.employee-country p {
+    margin: 0px 0 1px !important;
+    color: #fff;
+}
+.employee-mobile {
+    width: 40%;
+    margin-right: 10%;
+    padding: 9% 0% 7%;
+    text-align: center;
+    margin-top: 2%;
+    float: left;
+    border-top: 1px solid #4d769b;
+}
+.employee-mobile p {
+    margin: 0 0 1px;
+    color: #fff;
+}
+.oh-payslip {
+    margin-top: 1.5%;
+}
+.oh-payslip .stat-icon {
+    width: 30%;
+    height: 85px;
+    text-align: center;
+    padding-top: 15%;
+    background: #ff8762;
+    color: #fff;
+}
+.oh-payslip .oh-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+}
+.stat-widget-one .stat-text {
+
+    font-size: 14px;
+    color: #ff8762;
+    margin-top: 2.3rem;
+    margin-left: 1rem;
+
+}
+.stat-widget-one .stat-digit {
+
+    font-size: 17px;
+    color: #000;
+    margin-left: 1rem;
+    padding-left: 26px;
+
+}
+
+.stat-widget-one .stat-icon i {
+    font-size: 25px;
+    font-weight: 900;
+    display: inline-block;
+    color: #fff;
+}
+.stat-widget-one {
+
+    background-color: white;
+    text-align: inherit !important;
+
+}
+.stat-widget-one {
+    width: 100%;
+}
+.oh-payslip .stat-icon {
+    width: 30%;
+    height: 85px;
+    text-align: center;
+    padding-top: 15%;
+}
+.oh-timesheets .stat-icon{
+    background: #5ebade !important;
+}
+.oh-contracts .stat-icon{
+    background: #b298e1 !important;
+}
+.oh-broad-factor .stat-icon{
+    background: #70cac1 !important;
+}
+.oh-timesheets .stat-widget-one .stat-text {
+    color: #5ebade;
+}
+.oh-contracts .stat-widget-one .stat-text {
+    color: #b298e1;
+}
+.oh-broad-factor .stat-widget-one .stat-text {
+    color: #70cac1;
+}
+.leave-manager {
+
+    background-color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 0px;
+    margin: 15px;
+
+}
+.hr_leave_request_approve {
+    padding: 0;
+    padding-bottom: 0em;
+    padding-top: 0em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+}
+.leaves_request_month {
+    padding: 0;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    padding-bottom: 0em;
+    padding-top: 0em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    border-bottom: 1px solid #f1f1f133;
+}
+.leaves_request_today{
+    padding: 0;
+    padding-bottom: 0em;
+    padding-top: 0em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+
+}
+.hr_leave_request_approve:hover, .leaves_request_month:hover, .leaves_request_today:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+.hr_leave_request_approve p {
+    font-size: 14px;
+    color: #ff8762;
+    margin-left: 1rem;
+    margin-bottom: 0px;
+    text-align: left;
+    width: 64%;
+    font-weight: bold;
+    float: left;
+    text-align: center !important;
+}
+.leaves_request_today p {
+    font-size: 14px;
+    color: #5ebade;
+    margin-left: 1rem;
+    margin-bottom: 0px;
+    text-align: left;
+    width:64%;
+    float:left;
+    font-weight: bold;
+    text-align: center;
+    text-align: center !important;
+}
+.leaves_request_month p{
+    font-size: 14px;
+    color: #b298e1;
+    margin-left: 1rem;
+    margin-bottom:0px;
+    text-align: left;
+    width:64%;
+    float:left;
+    font-weight: bold;
+    text-align: center !important;
+}
+h4 .stat-count {
+    font-size: 17px;
+    text-align: center;
+    color: #000 !important;
+    margin-top: 0px;
+    width: 100%;
+    float: left;
+    margin: 0;
+}
+.leave-manager h4 {
+    float: left;
+    width: 23%;
+
+}
+.hr_leave_request_approve h4 {
+
+    padding: 5.2rem 0;
+    margin: 0;
+    background: #ff8762;
+    color: #fff;
+
+}
+.leaves_request_today h4 {
+
+    padding: 2.2rem 0;
+    margin: 0 !important;
+    background: #5ebade;
+    color: #fff;
+
+}
+.leaves_request_month h4 {
+
+    padding: 2.1rem 0;
+    margin: 0 !important;
+    background: #b298e1;
+    color: #fff;
+
+}
+.leaves_request_today  h4 .stat-count ,.leaves_request_month h4 .stat-count , .hr_leave_request_approve h4 .stat-count
+{
+    color:#fff !important;
+}
+.graph_view .legend {
+    margin-bottom: -49px !important;
+    display: inline-block;
+    border-collapse: collapse;
+    border-spacing: 0px;
+    margin-left: 90px !important;
+    margin-top: 77px !important;
+}
+.hr-chart-1{
+    margin: 15px 0px;
+    background: #fff;
+    padding: 0px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+}
+.hr-chart-1:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+.stat-head {
+    text-align: left !important;
+    font-weight: 400;
+    font-size: 18px;
+    margin-bottom: 25px;
+    margin-left: 24px;
+    width: 100%;
+    color: #191970;
+}
+.emp_graph {
+    padding-left: 90px;
+    height: auto;
+    padding-bottom: 65px;
+}
+.hr_leave_allocations_approve p {
+    font-size: 14px;
+    color: #ff8762;
+    margin-left: 1rem;
+    margin-bottom: 0px;
+    text-align: left;
+    width: 70%;
+    float: left;
+    font-weight: bold;
+    text-align: center !important;
+}
+.hr_leave_allocations_approve h4 {
+
+    padding: 2.5rem 0;
+    margin: 0;
+    background: #ff8762;
+    color: #fff;
+    width: 26%;
+    float: left;
+}
+.hr_leave_allocations_approve .stat-count {
+
+    font-size: 17px;
+    text-align: center;
+    color: #fff !important;
+    margin-top: 0px;
+    width: 100%;
+    float: left;
+    margin: 0;
+
+}
+.hr_leave_allocations_approve {
+
+    padding: 0;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-bottom: 0em;
+    padding-top: 0em;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    background: #fff;
+    height: 80px;
+
+}
+.hr_leave_allocations_approve:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+.leave-manager {
+
+    background-color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 0px;
+    margin: 15px;
+        margin-right: 15px;
+    margin-right: 0px;
+    width: 95% !important;
+    padding: 0;
+
+}
+.hr_job_application_approve {
+    padding: 0;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-bottom: 0em;
+    padding-top: 0em;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    background: #fff;
+    margin-top: 15px;
+    height: 80px;
+
+}
+.hr_job_application_approve p {
+    font-size: 14px;
+    color: #70cac1;
+    margin-left: 1rem;
+    margin-bottom: 0px;
+    text-align: left;
+    width: 70%;
+    float: left;
+    font-weight: bold;
+    text-align: center !important;
+}
+.hr_job_application_approve h4 {
+
+    padding: 2.5rem 0;
+    margin: 0;
+    background: #70cac1;
+    color: #fff;
+    width: 26%;
+    float: left;
+
+}
+.hr_job_application_approve .stat-count {
+
+    font-size: 17px !important;
+    color: #fff !important;
+    margin-top: 0px !important;
+    width: 100%;
+    float: left;
+    margin: 0;
+    margin: 0px !important;
+    text-align: center !important;
+    width: 100% !important;
+
+}
+.hr_job_application_approve:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+.hr_attendance_login .oh-card {
+    margin: 0;
+        margin-bottom: 0px;
+    margin-bottom: 0px;
+    background: #134c8a;
+    padding-bottom: 7px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+}
+.hr_attendance_login .stat-widget-one {
+    background: none;
+}
+.hr_attendance_login .stat-widget-one .stat-icon {
+    text-align: center;
+    padding-top: 9px;
+}
+.hr_attendance_login .stat-content {
+    width: 100%;
+    color: #fff !important;
+}
+.hr_attendance_login .stat-widget-one .stat-text {
+    margin: 0;
+    text-align: center;
+    width: 100% !important;
+    padding: 0;
+    color: #fff;
+}
+.hr_attendance_login .stat-widget-one .stat-icon .fa {
+    font-size: 50px;
+}
+.hr_attendance_login .stat-widget-one .stat-icon .fa {
+    font-size: 50px;
+    margin: 0px;
+    box-shadow: none;
+}
+.hr_attendance_login {
+    margin-top: 1.5%;
+}
+.monthly_leave_graph_view .oh-card {
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 15px;
+}
+.broad_factor_graph .oh-card {
+    padding: 15px !important;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 15px;
+}
+.leave_broad_factor {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    height: 336px;
+    padding: 0px;
+        padding-left: 0px;
+}
+#broad_factor_pdf {
+
+    background-color: #ffffff;
+    float: right;
+    border-radius: 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    border: 1px solid #4ec3b7;
+    color: #757575;
+    padding-top: 9px;
+    color: #4ec3b7;
+
+}
+#broad_factor_pdf:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+.hr_birthday {
+    font-size: 17px;
+    text-align: center;
+    padding: 20px 0;
+    color: #00438b;
+    font-weight: 300;
+}
+/*.hr_notification img {
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+}*/
+.hr_notification {
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    height: 316px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+.hr_notification .media {
+    border-bottom: 1px solid #e6e6e6;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+/*.hr_notification .text-color.display-6 {
+    margin: 0px 0 3px;
+    color: #2d2d2d;
+    font-size: 15px;
+    font-weight: 400;
+}*/
+.hr_notification p {
+    margin: 0 0 1px;
+    color: #666;
+    font-size: 10px;
+}
+/*.hr_notification_head {
+    font-size: 17px;
+    text-align: center;
+    padding: 12px 0;
+    color: #fff;
+    font-weight: 300;
+    background: #5ebade;
+    margin-bottom: 9px;
+}*/
+.monthly_leave_trend .oh-card{
+    background: #fff;
+    transition: none !important;
+    will-change: none !important;
+    box-shadow: none !important;
+    margin-bottom: 5px;
+    padding:15px;
+}
+
+.monthly_leave_trend path {
+    stroke: #70cac1;
+    stroke-width: 2;
+    fill: none;
+}
+
+.monthly_leave_trend .axis path,
+.monthly_leave_trend .axis line {
+    fill: none;
+    stroke: grey;
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+}
+.monthly_leave_trend circle{
+    fill: #ffffff;
+    stroke: #44b7ac;
+    stroke-width: 1.5;
+}
+.hr-chart-1 {
+    margin: 15px 0px;
+    background: #fff;
+    padding: 0px !important;
+        padding-top: 0px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding-top: 3px !important;
+}
+.monthly_leave_trend {
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+}
+.monthly_leave_trend:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+
+
+/*----------------------*/
+.monthly_join_resign_trend{
+    padding-right: 0px !important;
+}
+
+.monthly_join_resign_trend .oh-card {
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 15px;
+}
+
+.monthly_join_resign_trend .axis path,
+.monthly_join_resign_trend .axis line {
+      fill: none;
+      shape-rendering: crispEdges;
+    }
+
+.monthly_join_resign_trend .line {
+      fill: none;
+      stroke-width: 3px;
+
+    }
+
+.monthly_join_resign_trend .area {
+      fill: steelblue;
+      opacity: 0.5;
+    }
+
+.monthly_join_resign_trend .dot {
+      fill: steelblue;
+      stroke: steelblue;
+      stroke-width: 1.5px;
+    }
+
+/*----------------------------------------*/
+
+
+.monthly_attrition_rate path {
+    stroke: #70cac1;
+    stroke-width: 2;
+    fill: none;
+}
+
+.monthly_attrition_rate .axis path,
+.monthly_attrition_rate .axis line {
+    fill: none;
+    stroke: grey;
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+}
+.monthly_attrition_rate circle{
+    fill: #ffffff;
+    stroke: #44b7ac;
+    stroke-width: 1.5;
+}
+
+.monthly_attrition_rate .oh-card {
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 15px;
+}
+
+.monthly_attrition_rate .oh-card:hover{
+    transform: translateY(-2px) translateZ(0) !important;
+    box-shadow: 0 10px 10px 0 rgba(62, 57, 107, 0.12), 0 0 0 transparent !important;
+}
+
+
+.row.main-section {
+    margin-right: 0px; !important;
+    margin-top: 5px
+}
+/* width */
+.hr_notification::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Track */
+.hr_notification::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+.hr_notification::-webkit-scrollbar-thumb {
+  background: #5ebade;
+}
+
+/* Handle on hover */
+.hr_notification::-webkit-scrollbar-thumb:hover {
+  background: #598da1;
+}
+
+.oh-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.oh-ribbon {
+  position: absolute;
+  left: -5px; top: -5px;
+  z-index: 1;
+  overflow: hidden;
+  width: 150px; height: 150px;
+  text-align: right;
+}
+.oh-ribbon span {
+    font-size: 10px;
+    font-weight: bold;
+    color: #FFF;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 20px;
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    width: 200px;
+    display: block;
+    background: #79A70A;
+    background: linear-gradient(#2989d8 0%, #1e5799 100%);
+    box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+    position: absolute;
+    top: 56px;
+    left: -35px;
+}
+.oh-ribbon span::before {
+  content: "";
+  position: absolute; left: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid #1e5799;
+  border-right: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+.oh-ribbon span::after {
+  content: "";
+  position: absolute; right: 0px; top: 100%;
+  z-index: -1;
+  border-left: 3px solid transparent;
+  border-right: 3px solid #1e5799;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #1e5799;
+}
+.text-align {
+  margin-left: 17px;
+}
+/*New Styles*/
+.user_expense,.user_leaves,.user_attendance, .projects{user_leaves
+    padding-right: 0px !important;
+}
+.user_expense .oh-card, .user_leaves .oh-card,.user_attendance .oh-card, .projects .oh-card{
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+    box-shadow: 0 10px 40px 0 rgba(62,57,107,0.07), 0 2px 9px 0 rgba(62,57,107,0.06);
+    padding: 15px;
+}
+.user_expense .stat_head, .user_leaves .stat_head, .user_attendance .stat_head, .projects .stat_head {
+    text-align: left !important;
+    font-weight: 400;
+    font-size: 18px;
+    margin-bottom: 25px;
+    /*margin-left: 24px;*/
+    width: 100%;
+    color: black;
+    border-bottom: 1px solid gainsboro;
+}
+.user_attendance th {
+    width: 28%;
+    font-size: 15px;
+    height: 42px;
+}
+.user_leaves th, .projects th {
+    width: 29%;
+    font-size: 15px;
+    height: 42px;
+}
+.user_expense th {
+    width: 30%;
+    font-size: 15px;
+    height: 42px;
+}
+.user_expense td,.user_leaves td, .user_attendance td, .projects td {
+    height: 38px;
+}
+.expense_table, .leaves_table, .attendance_table, .projects_table {
+    color: black;
+    height: 185px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.add_lines {
+    float: right;
+    font-size: 14px;
+    padding-right: 5px;
+    border: 1px solid wheat;
+    padding-left: 5px;
+    padding-top: 2px;
+}
+.user_leaves .add_lines .projects {
+    margin-bottom: 27px;
+    color: black
+}
+.state_td {
+    padding: 6px;
+    color: white;
+    border-radius: 18px
+}
+.days_left {
+    color: #36454F;
+    font-size: 12px;
+    font-weight: 500;
+}
+.birthday {
+    color: orange;
+    font-weight: 500;
+}
+.hr_notification-head {
+    font-size: 17px;
+    text-align: center;
+    padding: 12px 0;
+    color: black;
+    font-weight: 500;
+    background: white;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #e6e6e6;
+}
+.birth_img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+}
+.birth_emp {
+    padding-top:5px;
+}
+.hr_notification .text-color.display-6 {
+    margin: 0px 0 3px;
+    color: #2d2d2d;
+    font-size: 15px;
+    font-weight: 400;
+}
+.employee-email {
+    width: 100%;
+    text-align: center;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+    border-top: 1px solid #4d769b;
+}
+.stat-head {
+    text-align: left !important;
+    font-weight: 400;
+    font-size: 18px;
+    margin-bottom: 25px;
+    margin-left: 24px;
+    width: 100%;
+    color: #191970;
+}
+.emp_graph {
+    padding-left: 90px;
+    height: auto;
+    padding-bottom: 65px;
+}
+.employee_prof {
+    padding: 0px;
+    height: 100%;
+    position: fixed;
+    background: lightgrey;
+}
+.employee_prof .oh_card:hover {
+    transform:none !important;
+    box-shadow: none !important;
+}
+.employee_prof .employee_icon {
+    float: left;
+    padding-right: 0px;
+    width: 100%;
+    overflow: hidden;
+}
+.employee_prof .employee_icon img{
+    width: 228px;
+    border-radius: 50%;
+    height: 228px;
+    margin-left: 45px;
+}
+.employee_prof .employee_name p {
+    margin: 0 0 9px;
+    text-align: center;
+    font-size: 15px;
+    color: #495057 !important;
+    font-weight: 500;
+}
+.employee_prof .employee_name h2 {
+    text-align: center;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 23px;
+    margin-top: 12px;
+    margin-bottom: 2px;
+}
+.employee_experience {
+    width: 100%;
+    text-align: center;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+    background: lightsteelblue;
+    color: black !important;
+}
+.employee_experience p {
+    color: black !important;
+}
+.contact {
+    background: lightsteelblue;
+    width: 100%;
+    text-align: center;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+    border-top: 1px solid lightgrey;
+}
+.contact p {
+    color: black !important;
+}
+.address {
+    background: lightsteelblue;
+    width: 100%;
+    padding-left: 30px;
+    padding-top: 8%;
+    float: left;
+    padding-bottom: 3%;
+    border-top: 1px solid lightgrey;
+}
+.address p {
+    color: black !important;
+}
+/* ===================================================
+   RESPONSIVE LAYOUT FIXES - Add to end of existing CSS
+   Date: 2025-10-27
+   Purpose: Fix overflow and make dashboard responsive
+   =================================================== */
+
+/* ============================================
+   1. FIX OVERFLOW ISSUES
+   ============================================ */
+
+/* Prevent horizontal scroll on main container */
+/* Note: .oh_dashboards main styles defined in section 5 below */
+
+.o_action_manager {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* ============================================
+   2. RESPONSIVE STATS CARDS (Top Row)
+   ============================================ */
+
+/* Stats cards container - use flexbox with wrap */
+.row.top-section {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin: 0 -7.5px !important;
+    gap: 0 !important;
+}
+
+.row.top-section > [class*='col-'] {
+    padding: 0 7.5px !important;
+    margin-bottom: 15px !important;
+    min-width: 0 !important; /* Important for flex items */
+}
+
+/* Make stats cards responsive */
+.oh-payslip .oh-card,
+.oh-timesheet .oh-card,
+.oh-contract .oh-card,
+.oh-broadfactor .oh-card {
+    height: 100% !important;
+    min-height: 120px !important;
+}
+
+/* ============================================
+   3. MAIN CONTENT GRID (2 Columns)
+   ============================================ */
+
+.row.main-section {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin: 0 -7.5px !important;
+}
+
+.row.main-section > [class*='col-'] {
+    padding: 0 7.5px !important;
+    min-width: 0 !important;
+}
+
+/* ============================================
+   4. FIX TABLES OVERFLOW
+   ============================================ */
+
+/* Add table wrapper for horizontal scroll */
+.expense_table,
+.leaves_table,
+.attendance_table,
+.projects_table {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+}
+
+.expense_table table,
+.leaves_table table,
+.attendance_table table,
+.projects_table table {
+    width: 100% !important;
+    min-width: 100% !important;
+    table-layout: fixed !important;
+}
+
+.user_expense td,
+.user_leaves td,
+.user_attendance td,
+.projects td {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* ============================================
+   5. FIX SIDEBAR (Employee Profile)
+   ============================================ */
+
+/* ============================================
+   5. COMPACT SIDEBAR - Tối ưu layout
+   ============================================ */
+
+/* Compact employee sidebar - 180px width, no top padding */
+.employee-prof,
+.employee_prof {
+    position: fixed !important;
+    left: 64px !important;
+    top: 46px !important;
+    width: 180px !important;
+    height: calc(100vh - 46px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 50 !important;
+    background-color: #3e6282 !important;
+    padding: 0px !important;
+}
+
+/* Remove white space at top */
+.employee-prof .oh-card,
+.employee_prof .oh_card {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Compact avatar container */
+.employee-prof .employee-icon,
+.employee_prof .employee_icon {
+    width: 100% !important;
+    height: 100px !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    background: #466b8d !important;
+    float: left !important;
+}
+
+.employee-prof .employee-icon img,
+.employee_prof .employee_icon img {
+    width: 80px !important;
+    height: 80px !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    border: 2px solid white !important;
+    display: block !important;
+}
+
+/* Compact name section */
+.media-body .employee_name,
+.employee-prof .employee_name,
+.employee_prof .employee_name {
+    background: #466b8d !important;
+    padding: 8px 5px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    float: left !important;
+}
+
+.employee-prof .employee_name h2,
+.employee_prof .employee_name h2 {
+    font-size: 14px !important;
+    margin: 0 0 3px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    color: #fff !important;
+}
+
+.employee-prof .employee_name p,
+.employee_prof .employee_name p {
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    color: #f3f3f3 !important;
+}
+
+/* Compact info sections */
+.employee-prof p,
+.employee_prof p {
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    color: #fff !important;
+}
+
+/* Hide non-essential info */
+.employee-gender,
+.employee-age,
+.employee-country,
+.employee-mobile {
+    display: none !important;
+}
+
+/* Essential info compact */
+.employee-experience,
+.employee_experience {
+    padding: 8px 5px !important;
+    text-align: center !important;
+    border-top: 1px solid #4d769b !important;
+    width: 100% !important;
+    float: left !important;
+}
+
+.employee-email,
+.contact {
+    padding: 8px 5px !important;
+    text-align: center !important;
+    border-top: 1px solid #4d769b !important;
+    width: 100% !important;
+    float: left !important;
+}
+
+.address {
+    padding: 8px 5px !important;
+    padding-left: 10px !important;
+    border-top: 1px solid #4d769b !important;
+    width: 100% !important;
+    float: left !important;
+}
+
+.address p,
+.contact p,
+.employee-experience p,
+.employee_experience p {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+}
+
+/* Dashboard offset - 180px sidebar */
+.oh_dashboards {
+    margin-left: 244px !important;  /* 64px + 180px */
+    padding: 15px !important;
+    max-width: calc(100vw - 244px) !important;
+    overflow-x: hidden !important;
+}
+
+.container-fluid.o_hr_dashboard {
+    padding: 0px !important;
+    max-width: 100% !important;
+}
+
+/* Desktop - Odoo menu expanded (250px) */
+@media (min-width: 992px) {
+    body:not(.o_home_menu_background) .employee-prof,
+    body:not(.o_home_menu_background) .employee_prof {
+        left: 250px !important;
+    }
+    
+    body:not(.o_home_menu_background) .oh_dashboards {
+        margin-left: 430px !important; /* 250px + 180px */
+        max-width: calc(100vw - 430px) !important;
+    }
+}
+
+/* Medium screens - even more compact */
+@media (max-width: 1199px) {
+    .employee-prof,
+    .employee_prof {
+        width: 160px !important;
+    }
+    
+    .employee-prof .employee-icon,
+    .employee_prof .employee_icon {
+        height: 90px !important;
+        padding: 8px 0 !important;
+    }
+    
+    .employee-prof .employee-icon img,
+    .employee_prof .employee_icon img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    
+    .employee-prof .employee_name h2,
+    .employee_prof .employee_name h2 {
+        font-size: 13px !important;
+    }
+    
+    .oh_dashboards {
+        margin-left: 224px !important; /* 64 + 160 */
+        max-width: calc(100vw - 224px) !important;
+    }
+}
+
+/* Tablet - Hide sidebar completely */
+@media (max-width: 991px) {
+    .employee-prof,
+    .employee_prof {
+        display: none !important;
+    }
+    
+    .oh_dashboards {
+        margin-left: 64px !important;
+        max-width: calc(100vw - 64px) !important;
+    }
+}
+
+/* Mobile - No offset */
+@media (max-width: 767px) {
+    .oh_dashboards {
+        margin-left: 0 !important;
+        max-width: 100vw !important;
+        padding: 10px !important;
+    }
+}
+
+/* Scrollbar for sidebar */
+.employee-prof::-webkit-scrollbar,
+.employee_prof::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.employee-prof::-webkit-scrollbar-track,
+.employee_prof::-webkit-scrollbar-track {
+    background: #2d5166 !important;
+}
+
+.employee-prof::-webkit-scrollbar-thumb,
+.employee_prof::-webkit-scrollbar-thumb {
+    background: #5ebade !important;
+    border-radius: 3px !important;
+}
+
+/* ============================================
+   6. CHARTS RESPONSIVE
+   ============================================ */
+
+#lineChart,
+#attritionRateChart,
+#leaveTrendChart {
+    max-width: 100% !important;
+    height: auto !important;
+    width: 100% !important;
+}
+
+.leave_graph,
+.monthly_leave_graph_view,
+.broad_factor_graph,
+.monthly_join_resign_trend,
+.monthly_attrition_rate {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* ============================================
+   7. RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Large Desktop (1400px+) */
+@media (min-width: 1400px) {
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 20% !important;
+        max-width: 20% !important;
+    }
+}
+
+/* Desktop (1200px - 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 25% !important;
+        max-width: 25% !important;
+    }
+}
+
+/* Medium Desktop (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 33.333% !important;
+        max-width: 33.333% !important;
+    }
+    
+    .row.main-section > [class*='col-'] {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+    /* Hide or collapse sidebar */
+    .employee-prof,
+    .employee_prof {
+        width: 80px !important;
+    }
+    
+    .employee-prof .employee_name,
+    .employee-prof p,
+    .employee_prof .employee_name,
+    .employee_prof p {
+        display: none !important;
+    }
+    
+    .employee-prof .employee-icon,
+    .employee_prof .employee_icon {
+        height: 80px !important;
+    }
+    
+    .oh_dashboards {
+        margin-left: 90px !important;
+        max-width: calc(100vw - 90px) !important;
+    }
+    
+    /* Stats cards - 3 columns */
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 33.333% !important;
+        max-width: 33.333% !important;
+    }
+    
+    /* Main sections - stack */
+    .row.main-section > [class*='col-'] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Smaller table text */
+    .user_expense th,
+    .user_leaves th,
+    .user_attendance th,
+    .projects th {
+        font-size: 13px !important;
+        padding: 5px !important;
+    }
+    
+    .user_expense td,
+    .user_leaves td,
+    .user_attendance td,
+    .projects td {
+        font-size: 12px !important;
+        padding: 5px !important;
+    }
+}
+
+/* Mobile (576px - 767px) */
+@media (max-width: 767px) {
+    /* Fully hide sidebar on mobile */
+    .employee-prof,
+    .employee_prof {
+        width: 0 !important;
+        display: none !important;
+    }
+    
+    .oh_dashboards {
+        margin-left: 0 !important;
+        max-width: 100vw !important;
+        padding: 10px !important;
+    }
+    
+    /* Stats cards - 2 columns */
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+    
+    /* Main sections - full width */
+    .row.main-section > [class*='col-'] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Smaller stat cards */
+    .oh-payslip .oh-card,
+    .oh-timesheet .oh-card,
+    .oh-contract .oh-card,
+    .oh-broadfactor .oh-card {
+        min-height: 100px !important;
+        padding: 10px !important;
+    }
+    
+    .stat-widget-one .stat-digit {
+        font-size: 20px !important;
+    }
+    
+    .stat-widget-one .stat-text {
+        font-size: 12px !important;
+    }
+    
+    /* Smaller section headers */
+    .stat_head {
+        font-size: 16px !important;
+        margin-left: 10px !important;
+    }
+    
+    /* Force table scroll on mobile */
+    .expense_table,
+    .leaves_table,
+    .attendance_table,
+    .projects_table {
+        overflow-x: scroll !important;
+    }
+    
+    .expense_table table,
+    .leaves_table table,
+    .attendance_table table,
+    .projects_table table {
+        min-width: 500px !important;
+    }
+}
+
+/* Small Mobile (< 576px) */
+@media (max-width: 575px) {
+    .oh_dashboards {
+        padding: 5px !important;
+    }
+    
+    /* Stats cards - 1 column */
+    .row.top-section > [class*='col-'] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Very small text for tables */
+    .user_expense th,
+    .user_leaves th,
+    .user_attendance th,
+    .projects th {
+        font-size: 11px !important;
+        padding: 3px !important;
+    }
+    
+    .user_expense td,
+    .user_leaves td,
+    .user_attendance td,
+    .projects td {
+        font-size: 10px !important;
+        padding: 3px !important;
+    }
+}
+
+/* ============================================
+   8. IMPROVED SCROLLBARS
+   ============================================ */
+
+.expense_table::-webkit-scrollbar,
+.leaves_table::-webkit-scrollbar,
+.attendance_table::-webkit-scrollbar,
+.projects_table::-webkit-scrollbar {
+    height: 8px !important;
+    width: 8px !important;
+}
+
+.expense_table::-webkit-scrollbar-track,
+.leaves_table::-webkit-scrollbar-track,
+.attendance_table::-webkit-scrollbar-track,
+.projects_table::-webkit-scrollbar-track {
+    background: #f1f1f1 !important;
+    border-radius: 4px !important;
+}
+
+.expense_table::-webkit-scrollbar-thumb,
+.leaves_table::-webkit-scrollbar-thumb,
+.attendance_table::-webkit-scrollbar-thumb,
+.projects_table::-webkit-scrollbar-thumb {
+    background: #888 !important;
+    border-radius: 4px !important;
+}
+
+.expense_table::-webkit-scrollbar-thumb:hover,
+.leaves_table::-webkit-scrollbar-thumb:hover,
+.attendance_table::-webkit-scrollbar-thumb:hover,
+.projects_table::-webkit-scrollbar-thumb:hover {
+    background: #555 !important;
+}
+
+/* ============================================
+   9. PRINT STYLES
+   ============================================ */
+
+@media print {
+    .employee-prof,
+    .employee_prof {
+        display: none !important;
+    }
+    
+    .oh_dashboards {
+        margin-left: 0 !important;
+        max-width: 100% !important;
+    }
+    
+    .row.main-section > [class*='col-'] {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        page-break-inside: avoid !important;
+    }
+}
+
+/* ============================================
+   10. UTILITY CLASSES
+   ============================================ */
+
+/* Prevent content from overflowing */
+.no-overflow {
+    overflow: hidden !important;
+}
+
+/* Force horizontal scroll on element */
+.h-scroll {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+/* Truncate text with ellipsis */
+.text-truncate {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Ensure element doesn't shrink below content size */
+.flex-shrink-0 {
+    flex-shrink: 0 !important;
+}
+
+/* Allow element to shrink */
+.flex-shrink-1 {
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+}
+
+/* ============================================
+   END OF RESPONSIVE FIXES
+   ============================================ */
+   /* ĐẨY HẲN SIDEBAR VÀO TRONG */
+.employee-prof,
+.employee_prof {
+    position: fixed !important;
+    left: 256px !important;  /* Sau menu Odoo hoàn toàn */
+    top: 46px !important;
+    width: 250px !important;
+    height: calc(100vh - 46px) !important;
+    z-index: 50 !important;
+}
+
+.oh_dashboards {
+    margin-left: 506px !important; /* 256 + 250 */
+    max-width: calc(100vw - 506px) !important;
+}
+

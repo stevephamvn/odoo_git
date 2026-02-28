@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- Thêm nút Kỷ luật vào form Employee, bên cạnh nút Quyết định -->
+    <!-- ========================================== -->
+    <record id="view_employee_form_discipline" model="ir.ui.view">
+        <field name="name">hr.employee.form.discipline</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="xxbrc_hr_decision.view_hr_employee_form_inherit_decision"/>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <!-- Đặt nút Kỷ luật ngay sau nút Quyết định -->
+            <xpath expr="//button[@name='action_view_decisions']" position="after">
+                <button name="action_view_disciplines" type="object"
+                        class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="discipline_count == 0"
+                        help="Xem các quyết định kỷ luật liên quan đến nhân viên này">
+                    <field name="discipline_count" widget="statinfo" string="Kỷ luật"/>
+                </button>
+            </xpath>
+            
+            <xpath expr="//sheet" position="inside">
+                <field name="discipline_ids" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

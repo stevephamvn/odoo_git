@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="xxbrc_attendance_sheet.MonthlyAttendanceGrid">
+        <div class="o_monthly_attendance_grid" t-on-click="onClickOutside">
+            
+            <!-- Header controls -->
+            <div class="o_grid_header">
+                <div class="o_grid_title">
+                    <h3>
+                        <span>Bảng chấm công tháng </span>
+                        <t t-esc="state.month"/>/<t t-esc="state.year"/>
+                        <t t-if="state.isReadonly">
+                            <span class="badge bg-success ms-2">Đã duyệt</span>
+                        </t>
+                        <t t-else="">
+                            <span class="badge bg-warning ms-2">Nháp</span>
+                        </t>
+                    </h3>
+                </div>
+                <div class="o_grid_controls">
+                    <button class="btn btn-secondary" t-on-click="onBackToMonthlySheet">
+                        <i class="fa fa-arrow-left"/> Quay lại bảng chính
+                    </button>
+                    <!-- Các nút chỉ hiển thị khi chưa duyệt -->
+                    <t t-if="!state.isReadonly">
+                        <button class="btn btn-success" t-on-click="onInitData">
+                            <i class="fa fa-refresh"/> Khởi tạo dữ liệu tự động
+                        </button>
+                        <button class="btn btn-info" t-on-click="onImportExcel">
+                            <i class="fa fa-upload"/> Import Excel
+                        </button>
+                        <button class="btn btn-warning" t-on-click="onAddNewRow">
+                            <i class="fa fa-plus"/> Thêm nhân viên
+                        </button>
+                        <button class="btn btn-success" t-on-click="onApprove">
+                            <i class="fa fa-check-circle"/> Duyệt
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Loading spinner -->
+            <div t-if="state.loading" class="o_grid_loading">
+                <i class="fa fa-spinner fa-spin fa-3x"/>
+            </div>
+
+            <!-- Grid table -->
+            <div t-else="" class="o_grid_table_container">
+                <table class="table table-bordered o_attendance_grid_table">
+                    <thead>
+                        <!-- Header row 1: Thứ -->
+                        <tr class="o_grid_header_row">
+                            <th class="o_grid_cell_header sticky-col" rowspan="2">STT</th>
+                            <th class="o_grid_cell_header sticky-col" rowspan="2">Mã NV</th>
+                            <th class="o_grid_cell_header sticky-col" rowspan="2">Họ và tên</th>
+                            <th class="o_grid_cell_header" t-foreach="state.days" t-as="day" t-key="'weekday_' + day">
+                                <t t-esc="getWeekday(day)"/>
+                            </th>
+                            <th class="o_grid_cell_header" rowspan="2">Công</th>
+                            <th class="o_grid_cell_header" rowspan="2">Phép</th>
+                            <th class="o_grid_cell_header" rowspan="2">Không lương</th>
+                            <th class="o_grid_cell_header" rowspan="2">Thai sản</th>
+                            <th class="o_grid_cell_header" rowspan="2">Lễ</th>
+                            <th class="o_grid_cell_header" rowspan="2">Hiếu</th>
+                            <th class="o_grid_cell_header" rowspan="2">Hỷ</th>
+                            <th class="o_grid_cell_header" rowspan="2">Giờ làm thêm</th>
+                            <th class="o_grid_cell_header" rowspan="2">Tổng công</th>
+                        </tr>
+                        <!-- Header row 2: Ngày -->
+                        <tr class="o_grid_header_row">
+                            <th t-foreach="state.days" t-as="day" t-key="'day_' + day"
+                                t-att-class="'o_grid_cell_day' + (isWeekend(day) ? ' weekend' : '') + (isSaturday(day) ? ' saturday' : '')">
+                                <t t-esc="day"/>
+                                <!-- <t t-if="isSaturday(day)">
+                                    <span class="badge badge-warning" style="font-size: 9px; margin-left: 2px;">0.5</span>
+                                </t> -->
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.records" t-as="record" t-key="record.id || record._temp_id" 
+                            class="o_grid_row"
+                            t-on-contextmenu="(ev) => this.onRowRightClick(ev, record)">
+                            <!-- STT -->
+                            <td class="o_grid_cell_number sticky-col">
+                                <t t-esc="record_index + 1"/>
+                            </td>
+                            
+                            <!-- MANS -->
+                            <td class="o_grid_cell_mans sticky-col">
+                                <t t-esc="record.x_manhanvien"/>
+                            </td>
+                            
+                            <!-- Tên nhân viên -->
+                            <td class="o_grid_cell_name sticky-col">
+                                <strong><t t-esc="record.employee_name"/></strong>
+                            </td>
+                            
+                            <!-- Các ngày trong tháng -->
+                            <td t-foreach="state.days" t-as="day" t-key="'cell_' + (record.id || record._temp_id) + '_' + day"
+                                t-att-class="'o_grid_cell ' + (state.isReadonly ? 'o_grid_cell_readonly' : 'o_grid_cell_editable') + ' ' + getCellClass(record, day) + (isSunday(day) ? ' weekend' : '')"
+                                t-on-click="(ev) => this.onCellClick(ev, record, day)">
+                                <div class="o_grid_cell_content">
+                                    <t t-esc="shouldShowCellValue(record, day) ? getCellValue(record, day) : ''"/>
+                                    <i class="fa fa-pencil o_grid_cell_edit_icon"/>
+                                </div>
+                            </td>
+                            
+                            <!-- Công -->
+                            <td class="o_grid_cell_total o_grid_cell_work">
+                                <strong><t t-esc="record.worked_days ? record.worked_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Phép -->
+                            <td class="o_grid_cell_total o_grid_cell_leave">
+                                <strong><t t-esc="record.paid_leave_days ? record.paid_leave_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Không lương -->
+                            <td class="o_grid_cell_total o_grid_cell_unpaid">
+                                <strong><t t-esc="record.unpaid_leave_days ? record.unpaid_leave_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Thai sản -->
+                            <td class="o_grid_cell_total o_grid_cell_maternity">
+                                <strong><t t-esc="record.maternity_days ? record.maternity_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Lễ -->
+                            <td class="o_grid_cell_total o_grid_cell_holiday">
+                                <strong><t t-esc="record.holiday_days ? record.holiday_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Hiếu -->
+                            <td class="o_grid_cell_total o_grid_cell_bereavement">
+                                <strong><t t-esc="record.bereavement_days ? record.bereavement_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Hỷ -->
+                            <td class="o_grid_cell_total o_grid_cell_wedding">
+                                <strong><t t-esc="record.wedding_days ? record.wedding_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                            
+                            <!-- Giờ làm thêm -->
+                            <td class="o_grid_cell_total">
+                                <t t-esc="record.overtime_hours ? record.overtime_hours.toFixed(1) : '0.0'"/>
+                            </td>
+                            
+                            <!-- Tổng ngày công -->
+                            <td class="o_grid_cell_total o_grid_cell_percentage">
+                                <strong><t t-esc="record.total_paid_days ? record.total_paid_days.toFixed(1) : '0.0'"/></strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Empty state -->
+                <div t-if="state.records.length === 0" class="o_grid_empty">
+                    <p>Không có dữ liệu chấm công cho tháng này.</p>
+                </div>
+            </div>
+
+            <!-- Dropdown menu for editing attendance codes -->
+            <div t-if="state.showDropdown" 
+                 t-att-class="'o_attendance_code_dropdown' + (state.dropdownPosition.openUpward ? ' o_dropdown_upward' : '')"
+                 t-att-style="`top: ${state.dropdownPosition.top}px; left: ${state.dropdownPosition.left}px;`"
+                 t-on-click.stop="">
+                
+                <!-- Menu chính -->
+                <t t-if="state.dropdownType === 'menu'">
+                    <div class="o_dropdown_header">
+                        <strong>Chấm công</strong>
+                    </div>
+                    <div class="o_dropdown_content">
+                        <!-- Công ngày (hiển thị trực tiếp) -->
+                        <div t-foreach="workCodes" t-as="codeItem" t-key="codeItem.code"
+                             class="o_dropdown_item"
+                             t-att-style="`border-left: 4px solid ${codeItem.color};`"
+                             t-on-click="() => this.onCodeSelect(codeItem.code)">
+                            <span class="o_code_label">
+                                <t t-if="codeItem.code" t-esc="codeItem.code"/>
+                                <t t-else="">--</t>
+                            </span>
+                            <span class="o_code_name" t-esc="codeItem.label"/>
+                        </div>
+                        
+                        <!-- Công khác (submenu) -->
+                        <!-- <div class="o_dropdown_item o_dropdown_category"
+                             t-on-click="() => this.onSelectDropdownType('leave')">
+                            <i class="fa fa-plane" style="color: #ffc107; margin-right: 8px;"/>
+                            <span class="o_code_name">Nghỉ phép và các công khác</span>
+                            <i class="fa fa-chevron-right" style="margin-left: auto;"/>
+                        </div> -->
+                        <!-- Option Chi tiết ngày công -->
+                        <div class="o_dropdown_item o_dropdown_highlight"
+                             style="border-left: 4px solid #007bff; background-color: #f0f8ff;"
+                             t-on-click="() => this.onOpenLeaveDetail()">
+                            <i class="fa fa-calendar-plus-o" style="color: #007bff; margin-right: 8px;"/>
+                            <span class="o_code_name"><strong>Các loại nghỉ phép, công khác</strong></span>
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div style="border-bottom: 1px solid #e0e0e0; margin: 4px 0;"></div>
+                        
+                        <!-- Xóa trống (hiển thị dưới cùng) -->
+                        <div class="o_dropdown_item"
+                             t-att-style="`border-left: 4px solid ${clearCode.color};`"
+                             t-on-click="() => this.onCodeSelect(clearCode.code)">
+                            <span class="o_code_label">--</span>
+                            <span class="o_code_name" t-esc="clearCode.label"/>
+                        </div>
+                    </div>
+                </t>
+                
+                <!-- Danh sách loại phép từ hr_leave_type -->
+                <t t-if="state.dropdownType === 'leave'">
+                    <div class="o_dropdown_header">
+                        <button class="btn btn-sm btn-link" t-on-click="() => this.onSelectDropdownType('menu')" style="padding: 0; margin-right: 8px;">
+                            <i class="fa fa-arrow-left"/>
+                        </button>
+                        <strong>Công khác</strong>
+                    </div>
+                    <div class="o_dropdown_content">
+                        
+                        
+                        
+                        <div t-foreach="state.leaveTypes" t-as="leaveType" t-key="leaveType.id"
+                             class="o_dropdown_item"
+                             style="border-left: 4px solid #ffc107;"
+                             t-on-click="() => this.onLeaveTypeSelect(leaveType.id, leaveType.code)">
+                            <span class="o_code_name">
+                                <t t-esc="leaveType.code"/> (<t t-esc="leaveType.name"/>)
+                            </span>
+                        </div>
+                        <!-- Option xóa -->
+                        <div class="o_dropdown_item"
+                             style="border-left: 4px solid #dc3545;"
+                             t-on-click="() => this.onLeaveTypeSelect(null, '')">
+                            <i class="fa fa-trash" style="color: #dc3545; margin-right: 8px;"/>
+                            <span class="o_code_name text-muted">Xóa</span>
+                        </div>
+                        <div t-if="state.leaveTypes.length === 0" class="o_dropdown_item text-muted">
+                            Không có loại phép nào
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- Context menu -->
+            <div t-if="state.showContextMenu" 
+                 class="o_context_menu"
+                 t-att-style="`top: ${state.contextMenuPosition.top}px; left: ${state.contextMenuPosition.left}px;`"
+                 t-on-click.stop="">
+                <div class="o_context_menu_item o_context_menu_danger" t-on-click="onDeleteEmployee">
+                    <i class="fa fa-trash"/> Xóa dòng
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

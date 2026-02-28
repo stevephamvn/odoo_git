@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <!-- Add contract_type_id2 to form view -->
+    <record id="hr_contract_view_form_inherit" model="ir.ui.view">
+      <field name="name">hr.contract.form.inherit.xxbrc</field>
+      <field name="model">hr.contract</field>
+      <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+      <field name="arch" type="xml">
+        <!-- Hide first contract_type_id (non-manager) -->
+        <xpath expr="//field[@name='contract_type_id'][1]" position="attributes">
+          <attribute name="invisible">1</attribute>
+        </xpath>
+        <!-- Hide second contract_type_id (manager) -->
+        <xpath expr="//field[@name='contract_type_id'][2]" position="attributes">
+          <attribute name="invisible">1</attribute>
+        </xpath>
+        <!-- Add new field after the last hidden one -->
+        <xpath expr="//field[@name='contract_type_id'][last()]" position="after">
+          <field name="contract_type_id2"/>
+        </xpath>
+      </field>
+    </record>
+
+    <!-- Hide contract_type_id and add contract_type_id2 to list view -->
+    <record id="hr_contract_view_tree_inherit" model="ir.ui.view">
+      <field name="name">hr.contract.list.inherit.xxbrc</field>
+      <field name="model">hr.contract</field>
+      <field name="inherit_id" ref="hr_contract.hr_contract_view_tree"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='contract_type_id']" position="attributes">
+          <attribute name="column_invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='contract_type_id']" position="after">
+          <field name="contract_type_id2" optional="show"/>
+        </xpath>
+      </field>
+    </record>
+  </data>
+</odoo>

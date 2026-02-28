@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_subscription_price_header_user,subscription.price.header.user,model_subscription_price_header,base.group_user,1,1,1,1
+access_subscription_price_header_manager,subscription.price.header.manager,model_subscription_price_header,base.group_system,1,1,1,1
+access_subscription_price_line_user,subscription.price.line.user,model_subscription_price_line,base.group_user,1,1,1,1
+access_subscription_price_line_manager,subscription.price.line.manager,model_subscription_price_line,base.group_system,1,1,1,1

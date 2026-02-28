@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- TREE -->
+  <record id="view_res_partner_bank_tree_hr" model="ir.ui.view">
+    <field name="name">res.partner.bank.tree.hr</field>
+    <field name="model">res.partner.bank</field>
+    <field name="arch" type="xml">
+      <list string="Tài khoản ngân hàng" create="1" edit="1">
+        <field name="acc_holder_name" string="Chủ tài khoản"/>
+        <field name="acc_number" string="Số tài khoản"/>
+        <field name="bank_id" string="Ngân hàng"/>
+        <field name="branch_name" string="Chi nhánh"/>
+        <field name="partner_id" string="Đối tác/Chủ sở hữu"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_res_partner_bank_form_hr" model="ir.ui.view">
+    <field name="name">res.partner.bank.form.hr</field>
+    <field name="model">res.partner.bank</field>
+    <field name="arch" type="xml">
+      <form string="Tài khoản ngân hàng">
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="acc_holder_name" required="1" string="Chủ tài khoản"/>
+              <field name="acc_number" required="1" string="Số tài khoản"/>
+              <field name="bank_id" required="1" string="Ngân hàng"
+                     options="{'no_create_edit': False}"/>
+              <!-- Nếu DB bạn có field chi nhánh, bật field tương ứng -->
+              <field name="branch_name" string="Chi nhánh"/>
+            </group>
+
+            <group>
+              <field name="partner_id" string="Đối tác/Chủ sở hữu"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="currency_id"/>
+              <field name="active" invisible="1"/>
+            </group>
+          </group>
+
+          <!-- Ghi chú nếu cần -->
+          <!-- <group>
+            <field name="note" placeholder="Ghi chú..." nolabel="1"/>
+          </group> -->
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="action_res_partner_bank_hr" model="ir.actions.act_window">
+    <field name="name">Tài khoản ngân hàng</field>
+    <field name="res_model">res.partner.bank</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_res_partner_bank_tree_hr"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Tạo tài khoản ngân hàng cho nhân sự
+      </p>
+      <p>
+        Danh sách tài khoản ngân hàng (res.partner.bank) dùng cho HR/Payroll.
+      </p>
+    </field>
+  </record>
+
+  <!-- MENU trong HR -->
+  <menuitem id="menu_hr_bank_accounts_root"
+            name="Ngân hàng"
+            parent="hr.menu_human_resources_configuration"
+            sequence="90"
+            groups="hr.group_hr_user"/>
+
+  <menuitem id="menu_hr_bank_accounts"
+            name="Tài khoản ngân hàng"
+            parent="menu_hr_bank_accounts_root"
+            action="action_res_partner_bank_hr"
+            sequence="10"
+            groups="hr.group_hr_user"/>
+
+</odoo>

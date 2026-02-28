@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Import Wizard Form View -->
+    <record id="view_import_shift_payroll_wizard_form" model="ir.ui.view">
+        <field name="name">import.shift.payroll.wizard.form</field>
+        <field name="model">import.shift.payroll.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import từ Excel">
+                <group>
+                    <group>
+                        <field name="payroll_id" invisible="1"/>
+                        <field name="import_option" widget="radio"/>
+                    </group>
+                    <group>
+                        <button name="action_download_template" 
+                                string="Tải file mẫu" 
+                                type="object" 
+                                icon="fa-download"
+                                class="btn-link"/>
+                    </group>
+                </group>
+                
+                <group>
+                    <field name="filename" invisible="1"/>
+                    <field name="file" filename="filename"/>
+                </group>
+                
+                <div class="alert alert-info" role="alert">
+                    <p><strong>Hướng dẫn:</strong></p>
+                    <ol>
+                        <li>Tải file mẫu bằng nút "Tải file mẫu"</li>
+                        <li>Điền dữ liệu vào file Excel theo cột:
+                            <ul>
+                                <li><strong>Mã nhân viên</strong>: Mã nhân viên (bắt buộc)</li>
+                                <li><strong>Tên nhân viên</strong>: Tên nhân viên (tham khảo)</li>
+                                <li><strong>Ca 17h-21h</strong>: Số lượng ca tối 17h-21h</li>
+                                <li><strong>Ca CN</strong>: Số lượng ca Chủ nhật</li>
+                                <li><strong>Ca 21h-7h30</strong>: Số lượng ca tối 21h-7h30</li>
+                                <li><strong>Ca 17h-7h</strong>: Số lượng ca tối 17h-7h hôm sau</li>
+                                <li><strong>Ghi chú</strong>: Ghi chú (không bắt buộc)</li>
+                            </ul>
+                        </li>
+                        <li>Chọn file đã điền và nhấn "Import"</li>
+                    </ol>
+                </div>
+                
+                <footer>
+                    <button name="action_import" 
+                            string="Import" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Import Wizard Action -->
+    <record id="action_import_shift_payroll_wizard" model="ir.actions.act_window">
+        <field name="name">Import từ Excel</field>
+        <field name="res_model">import.shift.payroll.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_shift_duty_payroll"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+</odoo>

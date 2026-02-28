@@ -1,0 +1,76 @@
+<odoo>
+    <!-- Detail Form View (inline in One2many) -->
+    <record id="view_category_detail_tree" model="ir.ui.view">
+        <field name="name">xxbrc.category.detail.list</field>
+        <field name="model">xxbrc.category.detail</field>
+        <field name="arch" type="xml">
+            <list string="Chi tiết danh mục">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="value"/>
+                <field name="effective_date"/>
+                <field name="expire_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Header Form View -->
+    <record id="view_category_header_form" model="ir.ui.view">
+        <field name="name">xxbrc.category.header.form</field>
+        <field name="model">xxbrc.category.header</field>
+        <field name="arch" type="xml">
+            <form string="Nhóm danh mục">
+                <sheet>
+                    <group>
+                        <field name="code" style="width: 15%%;"/>
+                        <field name="name" style="width: 35%%;"/>
+                        <field name="effective_date" style="width: 20%%;"/>
+                        <field name="expire_date" style="width: 20%%;"/>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết danh mục">
+                            <field name="detail_ids">
+                                <list editable="bottom">
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="value"/>
+                                    <field name="effective_date"/>
+                                    <field name="expire_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Header List View -->
+    <record id="view_category_header_list" model="ir.ui.view">
+        <field name="name">xxbrc.category.header.list</field>
+        <field name="model">xxbrc.category.header</field>
+        <field name="arch" type="xml">
+            <list string="Nhóm danh mục">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="effective_date"/>
+                <field name="expire_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_category_header" model="ir.actions.act_window">
+        <field name="name">Nhóm danh mục</field>
+        <field name="res_model">xxbrc.category.header</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_category_root" name="Nhóm danh mục"/>
+    <menuitem id="menu_category_header"
+              name="Nhóm danh mục"
+              parent="menu_category_root"
+              action="action_category_header"
+              sequence="1"/>
+</odoo>

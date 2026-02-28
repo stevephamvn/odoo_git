@@ -1,0 +1,244 @@
+/* ============================================
+   XXBRC Meal Allowance - Professional Theme
+   Chỉ áp dụng cho model xxbrc.meal.allowance
+   ============================================ */
+
+:root {
+    /* --- Color Palette: Modern Indigo & Slate --- */
+    --ma-primary: #4f46e5;
+    --ma-primary-dark: #4338ca;
+    --ma-secondary: #64748b;
+    --ma-success: #059669;
+
+    /* --- Backgrounds & Surfaces --- */
+    --ma-bg-page: #f8fafc;
+    --ma-bg-surface: #ffffff;
+    --ma-border: #e2e8f0;
+
+    /* --- Typography --- */
+    --ma-text-main: #1e293b;
+    --ma-text-muted: #64748b;
+
+    /* --- Effects --- */
+    --ma-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --ma-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    --ma-radius: 8px;
+    --ma-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   1. FORM VIEW - CHỈ CHO xxbrc.meal.allowance
+   ============================================ */
+
+/* Nền tổng thể - chỉ cho meal allowance */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] {
+    background-color: var(--ma-bg-page);
+}
+
+/* Card chứa thông tin (Group) */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_group {
+    background: var(--ma-bg-surface);
+    padding: 24px;
+    border-radius: var(--ma-radius);
+    box-shadow: var(--ma-shadow-sm);
+    border: 1px solid var(--ma-border);
+    margin-bottom: 24px;
+}
+
+/* Tiêu đề chính */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .oe_title h1 {
+    color: var(--ma-text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+}
+
+/* Nhãn trường (Labels) */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_group .o_td_label .o_form_label {
+    color: var(--ma-text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+/* Input Fields & Selects */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget input,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget select,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget textarea {
+    border: 1px solid var(--ma-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    color: var(--ma-text-main);
+    background-color: var(--ma-bg-surface);
+    transition: var(--ma-transition);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Trạng thái Focus (khi click vào) */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget input:focus,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget select:focus,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_widget textarea:focus {
+    border-color: var(--ma-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: none;
+}
+
+/* Trường tiền tệ (Monetary) */
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_field_monetary {
+    color: var(--ma-success);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+}
+
+/* ============================================
+   2. LIST VIEW - CHỈ CHO xxbrc.meal.allowance
+   ============================================ */
+
+.o_list_view[data-res-model="xxbrc.meal.allowance"] .o_list_table {
+    background: var(--ma-bg-surface);
+    border-radius: var(--ma-radius);
+    box-shadow: var(--ma-shadow-md);
+    border: 1px solid var(--ma-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+/* Header Bảng */
+.o_list_view[data-res-model="xxbrc.meal.allowance"] thead {
+    background: #f1f5f9;
+}
+
+.o_list_view[data-res-model="xxbrc.meal.allowance"] thead th {
+    background-color: #f8fafc;
+    color: var(--ma-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--ma-border);
+    border-top: none;
+}
+
+/* Hàng trong bảng */
+.o_list_view[data-res-model="xxbrc.meal.allowance"] tbody tr {
+    transition: var(--ma-transition);
+}
+
+.o_list_view[data-res-model="xxbrc.meal.allowance"] tbody tr:not(:last-child) {
+    border-bottom: 1px solid var(--ma-border);
+}
+
+/* Hiệu ứng hover hàng */
+.o_list_view[data-res-model="xxbrc.meal.allowance"] tbody tr:hover {
+    background-color: #f1f5f9;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    z-index: 1;
+    position: relative;
+}
+
+.o_list_view[data-res-model="xxbrc.meal.allowance"] tbody td {
+    padding: 14px 12px;
+    color: var(--ma-text-main);
+    border-top: 1px solid var(--ma-border);
+}
+
+/* ============================================
+   3. NOTEBOOK / TABS
+   ============================================ */
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_notebook>ul.nav.nav-tabs {
+    border-bottom: 1px solid var(--ma-border);
+    margin-bottom: 24px;
+    gap: 4px;
+}
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_notebook>ul.nav.nav-tabs>li>a {
+    color: var(--ma-text-muted);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: var(--ma-transition);
+    background: transparent;
+}
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_notebook>ul.nav.nav-tabs>li>a:hover {
+    color: var(--ma-primary);
+    background-color: #eff6ff;
+}
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_notebook>ul.nav.nav-tabs>li.active>a {
+    color: var(--ma-primary);
+    background-color: #e0e7ff;
+    font-weight: 600;
+}
+
+/* ============================================
+   4. BUTTONS - CHỈ CHO form meal allowance
+   ============================================ */
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_form_button_save,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_form_button_create,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .btn-primary {
+    background: var(--ma-primary) !important;
+    border: 1px solid var(--ma-primary) !important;
+    color: white !important;
+    padding: 8px 24px;
+    border-radius: 6px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+    transition: var(--ma-transition);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.025em;
+}
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_form_button_save:hover,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .o_form_button_create:hover,
+.o_form_view[data-res-model="xxbrc.meal.allowance"] .btn-primary:hover {
+    background: var(--ma-primary-dark) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(79, 70, 229, 0.3);
+}
+
+/* ============================================
+   5. ANIMATIONS - CHỈ CHO meal allowance views
+   ============================================ */
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.o_form_view[data-res-model="xxbrc.meal.allowance"],
+.o_list_view[data-res-model="xxbrc.meal.allowance"] {
+    animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   6. RESPONSIVE - CHỈ CHO meal allowance
+   ============================================ */
+
+@media (max-width: 768px) {
+    .o_form_view[data-res-model="xxbrc.meal.allowance"] .o_group {
+        padding: 16px;
+    }
+
+    .o_list_view[data-res-model="xxbrc.meal.allowance"] tbody td {
+        padding: 10px 8px;
+    }
+}

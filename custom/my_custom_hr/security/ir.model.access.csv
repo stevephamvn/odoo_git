@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_district_user,res.district.user,model_res_district,base.group_user,1,1,1,1
+access_res_ward_user,res.ward.user,model_res_ward,base.group_user,1,1,1,1
+access_hr_employee_cv_report_wizard,hr.employee.cv.report.wizard,model_hr_employee_cv_report_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_list_report_wizard,hr.employee.list.report.wizard,model_hr_employee_list_report_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_statistics_wizard,hr.employee.statistics.wizard,model_hr_employee_statistics_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_history_report_wizard,hr.employee.history.report.wizard,model_hr_employee_history_report_wizard,hr.group_hr_user,1,1,1,1
+access_hr_labor_report_wizard,hr.labor.report.wizard,model_hr_labor_report_wizard,hr.group_hr_user,1,1,1,1
+access_res_partner_bank_hr_user,res.partner.bank hr user,base.model_res_partner_bank,hr.group_hr_user,1,1,1,0
+access_res_bank_hr_user,res.bank hr user,base.model_res_bank,hr.group_hr_user,1,0,0,0
+access_hr_employee_education_line_hr_user,hr.employee.education.line hr user,model_hr_employee_education_line,hr.group_hr_user,1,1,1,1
+access_hr_employee_dependent_user,hr.employee.dependent user,model_hr_employee_dependent,hr.group_hr_user,1,1,1,1
+access_hr_children_report_wizard,hr.children.report.wizard,model_hr_children_report_wizard,hr.group_hr_user,1,1,1,1
+access_hr_dependent_report_wizard,hr.dependent.report.wizard,model_hr_dependent_report_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_import_template_wizard,hr.employee.import.template.wizard,model_hr_employee_import_template_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_import_wizard,hr.employee.import.wizard,model_hr_employee_import_wizard,hr.group_hr_user,1,1,1,1
+access_hr_employee_import_wizard_line,hr.employee.import.wizard.line,model_hr_employee_import_wizard_line,hr.group_hr_user,1,1,1,1

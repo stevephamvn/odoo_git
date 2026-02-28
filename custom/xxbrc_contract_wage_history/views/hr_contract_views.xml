@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Separate Tree View for Wage History Model -->
+    <record id="view_hr_contract_wage_history_tree" model="ir.ui.view">
+        <field name="name">hr.contract.wage.history.tree</field>
+        <field name="model">hr.contract.wage.history</field>
+        <field name="arch" type="xml">
+            <list decoration-success="create_date &gt;= (context_today() - datetime.timedelta(days=7))">
+                <field name="date_apply"/>
+                <field name="old_wage" widget="monetary"/>
+                <field name="new_wage" widget="monetary" decoration-bf="1"/>
+                <field name="reason"/>
+                <field name="attachment_count" string="📎 File"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Ngày tạo" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Wage History (để xem chi tiết) -->
+    <record id="view_hr_contract_wage_history_form" model="ir.ui.view">
+        <field name="name">hr.contract.wage.history.form</field>
+        <field name="model">hr.contract.wage.history</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết Lịch sử Lương" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Chi tiết Điều chỉnh Lương</h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="date_apply"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="old_wage" widget="monetary"/>
+                            <field name="new_wage" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                    </group>
+                    <notebook>
+                        <page string="Tài liệu đính kèm" name="attachments">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inherit hr.contract Form View -->
+    <record id="hr_contract_view_form_inherit_xxbrc_wage" model="ir.ui.view">
+        <field name="name">hr.contract.view.form.inherit.xxbrc.wage</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Replace wage field with inline layout -->
+            <xpath expr="//field[@name='wage']" position="replace">
+                <field name="wage" readonly="1" force_save="1" widget="monetary" 
+                       decoration-bf="1" class="oe_inline"/>
+                <button name="action_open_wage_wizard" 
+                        string="✏️ Điều chỉnh" 
+                        type="object" 
+                        class="btn-sm btn-link oe_edit_only"
+                        help="Cập nhật lương và lưu lịch sử"/>
+            </xpath>
+
+            <!-- Add Wage History Tab -->
+            <xpath expr="//page[@name='information']" position="after">
+                <page string="Lịch Sử Điều Chỉnh Lương" name="wage_history_page">
+                    <field name="wage_history_ids" readonly="1"/>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

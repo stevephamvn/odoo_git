@@ -1,0 +1,11 @@
+<odoo>
+    
+    <!-- Menu Item - Bảng lương phụ cấp trực ca -->
+    <!-- Nằm dưới menu root "Quản lý ca trực" của module xxbrc_shift_duty_pricing -->
+    <menuitem id="menu_shift_duty_payroll"
+              name="Bảng lương - Phụ cấp trực ca"
+              parent="xxbrc_shift_duty_pricing.menu_shift_duty_root"
+              action="action_shift_duty_payroll"
+              sequence="20"/>
+
+</odoo>

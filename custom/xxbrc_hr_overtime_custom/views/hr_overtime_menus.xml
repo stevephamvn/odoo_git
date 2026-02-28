@@ -1,0 +1,111 @@
+<odoo>
+  <menuitem id="menu_hr_overtime_root"
+            name="Lương Ngoài giờ, trực"
+            sequence="10"
+            groups="base.group_user"
+            web_icon="xxbrc_hr_overtime_custom,static/description/icon.png"/>
+
+  <!-- Ẩn menu: Ngoài giờ, trực -->
+  <!--
+  <menuitem id="menu_hr_overtime"
+            parent="menu_hr_overtime_root"
+            action="xxbrc_hr_overtime_custom.action_hr_overtime"
+            sequence="12"
+            groups="base.group_user"/>
+  -->
+
+  <menuitem id="menu_hr_overtime_department_config"
+            name="Cấu hình tính lương"
+            parent="menu_hr_overtime_root"
+            action="xxbrc_hr_overtime_custom.action_hr_department_overtime_calc_type"
+            sequence="30"
+            groups="base.group_user"/>
+
+  <!-- Ẩn menu: Bảng thanh toán -->
+  <!--
+  <menuitem id="menu_hr_overtime_report_group"
+            name="Bảng thanh toán"
+            parent="menu_hr_overtime_root"
+            sequence="14"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_ot_summary_wizard"
+            name="Bảng thanh toán trực"
+            parent="menu_hr_overtime_report_group"
+            action="xxbrc_hr_overtime_custom.action_ot_summary_wizard"
+            sequence="1"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_ot_summary_m_wizard"
+            name="Bảng thanh toán ngoài giờ"
+            parent="menu_hr_overtime_report_group"
+            action="xxbrc_hr_overtime_custom.action_ot_summary_m_wizard"
+            sequence="2"
+            groups="base.group_user"/>
+  -->
+
+
+
+  <!-- Ẩn menu: Xuất Excel -->
+  <!--
+  <menuitem id="menu_hr_overtime_export_group"
+            name="Xuất Excel"
+            parent="menu_hr_overtime_root"
+            sequence="20"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_export_ot"
+            name="Xuất Excel trực"
+            parent="menu_hr_overtime_export_group"
+            action="xxbrc_hr_overtime_custom.action_export_ot_wizard"
+            sequence="1"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_export_ot_m"
+            name="Xuất Excel ngoài giờ"
+            parent="menu_hr_overtime_export_group"
+            action="xxbrc_hr_overtime_custom.action_export_ot_m_wizard"
+            sequence="2"
+            groups="base.group_user"/>
+  -->
+
+  <!-- Ẩn menu: Import -->
+  <!--
+  <menuitem id="menu_hr_overtime_import_group"
+            name="Import"
+            parent="menu_hr_overtime_root"
+            sequence="30"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_import_ot"
+            name="Import OT"
+            parent="menu_hr_overtime_import_group"
+            action="xxbrc_hr_overtime_custom.action_ot_import_wizard"
+            sequence="1"
+            groups="base.group_user"/>
+  -->
+
+  <!-- Group: Bảng thanh toán cho phòng ban -->
+  <menuitem id="menu_hr_overtime_department_batch_group"
+            name="Bảng thanh toán cho phòng ban"
+            parent="menu_hr_overtime_root"
+            sequence="11"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_hr_overtime_department_batch"
+            name="Bảng ngoài giờ, trực cho phòng ban"
+            parent="menu_hr_overtime_department_batch_group"
+            action="xxbrc_hr_overtime_custom.action_hr_overtime_department_batch"
+            sequence="1"
+            groups="base.group_user"/>
+
+  <menuitem id="menu_hr_overtime_department_batch_sport"
+            name="Bảng ngoài giờ, trực cho phòng ban (Phòng thể thao)"
+            parent="menu_hr_overtime_department_batch_group"
+            action="xxbrc_hr_overtime_custom.action_hr_overtime_department_batch_sport"
+            sequence="2"
+            groups="base.group_user"/>
+</odoo>
+
+
+

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard lý lịch nhân viên -->
+    <record id="view_hr_employee_cv_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.employee.cv.report.wizard.form</field>
+        <field name="model">hr.employee.cv.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="In lý lịch nhân viên">
+                <group>
+                    <group>
+                        <field name="department_id"/>
+                        <field name="employee_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="report_type"/>
+                        <field name="export_format"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Xuất báo cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action mở wizard -->
+    <record id="action_hr_employee_cv_report_wizard" model="ir.actions.act_window">
+        <field name="name">In lý lịch nhân viên</field>
+        <field name="res_model">hr.employee.cv.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard danh sách nhân viên -->
+    <record id="view_hr_employee_list_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.employee.list.report.wizard.form</field>
+        <field name="model">hr.employee.list.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo danh sách nhân viên">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="employee_state"/>
+                    </group>
+                    <group>
+                        <field name="report_type"/>
+                        <field name="group_by" invisible="report_type != 'summary'"/>
+                        <field name="export_format"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Xuất báo cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_list_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo danh sách nhân viên</field>
+        <field name="res_model">hr.employee.list.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard thống kê nhân sự -->
+    <record id="view_hr_employee_statistics_wizard_form" model="ir.ui.view">
+        <field name="name">hr.employee.statistics.wizard.form</field>
+        <field name="model">hr.employee.statistics.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Thống kê nhân sự">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="statistics_type"/>
+                    </group>
+                    <group>
+                        <field name="export_format"/>
+                        <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Xuất báo cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_statistics_wizard" model="ir.actions.act_window">
+        <field name="name">Thống kê nhân sự</field>
+        <field name="res_model">hr.employee.statistics.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard lịch sử nhân viên -->
+    <record id="view_hr_employee_history_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.employee.history.report.wizard.form</field>
+        <field name="model">hr.employee.history.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo lịch sử nhân viên">
+                <group>
+                    <group>
+                        <field name="x_manhanvien" options="{'no_create': True}"/>
+                        <field name="export_format"/>
+                    </group>
+                    <group string="Thông tin bao gồm">
+                        <field name="include_contracts"/>
+                        <field name="include_family"/>
+                        <field name="include_education"/>
+                        <field name="include_job_history"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Xuất báo cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_history_report_wizard" model="ir.actions.act_window">
+        <field name="name">Lịch sử nhân viên</field>
+        <field name="res_model">hr.employee.history.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard báo cáo lao động -->
+    <record id="view_hr_labor_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.labor.report.wizard.form</field>
+        <field name="model">hr.labor.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo lao động">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="report_type"/>
+                    </group>
+                    <group>
+                        <field name="export_format"/>
+                        <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Xuất báo cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_labor_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo lao động</field>
+        <field name="res_model">hr.labor.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_hr_reports_root"
+              name="Báo cáo"
+              parent="hr.menu_hr_root"
+              sequence="100"/>
+
+    <menuitem id="menu_hr_employee_cv_report"
+              name="Lý lịch nhân viên"
+              parent="menu_hr_reports_root"
+              action="action_hr_employee_cv_report_wizard"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_employee_list_report"
+              name="Danh sách nhân viên"
+              parent="menu_hr_reports_root"
+              action="action_hr_employee_list_report_wizard"
+              sequence="2"/>
+
+    <menuitem id="menu_hr_employee_statistics"
+              name="Thống kê nhân sự"
+              parent="menu_hr_reports_root"
+              action="action_hr_employee_statistics_wizard"
+              sequence="3"/>
+
+    <menuitem id="menu_hr_employee_history"
+              name="Lịch sử nhân viên"
+              parent="menu_hr_reports_root"
+              action="action_hr_employee_history_report_wizard"
+              sequence="4"/>
+
+    <menuitem id="menu_hr_labor_report"
+              name="Báo cáo lao động"
+              parent="menu_hr_reports_root"
+              action="action_hr_labor_report_wizard"
+              sequence="5"/>
+
+</odoo>

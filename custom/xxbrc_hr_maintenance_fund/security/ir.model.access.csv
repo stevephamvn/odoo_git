@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_maintenance_fund_sheet_user,maintenance.fund.sheet user,model_maintenance_fund_sheet,base.group_user,1,1,1,1
+access_maintenance_fund_line_user,maintenance.fund.line user,model_maintenance_fund_line,base.group_user,1,1,1,1
+access_import_maintenance_fund_wizard_user,import.maintenance.fund.wizard user,model_import_maintenance_fund_wizard,base.group_user,1,1,1,1

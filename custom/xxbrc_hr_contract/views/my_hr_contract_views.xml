@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_contract_form_custom_fields" model="ir.ui.view">
+            <field name="name">your_module.hr.contract.form.custom.fields</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='wage']" position="after">
+                    
+                    <label for="luong_hien_huong" string="Lương hiện hưởng"/>
+                    <div class="o_row">
+                        <field name="luong_hien_huong" 
+                               nolabel="1" 
+                               widget="monetary" 
+                               options="{'currency_field': 'company_currency'}"/>
+                        <span>/tháng</span>
+                    </div>
+                    
+                    <label for="luong_khoan" string="Lương khoán"/>
+                    <div class="o_row">
+                        <field name="luong_khoan" 
+                               nolabel="1" 
+                               widget="monetary" 
+                               options="{'currency_field': 'company_currency'}"/>
+                        <span>/tháng</span>
+                    </div>
+                    
+                    <label for="luong_ttv" string="Lương TTV"/>
+                    <div class="o_row">
+                        <field name="luong_ttv" 
+                               nolabel="1" 
+                               widget="monetary" 
+                               options="{'currency_field': 'company_currency'}"/>
+                        <span>/tháng</span>
+                    </div>
+                    
+                    <field name="he_so_k"/>
+                    <field name="so_nguoi_phu_thuoc"/>
+                    <field name="muc_giam_tru"/>
+                    
+                    <label for="days_left" string="Số ngày còn lại"/>
+                    <div class="o_row">
+                        <field name="days_left" nolabel="1"/>
+                        <span>ngày</span>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_contract_form_fix_wage_display" model="ir.ui.view">
+            <field name="name">your_module.hr.contract.form.fix_wage</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='wage']/field[@name='wage']" position="replace">
+                    <div class="flex-grow-1">
+                        <field name="wage" 
+                               nolabel="1" 
+                               options="{'currency_field': 'company_currency'}"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_contract_form_rename_notice_days" model="ir.ui.view">
+            <field name="name">your_module.hr.contract.form.rename.notice.days</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='notice_days']" position="attributes">
+                    <attribute name="string">Cảnh báo hết hợp đồng</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_contract_form_notice_days_help_vi" model="ir.ui.view">
+            <field name="name">hr.contract.form.notice.days.help.vi</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='notice_days']" position="attributes">
+                    <attribute name="help">
+                        Số ngày cần báo trước khi chấm dứt hợp đồng.
+                    </attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Thêm trường Số ngày còn lại vào Tree View -->
+        <record id="view_hr_contract_tree_days_left" model="ir.ui.view">
+            <field name="name">hr.contract.tree.days.left</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_end']" position="after">
+                    <field name="days_left" string="Số ngày còn lại" 
+                           decoration-danger="days_left &lt; 30 and days_left &gt;= 0"
+                           decoration-warning="days_left &gt;= 30 and days_left &lt; 90"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Thêm bộ lọc theo Số ngày còn lại vào Search View -->
+        <record id="view_hr_contract_search_days_left" model="ir.ui.view">
+            <field name="name">hr.contract.search.days.left</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <separator/>
+                    <filter string="Sắp hết hạn (&lt; 30 ngày)" name="filter_expiring_soon"
+                            domain="[('date_end', '!=', False), ('date_end', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d')), ('date_end', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Hết hạn trong 90 ngày" name="filter_expiring_90"
+                            domain="[('date_end', '!=', False), ('date_end', '&lt;=', (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')), ('date_end', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Đã hết hạn" name="filter_expired"
+                            domain="[('date_end', '!=', False), ('date_end', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Không có ngày kết thúc" name="filter_no_end_date"
+                            domain="[('date_end', '=', False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

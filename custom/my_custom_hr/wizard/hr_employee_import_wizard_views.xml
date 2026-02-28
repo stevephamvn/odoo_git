@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="hr_employee_import_wizard_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.import.wizard.form</field>
+        <field name="model">hr.employee.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nhập thông tin nhân viên từ Excel">
+                <!-- State: Upload -->
+                <group invisible="state != 'upload'">
+                    <group>
+                        <field name="file_data" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="update_existing"/>
+                        <field name="skip_errors"/>
+                    </group>
+                </group>
+                
+                <div class="alert alert-info" role="alert" invisible="state != 'upload'">
+                    <strong>Hướng dẫn:</strong>
+                    <ul>
+                        <li>Sử dụng file Excel theo mẫu đã tải từ chức năng "Tải mẫu nhập nhân viên"</li>
+                        <li>Dữ liệu bắt đầu từ dòng 5 (dòng 1-4 là tiêu đề và header)</li>
+                        <li><strong>Cập nhật nhân viên đã tồn tại:</strong> Nếu tìm thấy theo Mã NV hoặc CCCD sẽ cập nhật thay vì tạo mới</li>
+                        <li><strong>Bỏ qua dòng lỗi:</strong> Tiếp tục import các dòng khác nếu có dòng bị lỗi</li>
+                    </ul>
+                </div>
+                
+                <!-- State: Preview -->
+                <group invisible="state != 'preview'">
+                    <group>
+                        <field name="total_rows" readonly="1"/>
+                    </group>
+                </group>
+                
+                <div class="alert alert-warning" role="alert" invisible="state != 'preview'">
+                    <strong>Xem trước dữ liệu:</strong> Kiểm tra dữ liệu trước khi import. Các dòng có lỗi sẽ được đánh dấu màu đỏ.
+                </div>
+                
+                <field name="preview_line_ids" invisible="state != 'preview'" nolabel="1">
+                    <list decoration-danger="error_message != ''" decoration-info="status == 'create'" decoration-warning="status == 'update'">
+                        <field name="row_number"/>
+                        <field name="name"/>
+                        <field name="x_manhanvien"/>
+                        <field name="identification_id"/>
+                        <field name="department_name"/>
+                        <field name="status" widget="badge" decoration-info="status == 'create'" decoration-warning="status == 'update'" decoration-danger="status == 'error'"/>
+                        <field name="existing_employee_id"/>
+                        <field name="error_message"/>
+                    </list>
+                </field>
+                
+                <!-- State: Done -->
+                <group invisible="state != 'done'">
+                    <group>
+                        <field name="total_rows" readonly="1"/>
+                        <field name="success_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="create_count" readonly="1"/>
+                        <field name="update_count" readonly="1"/>
+                        <field name="error_count" readonly="1"/>
+                    </group>
+                </group>
+                
+                <group invisible="state != 'done'">
+                    <field name="import_result" readonly="1" nolabel="1" colspan="2"/>
+                </group>
+                
+                <field name="state" invisible="1"/>
+                
+                <footer>
+                    <!-- Upload state buttons -->
+                    <button name="action_preview" string="Xem trước" type="object" class="btn-primary" invisible="state != 'upload'"/>
+                    
+                    <!-- Preview state buttons -->
+                    <button name="action_import" string="Import" type="object" class="btn-success" invisible="state != 'preview'"/>
+                    <button name="action_back_to_upload" string="Quay lại" type="object" class="btn-secondary" invisible="state != 'preview'"/>
+                    
+                    <!-- Done state buttons -->
+                    <button name="action_back_to_upload" string="Import thêm" type="object" class="btn-primary" invisible="state != 'done'"/>
+                    
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="hr_employee_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Nhập thông tin nhân viên từ Excel</field>
+        <field name="res_model">hr.employee.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item - thêm vào menu Nhân viên -->
+    <menuitem id="menu_hr_employee_import"
+              name="Nhập nhân viên từ Excel"
+              parent="hr.menu_hr_employee_payroll"
+              action="hr_employee_import_wizard_action"
+              sequence="101"/>
+</odoo>

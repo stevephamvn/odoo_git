@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Department Form view to add Decision History -->
+    <record id="view_department_form_inherit_decision" model="ir.ui.view">
+        <field name="name">hr.department.form.inherit.decision</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <!-- Hide action_plan_from_department button if exists -->
+            <xpath expr="//button[@name='action_plan_from_department']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Add decision count buttons to button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" 
+                        name="action_view_staffing" icon="fa-user-plus">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <!-- <field name="actual_employee_count" readonly="1"/>
+                            / -->
+							<field name="staffing_count" readonly="1"/>
+                        </span>
+                        <span class="o_stat_text">Định biên</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" type="object" 
+                        name="action_view_decisions" icon="fa-file-text-o">
+                    <field string="Quyết định" name="decision_count" widget="statinfo"/>
+                </button>
+                
+            </xpath>
+
+            
+            <!-- Add Decision History tab/page -->
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Chức năng nhiệm vụ" name="function_responsibilities">
+                        <field name="function_responsibilities" 
+                               nolabel="1" 
+                               placeholder="Nhập chức năng, nhiệm vụ của phòng ban..."/>
+                    </page>
+                    <page string="Lịch sử quyết định" name="decision_history">
+                        <field name="decision_ids" nolabel="1">
+                            <list string="Quyết định liên quan" 
+                                  decoration-muted="status == 'inactive'"
+                                  editable="bottom">
+                                <field name="decision_type" string="Loại quyết định"/>
+                                <field name="decision_number" string="Số quyết định"/>
+                                <field name="name" string="Tên quyết định"/>
+                                <field name="decision_date" string="Ngày ký"/>
+                                <field name="effective_date" string="Ngày hiệu lực"/>
+                                <button type="object" name="action_download_attachment" 
+                                        string="Tải file"
+                                        icon="fa-download" 
+                                        title="Tải file quyết định"
+                                        class="btn-link"
+                                        invisible="not attachment_ids"/>
+                                <field name="attachment_ids" column_invisible="1"/>
+                                <field name="status" string="Trạng thái" widget="badge"
+                                       decoration-success="status == 'active'"
+                                       decoration-danger="status == 'inactive'"/>
+                            </list>
+                            <form string="Quyết định">
+                                <group>
+                                    <group>
+                                        <field name="decision_type"/>
+                                        <field name="decision_number"/>
+                                        <field name="name"/>
+                                    </group>
+                                    <group>
+                                        <field name="decision_date"/>
+                                        <field name="effective_date"/>
+                                        <field name="status"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="description" nolabel="1" 
+                                           placeholder="Mô tả chi tiết nội dung quyết định..."/>
+                                </group>
+                                <group>
+                                    <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

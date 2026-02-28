@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Export Wizard Form View - Step 1: Select filters -->
+    <record id="view_export_shift_payroll_wizard_form" model="ir.ui.view">
+        <field name="name">export.shift.payroll.wizard.form</field>
+        <field name="model">export.shift.payroll.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất Excel - Bảng lương trực ca">
+                <group>
+                    <group string="Chọn dữ liệu xuất">
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="payroll_period"/>
+                    </group>
+                </group>
+                
+                <group invisible="file">
+                    <div class="alert alert-info" role="alert">
+                        <p><strong>Thông tin xuất Excel:</strong></p>
+                        <ul>
+                            <li><strong>Sheet 1 - Lương trực ca:</strong> Chi tiết số lượng, đơn giá và thành tiền của 4 loại ca trực</li>
+                            <li><strong>Sheet 2 - Phụ cấp xăng xe:</strong> Chi tiết số lượng, đơn giá và thành tiền phụ cấp xăng xe</li>
+                            <li>Dữ liệu được lọc theo công ty và kỳ lương đã chọn</li>
+                            <li>Bao gồm tổng hợp theo từng loại ca và tổng cộng</li>
+                        </ul>
+                    </div>
+                </group>
+
+                <!-- Show download section after export -->
+                <group invisible="not file">
+                    <group>
+                        <field name="filename" invisible="1"/>
+                        <field name="file" filename="filename" readonly="1"/>
+                    </group>
+                </group>
+
+                <group invisible="not file">
+                    <div class="alert alert-success" role="alert">
+                        <p><i class="fa fa-check-circle"></i> <strong>Xuất dữ liệu thành công!</strong></p>
+                        <p>File Excel đã được tạo với 2 sheets chi tiết. Click nút "Tải xuống" để lưu file.</p>
+                    </div>
+                </group>
+                
+                <footer>
+                    <button name="action_export" 
+                            string="Xuất Excel" 
+                            type="object" 
+                            class="btn-primary"
+                            invisible="file"/>
+                    <button name="action_download" 
+                            string="Tải xuống" 
+                            type="object" 
+                            class="btn-primary"
+                            invisible="not file"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+                </field>
+    </record>
+
+    <!-- Export Wizard Action -->
+    <record id="action_export_shift_payroll_wizard" model="ir.actions.act_window">
+        <field name="name">Xuất Excel</field>
+        <field name="res_model">export.shift.payroll.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_shift_duty_payroll"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+</odoo>

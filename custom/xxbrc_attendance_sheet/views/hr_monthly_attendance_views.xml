@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- LIST view cho bảng chấm công tháng -->
+        <record id="view_hr_monthly_attendance_list" model="ir.ui.view">
+            <field name="name">hr.monthly.attendance.list</field>
+            <field name="model">hr.monthly.attendance</field>
+            <field name="arch" type="xml">
+                <list string="Bảng chấm công tháng">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year" widget="integer"/>
+                    <field name="department_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- FORM view -->
+        <record id="view_hr_monthly_attendance_form" model="ir.ui.view">
+            <field name="name">hr.monthly.attendance.form</field>
+            <field name="model">hr.monthly.attendance</field>
+            <field name="arch" type="xml">
+                <form string="Bảng chấm công tháng">
+                    <header>
+                        <!-- Nút DUYỆT: chỉ hiển thị khi trạng thái Nháp -->
+                        <button name="action_approve"
+                                type="object"
+                                string="Duyệt bảng công"
+                                class="btn-primary"
+                                invisible="state != 'draft'"
+                                confirm="Bạn có chắc muốn duyệt bảng công? Dữ liệu sẽ được đẩy vào hr.attendance và không thể chỉnh sửa."
+                                help="Duyệt bảng công và đẩy dữ liệu vào hr.attendance"/>
+
+                        <!-- Nút CHUYỂN VỀ NHÁP: chỉ hiển thị khi đã duyệt -->
+                        <button name="action_set_to_draft"
+                                type="object"
+                                string="Chuyển về nháp"
+                                class="btn-secondary"
+                                invisible="state != 'approved'"
+                                confirm="Bạn có chắc muốn chuyển về nháp? Bảng công sẽ có thể chỉnh sửa lại."
+                                groups="hr_attendance.group_hr_attendance_manager"/>
+
+                        <!-- XEM GRID VIEW: luôn hiển thị -->
+                        <button name="action_open_grid_view"
+                                type="object"
+                                string="Bảng công tháng"
+                                class="btn-info"/>
+
+                        <!-- EXPORT: luôn hiển thị -->
+                        <button name="action_export_xlsx_matrix"
+                                type="object"
+                                string="Export bảng công"
+                                class="btn-secondary"/>
+
+                        <field name="state"
+                               widget="statusbar"
+                               statusbar_visible="draft,approved"/>
+                    </header>
+
+                    <sheet>
+                        <!-- Banner cảnh báo khi đã duyệt -->
+                        <div class="alert alert-warning" role="alert" invisible="state != 'approved'">
+                            <strong>Bảng công đã được duyệt!</strong> Bạn chỉ có thể xem, không thể chỉnh sửa.
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="month" readonly="state == 'approved'"/>
+                                <field name="year" widget="integer" readonly="state == 'approved'"/>
+                                <field name="company_id" readonly="state == 'approved'"/>
+                                <field name="department_id" readonly="state == 'approved'"/>
+                            </group>
+                            <group>
+                                <field name="date_from" readonly="1"/>
+                                <field name="date_to" readonly="1"/>
+                                <field name="note" readonly="state == 'approved'"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- ACTION -->
+        <record id="action_hr_monthly_attendance" model="ir.actions.act_window">
+            <field name="name">Bảng chấm công tháng</field>
+            <field name="res_model">hr.monthly.attendance</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- MENU -->
+        <menuitem id="menu_hr_monthly_attendance_root"
+                  name="Bảng chấm công tháng"
+                  parent="hr_attendance.menu_hr_attendance_root"
+                  action="action_hr_monthly_attendance"
+                  sequence="30"/>
+
+    </data>
+</odoo>

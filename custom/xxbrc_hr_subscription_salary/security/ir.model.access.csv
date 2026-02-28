@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_subscription_salary_sheet_user,subscription.salary.sheet user,model_subscription_salary_sheet,base.group_user,1,1,1,1
+access_subscription_salary_line_user,subscription.salary.line user,model_subscription_salary_line,base.group_user,1,1,1,1
+access_import_subscription_salary_wizard_user,import.subscription.salary.wizard user,model_import_subscription_salary_wizard,base.group_user,1,1,1,1
+access_import_subscription_salary_results_wizard_user,import.subscription.salary.results.wizard user,model_import_subscription_salary_results_wizard,base.group_user,1,1,1,1

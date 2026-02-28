@@ -1,0 +1,30 @@
+/* Đảm bảo các container không cắt dropdown */
+.o_form_view .o_notebook,
+.o_form_view .o_notebook_content,
+.o_form_view .tab-pane.active,
+.o_list_view,
+.o_list_renderer,
+.o_list_table {
+    overflow: visible !important;
+}
+
+/* Tránh grid khác tạo stacking context che dropdown */
+.o_list_view,
+.o_list_renderer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Dropdown many2one/autocomplete luôn nằm trên cùng */
+.o-autocomplete.dropdown-menu,
+.ui-autocomplete,
+.o-dropdown--menu,
+.dropdown-menu.show {
+    z-index: 9999 !important;
+}
+
+/* Nếu vẫn bị đè bởi sheet/chatter */
+.o_form_sheet,
+.o_form_sheet_bg {
+    overflow: visible !important;
+}

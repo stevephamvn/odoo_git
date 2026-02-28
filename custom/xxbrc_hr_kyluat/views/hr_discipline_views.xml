@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- LIST VIEW - Discipline -->
+    <!-- ========================================== -->
+    <record id="view_hr_discipline_list" model="ir.ui.view">
+        <field name="name">hr.discipline.list</field>
+        <field name="model">hr.discipline</field>
+        <field name="arch" type="xml">
+            <list string="Quyết định Kỷ luật">
+                <field name="reference_code" optional="hide"/>
+                <field name="name"/>
+                <field name="sign_date"/>
+                <field name="discipline_type_id"/>
+                <field name="company_id" optional="show"/>
+                <field name="scope"/>
+                <field name="employee_ids" widget="many2many_tags" 
+                       invisible="scope != 'individual'"/>
+                <field name="department_ids" widget="many2many_tags" 
+                       invisible="scope != 'collective'"/>
+                <field name="summary"/>
+                <field name="scan_attachment_ids" column_invisible="1"/>
+                <button name="action_download_attachment" type="object" 
+                        icon="fa-download" title="Tải file QĐ"
+                        invisible="not scan_attachment_ids"/>
+                <field name="state" widget="badge" 
+                       decoration-success="state == 'confirmed'"
+                       decoration-danger="state == 'cancelled'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- FORM VIEW - Discipline -->
+    <!-- ========================================== -->
+    <record id="view_hr_discipline_form" model="ir.ui.view">
+        <field name="name">hr.discipline.form</field>
+        <field name="model">hr.discipline</field>
+        <field name="arch" type="xml">
+            <form string="Quyết định Kỷ luật">
+                <header>
+                    <button name="action_confirm" type="object" string="Xác nhận"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Hủy"
+                            class="btn-secondary" invisible="state == 'cancelled'"/>
+                    <button name="action_reset_to_draft" type="object" string="Đặt lại Nháp"
+                            class="btn-secondary" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="reference_code"/>
+                        <h1>
+                            <field name="reference_code" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Thông tin quyết định">
+                            <field name="name" placeholder="Số quyết định trên văn bản..."/>
+                            <field name="discipline_type_id" options="{'no_create': True}"/>
+                            <field name="sign_date"/>
+                            <field name="effective_date"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Phạm vi áp dụng">
+                            <field name="scope" widget="radio"/>
+                            <field name="employee_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="scope != 'individual'"/>
+                            <field name="department_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="scope != 'collective'"/>
+                            <field name="employee_department_id" readonly="1"
+                                   invisible="scope != 'individual' or not employee_department_id"/>
+                            <field name="job_id" readonly="1"
+                                   invisible="scope != 'individual' or not job_id"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Trích yếu">
+                        <field name="summary" nolabel="1" placeholder="Nội dung trích yếu quyết định..."/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Đính kèm">
+                            <group>
+                                <group string="Bản scan QĐ đã ký">
+                                    <field name="scan_attachment_ids" widget="many2many_binary" nolabel="1"/>
+                                </group>
+                                <group string="Phụ lục đính kèm">
+                                    <field name="appendix_attachment_ids" widget="many2many_binary" nolabel="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Ghi chú">
+                            <field name="note" nolabel="1" placeholder="Ghi chú thêm..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- SEARCH VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_discipline_search" model="ir.ui.view">
+        <field name="name">hr.discipline.search</field>
+        <field name="model">hr.discipline</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Kỷ luật">
+                <field name="reference_code"/>
+                <field name="name"/>
+                <field name="employee_ids"/>
+                <field name="department_ids"/>
+                <field name="discipline_type_id"/>
+                <field name="company_id"/>
+                <separator/>
+                <filter name="filter_draft" string="Nháp" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_confirmed" string="Đã xác nhận" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_individual" string="Cá nhân" domain="[('scope', '=', 'individual')]"/>
+                <filter name="filter_collective" string="Tập thể" domain="[('scope', '=', 'collective')]"/>
+                <separator/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_type" string="Loại kỷ luật" context="{'group_by': 'discipline_type_id'}"/>
+                    <filter name="group_company" string="Công ty" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                    <filter name="group_sign_date" string="Ngày ký" context="{'group_by': 'sign_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- LIST VIEW - Discipline Type -->
+    <!-- ========================================== -->
+    <record id="view_hr_discipline_type_list" model="ir.ui.view">
+        <field name="name">hr.discipline.type.list</field>
+        <field name="model">hr.discipline.type</field>
+        <field name="arch" type="xml">
+            <list string="Loại Kỷ luật" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- ACTIONS -->
+    <!-- ========================================== -->
+    <record id="action_hr_discipline" model="ir.actions.act_window">
+        <field name="name">Quyết định Kỷ luật</field>
+        <field name="res_model">hr.discipline</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hr_discipline_search"/>
+        <field name="context">{'search_default_filter_confirmed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo quyết định kỷ luật đầu tiên
+            </p>
+        </field>
+    </record>
+
+    <record id="action_hr_discipline_type" model="ir.actions.act_window">
+        <field name="name">Loại Kỷ luật</field>
+        <field name="res_model">hr.discipline.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- MENUS -->
+    <!-- ========================================== -->
+    <!-- Menu gốc riêng cho Kỷ luật -->
+    <menuitem id="menu_hr_discipline_root"
+              name="Kỷ luật"
+              web_icon="xxbrc_hr_kyluat,static/description/icon.png"
+              sequence="35"/>
+
+    <menuitem id="menu_hr_discipline"
+              name="Quyết định Kỷ luật"
+              parent="menu_hr_discipline_root"
+              action="action_hr_discipline"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_discipline_type"
+              name="Loại Kỷ luật"
+              parent="menu_hr_discipline_root"
+              action="action_hr_discipline_type"
+              sequence="90"/>
+
+</odoo>

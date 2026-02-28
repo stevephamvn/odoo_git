@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Sequence -->
+    <record id="seq_shift_duty_payroll" model="ir.sequence">
+        <field name="name">Shift Duty Payroll Sequence</field>
+        <field name="code">shift.duty.payroll</field>
+        <field name="prefix">PC-</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_shift_duty_payroll_list" model="ir.ui.view">
+        <field name="name">shift.duty.payroll.list</field>
+        <field name="model">shift.duty.payroll</field>
+        <field name="arch" type="xml">
+            <list string="Bảng lương phụ cấp trực ca">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="payroll_period"/>
+                <field name="total_employees"/>
+                <field name="total_shift_amount" sum="Tổng lương trực"/>
+                <field name="total_fuel_amount" sum="Tổng PC xăng xe"/>
+                <field name="total_amount" sum="Tổng cộng"/>
+                <field name="state" widget="badge" 
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-muted="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_shift_duty_payroll_form" model="ir.ui.view">
+        <field name="name">shift.duty.payroll.form</field>
+        <field name="model">shift.duty.payroll</field>
+        <field name="arch" type="xml">
+            <form string="Bảng lương phụ cấp trực ca">
+                <header>
+                    <button name="action_confirm" string="Xác nhận" 
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done" string="Hoàn thành" 
+                            type="object" class="oe_highlight"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_draft" string="Chuyển về nháp" 
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="company_id" options="{'no_create': True}" 
+                                   readonly="state != 'draft'"/>
+                            <field name="payroll_period" 
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Tổng hợp">
+                            <field name="total_employees"/>
+                            <field name="total_shift_amount"/>
+                            <field name="total_fuel_amount"/>
+                            <field name="total_amount"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Chi tiết nhân viên">
+                            <field name="line_ids" readonly="state == 'done'">
+                                <list editable="bottom">
+                                    <!-- Thông tin nhân viên -->
+                                    <field name="employee_id" width="200px"/>
+                                    <field name="employee_code" width="120px" readonly="1"/>
+                                    
+                                    <!-- Số lượng ca -->
+                                    <field name="shift_evening_4h_qty" string="Ca 17h-21h" width="100px"/>
+                                    <field name="shift_sunday_qty" string="Ca CN" width="80px"/>
+                                    <field name="shift_night_10_5h_qty" string="Ca 21h-7h30" width="100px"/>
+                                    <field name="shift_evening_14_5h_qty" string="Ca 17h-7h" width="100px"/>
+                                    
+                                    <!-- Tổng lương và PC -->
+                                    <field name="total_shift_amount" string="Tổng lương trực" width="130px" readonly="1" sum="Tổng lương"/>
+                                    <field name="total_fuel_amount" string="Tổng PC xăng" width="130px" readonly="1" sum="Tổng PC"/>
+                                    <field name="total_amount" string="Tổng cộng" width="130px" readonly="1" sum="Tổng cộng"/>
+                                    
+                                    <!-- Ghi chú -->
+                                    <field name="note" string="Ghi chú" width="150px"/>
+                                    
+                                    <!-- Hidden fields -->
+                                    <field name="payroll_period" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="Ghi chú">
+                            <field name="note" placeholder="Thêm ghi chú cho bảng lương..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_shift_duty_payroll_search" model="ir.ui.view">
+        <field name="name">shift.duty.payroll.search</field>
+        <field name="model">shift.duty.payroll</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm bảng lương">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="payroll_period"/>
+                
+                <filter string="Nháp" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Đã xác nhận" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Hoàn thành" name="filter_done" domain="[('state', '=', 'done')]"/>
+                
+                <separator/>
+                <filter string="Tháng này" name="filter_this_month" 
+                        domain="[('payroll_period', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Kỳ lương" name="group_period" context="{'group_by': 'payroll_period'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_shift_duty_payroll" model="ir.actions.act_window">
+        <field name="name">Bảng lương - Phụ cấp trực ca</field>
+        <field name="res_model">shift.duty.payroll</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_shift_duty_payroll_search"/>
+        <field name="context">{
+            'search_default_filter_draft': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bảng lương phụ cấp trực ca mới
+            </p>
+            <p>
+                Quản lý bảng lương phụ cấp trực ca cho nhân viên theo từng kỳ.
+            </p>
+        </field>
+    </record>
+
+</odoo>

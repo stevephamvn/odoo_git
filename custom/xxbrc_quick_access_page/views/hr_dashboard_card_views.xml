@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- LIST VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_dashboard_card_list" model="ir.ui.view">
+        <field name="name">hr.dashboard.card.list</field>
+        <field name="model">hr.dashboard.card</field>
+        <field name="arch" type="xml">
+            <list string="Dashboard Cards" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="subtitle"/>
+                <field name="icon"/>
+                <field name="color"/>
+                <field name="url"/>
+                <field name="section"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- FORM VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_dashboard_card_form" model="ir.ui.view">
+        <field name="name">hr.dashboard.card.form</field>
+        <field name="model">hr.dashboard.card</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Card">
+                <sheet>
+                    <group>
+                        <group string="Thông tin cơ bản">
+                            <field name="name"/>
+                            <field name="subtitle"/>
+                            <field name="section"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Hiển thị">
+                            <field name="icon" placeholder="fa-users"/>
+                            <field name="color"/>
+                            <field name="url" placeholder="/odoo/employees"/>
+                            <field name="tags" placeholder="employee, hr, nhân sự"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- ACTION -->
+    <!-- ========================================== -->
+    <record id="action_hr_dashboard_card" model="ir.actions.act_window">
+        <field name="name">Cấu hình Dashboard Cards</field>
+        <field name="res_model">hr.dashboard.card</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo card mới cho HR Dashboard
+            </p>
+            <p>
+                Cấu hình các card hiển thị trên trang HR Dashboard.
+            </p>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- MENU -->
+    <!-- ========================================== -->
+    <menuitem id="menu_hr_dashboard_config"
+              name="Cấu hình Dashboard"
+              parent="hr.menu_human_resources_configuration"
+              action="action_hr_dashboard_card"
+              sequence="99"/>
+
+</odoo>

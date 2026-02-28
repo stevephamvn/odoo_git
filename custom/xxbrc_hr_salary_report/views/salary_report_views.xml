@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- ==================== TREE VIEW - Cải tiến ==================== -->
+        <record id="salary_report_line_list_view" model="ir.ui.view">
+            <field name="name">salary.report.line.list</field>
+            <field name="model">salary.report.line</field>
+            <field name="arch" type="xml">
+                <list string="Báo cáo Lương Tổng hợp" 
+                      create="false" 
+                      edit="false" 
+                      delete="false"
+                      default_order="year desc, month desc, employee_id"
+                      sample="1"
+                      decoration-info="total_salary == 0"
+                      decoration-muted="total_salary == 0">
+                    
+                    <!-- Thông tin nhân viên -->
+                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                    <field name="x_manhanvien" string="Mã NV" optional="show"/>
+                    
+                    <!-- Kỳ lương -->
+                    <field name="year" decoration-bf="1" widget="integer" options="{'format': false}"/>
+                    <field name="month" decoration-bf="1"/>
+                    <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                    
+                    <!-- Các loại lương với màu sắc -->
+                    <field name="salary_subscription" 
+                           string="💼 Lương Thuê Bao" 
+                           sum="Tổng Lương TB" 
+                           widget="monetary"
+                           decoration-info="salary_subscription > 0"
+                           optional="show"/>
+                    
+                    <field name="salary_installation" 
+                           string="🔧 Lương Lắp Đặt" 
+                           sum="Tổng Lương LĐ" 
+                           widget="monetary"
+                           decoration-warning="salary_installation > 0"
+                           optional="show"/>
+                    
+                    <field name="salary_maintenance" 
+                           string="🛠️ Lương Bảo Trì" 
+                           sum="Tổng Lương BT" 
+                           widget="monetary"
+                           decoration-primary="salary_maintenance > 0"
+                           optional="show"/>
+                    
+                    <!-- Tổng cộng nổi bật -->
+                    <field name="total_salary" 
+                           string="💰 Tổng Cộng" 
+                           sum="Tổng Thu Nhập" 
+                           widget="monetary" 
+                           decoration-success="total_salary > 0" 
+                           decoration-bf="1"/>
+                    
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ==================== PIVOT VIEW - Cải tiến ==================== -->
+        <record id="salary_report_line_pivot_view" model="ir.ui.view">
+            <field name="name">salary.report.line.pivot</field>
+            <field name="model">salary.report.line</field>
+            <field name="arch" type="xml">
+                <pivot string="📊 Phân tích Lương theo Chiều" 
+                       sample="1"
+                       display_quantity="1"
+                       disable_linking="1">
+                    
+                    <!-- Hàng: Nhân viên -->
+                    <field name="employee_id" type="row"/>
+                    
+                    <!-- Cột: Năm và Tháng -->
+                    <field name="year" type="col" string="Năm"/>
+                    <field name="month" type="col"/>
+                    
+                    <!-- Các measure -->
+                    <field name="total_salary" type="measure"/>
+                    <field name="salary_subscription" type="measure"/>
+                    <field name="salary_installation" type="measure"/>
+                    <field name="salary_maintenance" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- ==================== GRAPH VIEW - MỚI ==================== -->
+        <record id="salary_report_line_graph_view" model="ir.ui.view">
+            <field name="name">salary.report.line.graph</field>
+            <field name="model">salary.report.line</field>
+            <field name="arch" type="xml">
+                <graph string="📈 Biểu đồ Lương" 
+                       type="bar" 
+                       stacked="1"
+                       sample="1">
+                    
+                    <!-- Trục X: Tháng/Năm -->
+                    <field name="month"/>
+                    <field name="year"/>
+                    
+                    <!-- Trục Y: Các loại lương -->
+                    <field name="salary_subscription" type="measure"/>
+                    <field name="salary_installation" type="measure"/>
+                    <field name="salary_maintenance" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ==================== KANBAN VIEW - Dashboard Style ==================== -->
+        <record id="salary_report_line_kanban_view" model="ir.ui.view">
+            <field name="name">salary.report.line.kanban</field>
+            <field name="model">salary.report.line</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile" sample="1">
+                    <field name="employee_id"/>
+                    <field name="x_manhanvien"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="salary_subscription"/>
+                    <field name="salary_installation"/>
+                    <field name="salary_maintenance"/>
+                    <field name="total_salary"/>
+                    <field name="currency_id"/>
+                    
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="employee_id"/>
+                                        </strong>
+                                        <div class="o_kanban_record_subtitle">
+                                            <field name="x_manhanvien"/> • 
+                                            <t t-esc="record.month.value"/>/<t t-esc="record.year.value"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="row mt-2">
+                                        <div class="col-6">
+                                            <span class="badge text-bg-info">💼 Thuê Bao</span>
+                                            <div><field name="salary_subscription" widget="monetary"/></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="badge text-bg-warning">🔧 Lắp Đặt</span>
+                                            <div><field name="salary_installation" widget="monetary"/></div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-6">
+                                            <span class="badge text-bg-primary">🛠️ Bảo Trì</span>
+                                            <div><field name="salary_maintenance" widget="monetary"/></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="badge text-bg-success">💰 Tổng</span>
+                                            <div><strong><field name="total_salary" widget="monetary"/></strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ==================== SEARCH VIEW - Cải tiến ==================== -->
+        <record id="salary_report_line_search_view" model="ir.ui.view">
+            <field name="name">salary.report.line.search</field>
+            <field name="model">salary.report.line</field>
+            <field name="arch" type="xml">
+                <search string="🔍 Tìm kiếm Báo cáo Lương">
+                    <!-- Tìm kiếm nhanh -->
+                    <field name="employee_id" string="Nhân viên"
+                           filter_domain="['|', ('employee_id', 'ilike', self), ('x_manhanvien', 'ilike', self)]"/>
+                    <field name="x_manhanvien" string="Mã NV"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    
+                    <separator/>
+                    
+                    <!-- Filters theo thời gian -->
+                    <filter string="🗓️ Tháng này" name="this_month" 
+                            domain="[('year', '=', context_today().strftime('%Y')), 
+                                    ('month', '=', context_today().strftime('%-m'))]"/>
+                    
+                    <filter string="📅 Năm nay" name="this_year" 
+                            domain="[('year', '=', context_today().strftime('%Y'))]"/>
+                    
+                    <filter string="📆 Năm trước" name="last_year" 
+                            domain="[('year', '=', (context_today() - relativedelta(years=1)).strftime('%Y'))]"/>
+                    
+                    <separator/>
+                    
+                    <!-- Filters theo loại lương -->
+                    <filter string="💼 Có Lương Thuê Bao" name="has_subscription" 
+                            domain="[('salary_subscription', '>', 0)]"/>
+                    
+                    <filter string="🔧 Có Lương Lắp Đặt" name="has_installation" 
+                            domain="[('salary_installation', '>', 0)]"/>
+                    
+                    <filter string="🛠️ Có Lương Bảo Trì" name="has_maintenance" 
+                            domain="[('salary_maintenance', '>', 0)]"/>
+                    
+                    <separator/>
+                    
+                    <filter string="💰 Tổng Lương > 5 triệu" name="high_salary" 
+                            domain="[('total_salary', '>', 5000000)]"/>
+                    
+                    <filter string="⚠️ Chưa có lương" name="no_salary" 
+                            domain="[('total_salary', '=', 0)]"/>
+                    
+                    <separator/>
+                    
+                    <!-- Group By -->
+                    <group expand="0" string="📊 Nhóm theo">
+                        <filter string="Nhân viên" name="group_employee" 
+                                context="{'group_by': 'employee_id'}"/>
+                        <filter string="Công ty" name="group_company" 
+                                context="{'group_by': 'company_id'}" 
+                                groups="base.group_multi_company"/>
+                        <separator/>
+                        <filter string="Năm" name="group_year" 
+                                context="{'group_by': 'year'}"/>
+                        <filter string="Tháng" name="group_month" 
+                                context="{'group_by': 'month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION - Cập nhật View Mode ==================== -->
+        <record id="salary_report_line_action" model="ir.actions.act_window">
+            <field name="name">📊 Báo cáo Lương Tổng hợp</field>
+            <field name="res_model">salary.report.line</field>
+            <field name="view_mode">graph,pivot,list,kanban</field>
+            <field name="context">{
+                'search_default_this_year': 1,
+            }</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    📊 Chưa có dữ liệu lương tổng hợp
+                </p>
+                <p>
+                    Báo cáo này tổng hợp dữ liệu từ 3 loại lương:<br/>
+                    💼 <b>Lương Thuê Bao</b><br/>
+                    🔧 <b>Lương Lắp Đặt</b><br/>
+                    🛠️ <b>Lương Bảo Trì</b>
+                </p>
+                <p>
+                    ✅ Hãy đảm bảo các bảng lương đã được tính và xác nhận trong hệ thống.
+                </p>
+            </field>
+        </record>
+
+        <!-- ==================== MENU ==================== -->
+        <menuitem
+            id="menu_salary_report_line"
+            name="📊 Báo cáo Lương tổng hợp"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            action="salary_report_line_action"
+            sequence="180"/>
+
+    </data>
+</odoo>

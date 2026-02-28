@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Danh sách chương trình thể thao -->
+  <record id="category_sport_programs" model="xxbrc.category.header">
+    <field name="name">Chương trình thể thao</field>
+    <field name="code">LIST_OT_CHUONGTRINH</field>
+  </record>
+
+  <!-- A. CHƯƠNG TRÌNH THỂ THAO TRỰC TIẾP -->
+  <record id="sport_program_a" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_programs"/>
+    <field name="name">A. CHƯƠNG TRÌNH THỂ THAO TRỰC TIẾP</field>
+    <field name="code">CT_A</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- B. CHƯƠNG TRÌNH BẢN TIN CUỐI TUẦN -->
+  <record id="sport_program_b" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_programs"/>
+    <field name="name">B. CHƯƠNG TRÌNH BẢN TIN CUỐI TUẦN</field>
+    <field name="code">CT_B</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- C. CHƯƠNG TRÌNH TRƯỚC, GIỮA VÀ SAU TRẬN ĐẤU -->
+  <record id="sport_program_c" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_programs"/>
+    <field name="name">C. CHƯƠNG TRÌNH TRƯỚC, GIỮA VÀ SAU TRẬN ĐẤU</field>
+    <field name="code">CT_C</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- D. CT TALK SHOW -->
+  <record id="sport_program_d" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_programs"/>
+    <field name="name">D. CT TALK SHOW</field>
+    <field name="code">CT_D</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- Danh sách vai trò theo chương trình -->
+
+  <!-- Vai trò cho CT A -->
+  <record id="category_sport_roles_a" model="xxbrc.category.header">
+    <field name="name">Vai trò CT A</field>
+    <field name="code">LIST_OT_VAITRO_CT_A</field>
+  </record>
+
+  <record id="role_a_blv_bongda" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_a"/>
+    <field name="name">BLV Bóng đá</field>
+    <field name="code">BLV_BONGDA</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_a_blv_caulong" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_a"/>
+    <field name="name">BLV Cầu lông</field>
+    <field name="code">BLV_CAULONG</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_a_kythuat" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_a"/>
+    <field name="name">KỸ THUẬT, THU, DỰNG</field>
+    <field name="code">KYTHUAT_THU_DUNG</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- Vai trò cho CT B -->
+  <record id="category_sport_roles_b" model="xxbrc.category.header">
+    <field name="name">Vai trò CT B</field>
+    <field name="code">LIST_OT_VAITRO_CT_B</field>
+  </record>
+
+  <record id="role_b_bientapvien" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_b"/>
+    <field name="name">BIÊN TẬP VIÊN</field>
+    <field name="code">BIENTAPVIEN</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_b_kythuatvien" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_b"/>
+    <field name="name">KỸ THUẬT VIÊN</field>
+    <field name="code">KYTHUATVIEN</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_b_danchuongtrinh" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_b"/>
+    <field name="name">DẪN CHƯƠNG TRÌNH</field>
+    <field name="code">DAN_CHUONGTRINH</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_b_quayphim" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_b"/>
+    <field name="name">QUAY PHIM</field>
+    <field name="code">QUAY_PHIM</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- Vai trò cho CT C -->
+  <record id="category_sport_roles_c" model="xxbrc.category.header">
+    <field name="name">Vai trò CT C</field>
+    <field name="code">LIST_OT_VAITRO_CT_C</field>
+  </record>
+
+  <record id="role_c_daodien" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">ĐẠO DIỄN</field>
+    <field name="code">DAO_DIEN</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_c_troly" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">TRỢ LÝ</field>
+    <field name="code">TRO_LY</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_c_mc" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">DẪN CHƯƠNG TRÌNH</field>
+    <field name="code">MC</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_c_quayphim_c" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">QUAY PHIM</field>
+    <field name="code">QUAY_PHIM_C</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_c_kythuatvien_c" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">KỸ THUẬT VIÊN</field>
+    <field name="code">KYTHUATVIEN_C</field>
+    <field name="value">0</field>
+  </record>
+
+  <record id="role_c_bientapvien_c" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_c"/>
+    <field name="name">BIÊN TẬP VIÊN</field>
+    <field name="code">BIENTAPVIEN_C</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- Vai trò cho CT D -->
+  <record id="category_sport_roles_d" model="xxbrc.category.header">
+    <field name="name">Vai trò CT D</field>
+    <field name="code">LIST_OT_VAITRO_CT_D</field>
+  </record>
+
+  <record id="role_d_blv_btv" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_roles_d"/>
+    <field name="name">BLV, BTV</field>
+    <field name="code">BLV_BTV</field>
+    <field name="value">0</field>
+  </record>
+
+  <!-- Danh sách loại ngày tính lương -->
+
+  <!-- Loại ngày cho tất cả các vai trò -->
+  <record id="category_sport_day_types" model="xxbrc.category.header">
+    <field name="name">Loại ngày tính lương</field>
+    <field name="code">LIST_OT_LOAI_NGAY</field>
+  </record>
+
+  <record id="day_type_ngaythuong" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_day_types"/>
+    <field name="name">Ngày thường</field>
+    <field name="code">NGAY_THUONG</field>
+    <field name="value">0</field>  <!-- Giá trị sẽ được set theo vai trò -->
+  </record>
+
+  <record id="day_type_ngayle" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_day_types"/>
+    <field name="name">Ngày lễ</field>
+    <field name="code">NGAY_LE</field>
+    <field name="value">0</field>  <!-- Giá trị sẽ được set theo vai trò -->
+  </record>
+
+  <record id="day_type_tronggio" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_day_types"/>
+    <field name="name">Trong giờ</field>
+    <field name="code">TRONG_GIO</field>
+    <field name="value">1000000</field>  <!-- 1 triệu -->
+  </record>
+
+  <record id="day_type_ngoaigio" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_sport_day_types"/>
+    <field name="name">Ngoài giờ</field>
+    <field name="code">NGOAI_GIO</field>
+    <field name="value">1100000</field>  <!-- 1.1 triệu -->
+  </record>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form View cho Import Wizard -->
+        <record id="import_fuel_allowance_wizard_form" model="ir.ui.view">
+            <field name="name">import.fuel.allowance.wizard.form</field>
+            <field name="model">import.fuel.allowance.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Phụ cấp xăng xe từ Excel">
+                    <sheet>
+                        <group>
+                            <field name="sheet_id" readonly="1"/>
+                            <field name="mode" widget="radio"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="file_data" filename="filename" 
+                                   widget="binary" string="Chọn file Excel"/>
+                        </group>
+
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                <h4>📋 Hướng dẫn Import Phụ cấp xăng xe:</h4>
+                                
+                                <p><strong>File Excel cần có các cột sau (theo thứ tự):</strong></p>
+                                
+                                <table class="table table-sm table-bordered" style="width: 100%; margin-top: 10px;">
+                                    <thead style="background-color: #e9ecef;">
+                                        <tr>
+                                            <th style="width: 15%; padding: 8px;">Cột</th>
+                                            <th style="width: 35%; padding: 8px;">Tên cột</th>
+                                            <th style="width: 15%; padding: 8px;">Bắt buộc</th>
+                                            <th style="width: 35%; padding: 8px;">Ghi chú</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding: 8px;"><strong>Cột A</strong></td>
+                                            <td style="padding: 8px;"><strong>Mã NV</strong></td>
+                                            <td style="padding: 8px; color: #dc3545;"><strong>✔ Bắt buộc</strong></td>
+                                            <td style="padding: 8px;">Mã nhân viên (dùng để tìm kiếm)</td>
+                                        </tr>
+                                        <tr style="background-color: #f8f9fa;">
+                                            <td style="padding: 8px;"><strong>Cột B</strong></td>
+                                            <td style="padding: 8px;">Họ và tên</td>
+                                            <td style="padding: 8px;">Tùy chọn</td>
+                                            <td style="padding: 8px;">Chỉ để tham khảo, không dùng tìm kiếm</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px;"><strong>Cột C</strong></td>
+                                            <td style="padding: 8px;"><strong>Số hộ thu được</strong></td>
+                                            <td style="padding: 8px; color: #dc3545;"><strong>✔ Bắt buộc</strong></td>
+                                            <td style="padding: 8px;">Phải là số nguyên dương</td>
+                                        </tr>
+                                        <tr style="background-color: #f8f9fa;">
+                                            <td style="padding: 8px;"><strong>Cột D</strong></td>
+                                            <td style="padding: 8px;"><strong>Số hộ thu trước</strong></td>
+                                            <td style="padding: 8px; color: #dc3545;"><strong>✔ Bắt buộc</strong></td>
+                                            <td style="padding: 8px;">Phải ≤ Số hộ thu được</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px;"><strong>Cột E</strong></td>
+                                            <td style="padding: 8px;">Tỷ lệ % thu</td>
+                                            <td style="padding: 8px;">Tùy chọn</td>
+                                            <td style="padding: 8px;">Dùng để tra đơn giá công nợ</td>
+                                        </tr>
+                                        <tr style="background-color: #f8f9fa;">
+                                            <td style="padding: 8px;"><strong>Cột F</strong></td>
+                                            <td style="padding: 8px;"><strong>Đơn giá thu trước</strong></td>
+                                            <td style="padding: 8px; color: #dc3545;"><strong>✔ Bắt buộc</strong></td>
+                                            <td style="padding: 8px;">Đơn giá cho hộ thu trước 6 tháng</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div style="margin-top: 15px; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107;">
+                                    <h5 style="margin-top: 0;">⚠️ Lưu ý quan trọng:</h5>
+                                    <ul style="margin-bottom: 0;">
+                                        <li><strong>Mã NV phải chính xác</strong> - Hệ thống sẽ tìm nhân viên theo mã này</li>
+                                        <li>Dòng đầu tiên (header) sẽ được bỏ qua</li>
+                                        <li>Nhân viên phải tồn tại trong hệ thống với cùng công ty</li>
+                                        <li>Không được có nhân viên trùng lặp trong file</li>
+                                        <li>Chế độ "Thay thế tất cả" sẽ xóa dữ liệu cũ trước khi import</li>
+                                    </ul>
+                                </div>
+
+                                <div style="margin-top: 10px; padding: 10px; background-color: #d1ecf1; border-left: 4px solid #17a2b8;">
+                                    <h5 style="margin-top: 0;">💡 Mẹo:</h5>
+                                    <ul style="margin-bottom: 0;">
+                                        <li>File phải có định dạng <code>.xlsx</code> hoặc <code>.xls</code></li>
+                                        <li>Nếu có lỗi, hệ thống sẽ báo chi tiết từng dòng lỗi</li>
+                                        <li>Các dòng lỗi sẽ bị bỏ qua, dòng hợp lệ vẫn được import</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </group>
+                    </sheet>
+
+                    <footer>
+                        <button name="action_import" string="📥 Import" 
+                                type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action để mở Wizard -->
+        <record id="action_import_fuel_allowance" model="ir.actions.act_window">
+            <field name="name">Import Phụ cấp xăng xe</field>
+            <field name="res_model">import.fuel.allowance.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_sheet_id': active_id}</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="subscription_salary_line_list_view" model="ir.ui.view">
+            <field name="name">subscription.salary.line.list</field>
+            <field name="model">subscription.salary.line</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" default_order="sequence, employee_id">
+                    <field name="sequence" widget="handle" width="50px"/>
+                    <field name="employee_id" width="180px" 
+                           domain="[('company_id', '=', parent.company_id)]"/>
+                    
+                    <field name="x_manhanvien" readonly="1" width="100px"/>
+
+                    <field name="currency_id" column_invisible="1"/>
+                    
+                    <field name="sl_dv_chinh" width="180px"/>
+                    <field name="ty_le_so_ho" width="100px"/>
+                    <field name="sl_dv_chinh_inet" width="180px"/>
+                    <field name="sl_dv_gtgt" width="120px"/>
+                    <field name="sl_dv_dvb_t2" width="120px"/>
+                    
+                    <field name="luong_thc" widget="monetary" width="100px"/>
+                    <field name="luong_internet" widget="monetary" width="120px"/>
+                    <field name="luong_gtgt" widget="monetary" width="120px"/>
+                    <field name="luong_dvb_t2" widget="monetary" width="120px"/>
+
+                    <field name="don_gia_dv_chinh" widget="monetary" readonly="1" width="130px"/>
+                    <field name="don_gia_dv_chinh_inet" widget="monetary" readonly="1" width="130px"/>
+                    <field name="don_gia_dv_gtgt" widget="monetary" readonly="1" width="130px"/>
+                    <field name="don_gia_dvb_t2" widget="monetary" readonly="1" width="130px"/>
+                    
+                    <field name="tong_luong" widget="monetary" sum="Tổng cộng" decoration-success="1" readonly="1" width="130px"/>
+                    
+                    <field name="note" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="subscription_salary_sheet_form_view" model="ir.ui.view">
+            <field name="name">subscription.salary.sheet.form</field>
+            <field name="model">subscription.salary.sheet</field>
+            <field name="arch" type="xml">
+                <form string="Bảng tính lương khoán thuê bao">
+                    <header>
+                        <button name="action_confirm" string="Xác nhận" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_done" string="Hoàn thành" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'confirmed'"/>
+                        <button name="action_draft" string="Đặt về nháp" 
+                                type="object"
+                                invisible="state == 'done'"/>
+                        <field name="state" widget="statusbar" 
+                               statusbar_visible="draft,confirmed,done"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_import_subscription_salary)d" 
+                                    string="Import Excel" 
+                                    type="action" 
+                                    class="oe_stat_button" 
+                                    icon="fa-upload"
+                                    invisible="state != 'draft'">
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <label for="month" string="Tháng/Năm"/>
+                                <div class="o_row">
+                                    <field name="month" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                    <span class="oe_inline"> / </span>
+                                    <field name="year" required="1" class="oe_inline" 
+                                           readonly="state != 'draft'"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"
+                                       readonly="state != 'draft'"/>
+                                <field name="total_luong" widget="monetary"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="📋 Chi tiết lương nhân viên">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="line_ids" 
+                                       readonly="state == 'done'"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                </form>
+            </field>
+        </record>
+
+        <record id="subscription_salary_sheet_list_view" model="ir.ui.view">
+            <field name="name">subscription.salary.sheet.list</field>
+            <field name="model">subscription.salary.sheet</field>
+            <field name="arch" type="xml">
+                <list string="Bảng tính lương khoán thuê bao" 
+                      default_order="year desc, month desc">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="total_luong" widget="monetary" sum="Tổng cộng"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'done'"
+                           decoration-info="state == 'confirmed'"
+                           decoration-muted="state == 'draft'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="subscription_salary_sheet_action" model="ir.actions.act_window">
+            <field name="name">Bảng tính lương khoán thuê bao</field>
+            <field name="res_model">subscription.salary.sheet</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocent_smiling_face">
+                    Chưa có bảng tính lương nào.
+                </p>
+                <p>
+                    Nhấn "Tạo mới" để thêm bảng tính lương khoán thuê bao.
+                </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_subscription_salary_sheet"
+            name="Bảng tính lương khoán thuê bao"
+            parent="xxbrc_hr_subscription_price.menu_subscription_parent"
+            action="subscription_salary_sheet_action"
+            sequence="40"/>
+
+        <record id="seq_subscription_salary_sheet" model="ir.sequence">
+            <field name="name">Subscription Salary Sheet</field>
+            <field name="code">subscription.salary.sheet</field>
+            <field name="prefix">LUONG</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

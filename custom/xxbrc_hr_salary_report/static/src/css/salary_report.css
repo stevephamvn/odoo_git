@@ -1,0 +1,195 @@
+/* ========================================
+   Custom Styles for Salary Report
+   ======================================== */
+
+/* List View Enhancements */
+.o_list_view .o_data_row {
+    transition: all 0.2s ease;
+}
+
+.o_list_view .o_data_row:hover {
+    background-color: #f8f9fa !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Monetary Field Styling */
+.o_field_monetary {
+    font-weight: 500;
+    font-size: 1.05em;
+}
+
+/* Total Salary Column Highlight */
+.o_list_view td[name="total_salary"] {
+    background-color: #f0f9f0 !important;
+    font-weight: 600 !important;
+    font-size: 1.1em !important;
+}
+
+/* Kanban Card Enhancements */
+.o_kanban_view .oe_kanban_card {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-left: 4px solid #00a09d;
+}
+
+.o_kanban_view .oe_kanban_card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+/* Badge Styling */
+.badge {
+    font-size: 0.75em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Graph View Enhancements */
+.o_graph_renderer {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Pivot View Enhancements */
+.o_pivot table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.o_pivot th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 12px !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.o_pivot td {
+    padding: 10px !important;
+    transition: background-color 0.2s ease;
+}
+
+.o_pivot tbody tr:hover td {
+    background-color: #f8f9fa !important;
+}
+
+/* Search Panel Styling */
+.o_search_panel {
+    border-right: 2px solid #e9ecef;
+}
+
+.o_search_panel_section_header {
+    font-weight: 600;
+    color: #495057;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+/* Filter Badges */
+.o_searchview_facet {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    border-radius: 4px;
+    padding: 4px 12px;
+}
+
+/* Salary Amount Colors */
+.text-success {
+    color: #28a745 !important;
+}
+
+.text-info {
+    color: #17a2b8 !important;
+}
+
+.text-warning {
+    color: #ffc107 !important;
+}
+
+.text-primary {
+    color: #007bff !important;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .o_kanban_view .oe_kanban_card {
+        margin-bottom: 16px;
+    }
+    
+    .o_list_view td {
+        font-size: 0.9em;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .o_list_view .o_data_row:nth-child(even) {
+        background-color: #f8f9fa !important;
+    }
+    
+    .o_control_panel,
+    .o_search_panel {
+        display: none !important;
+    }
+}
+
+/* Custom Animation for Data Loading */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.o_list_view .o_data_row,
+.o_kanban_view .oe_kanban_card {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Status Indicator Dots */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.status-dot.active {
+    background-color: #28a745;
+    box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+}
+
+.status-dot.inactive {
+    background-color: #dc3545;
+}
+
+/* Tooltip Enhancements */
+.o_field_widget[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    white-space: nowrap;
+    z-index: 1000;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}

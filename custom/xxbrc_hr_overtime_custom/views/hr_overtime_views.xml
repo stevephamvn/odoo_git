@@ -1,0 +1,81 @@
+<odoo>
+  <record id="hr_overtime_list" model="ir.ui.view">
+    <field name="name">hr.overtime.tree</field>
+    <field name="model">hr.overtime</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="employee_id"/>
+        <field name="department_id"/>
+        <field name="payroll_period"/>
+        <field name="payroll_year"/>
+        <field name="hours"/>
+        <field name="ot_category_detail_id"/>
+        <field name="amount"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="hr_overtime_form" model="ir.ui.view">
+    <field name="name">hr.overtime.form</field>
+    <field name="model">hr.overtime</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <notebook>
+            <page string="Thông tin OT">
+              <group>
+                <field name="employee_id"/>
+                <field name="department_id" readonly="1"/>
+                <field name="contract_id"/>
+              </group>
+              <group>
+                <field name="payroll_period"/>
+                <field name="payroll_year"/>
+                <field name="hours"/>
+              </group>
+              <group>
+                <field name="ot_category_detail_id"/>
+                <field name="ot_value" readonly="1"/>
+                <field name="hourly_wage" readonly="1"/>
+                <field name="amount" readonly="1"/>
+              </group>
+              <group>
+                <field name="attachment_ids" widget="many2many_binary"/>
+                <field name="note"/>
+              </group>
+            </page>
+            <page string="Bảng lương khoán" invisible="1">
+              <group>
+                <group>
+                  <field name="summary_payroll_period"/>
+                  <field name="summary_payroll_year"/>
+                  <field name="summary_department_id" options="{'no_create': True}"/>
+                </group>
+              </group>
+              <field name="summary_html" nolabel="1"/>
+            </page>
+          </notebook>
+          <header>
+            <button name="action_submit" string="Gửi duyệt" type="object"
+              class="btn-primary"
+              invisible="state != 'draft'"/>
+            <button name="action_approve" string="Duyệt" type="object"
+              class="btn-success"
+              invisible="state != 'submitted'"/>
+            <button name="action_post_to_payroll" string="Vào lương"
+              type="object"
+              invisible="state != 'approved'"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+        </sheet>
+        <!-- <header>
+          <button name="%(xxbrc_hr_overtime_custom.action_export_ot_wizard)d"
+                  string="Xuất Excel OT"
+                  type="action"
+                  class="btn-primary"/>
+        </header> -->
+      </form>
+    </field>
+  </record>
+</odoo>

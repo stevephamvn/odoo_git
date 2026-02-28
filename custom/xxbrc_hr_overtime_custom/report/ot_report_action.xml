@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="action_report_ot" model="ir.actions.report">
+      <field name="name">OT Report</field>
+      <field name="model">hr.overtime</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">xxbrc_hr_overtime_custom.ot_report_document</field>
+      <!-- Hiển thị trên menu In của form/tree hr.overtime -->
+      <field name="binding_model_id" ref="xxbrc_hr_overtime_custom.model_hr_overtime"/>
+      <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_ot_sport" model="ir.actions.report">
+      <field name="name">Bảng Thanh Toán Phòng Thể Thao</field>
+      <field name="model">hr.overtime.department.batch</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">xxbrc_hr_overtime_custom.ot_sport_report_document</field>
+      <!-- Hiển thị trên menu In của form hr.overtime.department.batch -->
+      <field name="binding_model_id" ref="xxbrc_hr_overtime_custom.model_hr_overtime_department_batch"/>
+      <field name="binding_type">report</field>
+    </record>
+  </data>
+</odoo>
+    

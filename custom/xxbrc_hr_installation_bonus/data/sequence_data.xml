@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for Installation Bonus -->
+        <record id="seq_hr_installation_bonus" model="ir.sequence">
+            <field name="name">Installation Bonus Sequence</field>
+            <field name="code">hr.installation.bonus</field>
+            <field name="prefix">CPLD/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_payroll_worksheet" model="ir.actions.act_window">
+            <field name="name">Bảng tính lương</field>
+            <field name="res_model">payroll.worksheet</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p>Quản lý bảng tính lương theo ngày công.</p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_payroll_worksheet"
+            name="Bảng tính lương (Ngày công)"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            action="action_payroll_worksheet"
+            sequence="140"/>
+            
+        <record id="view_payroll_worksheet_list" model="ir.ui.view">
+            <field name="name">payroll.worksheet.list</field>
+            <field name="model">payroll.worksheet</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="department_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="total_contract_salary"/>
+                    <field name="total_calculated_salary"/>
+                    <field name="state" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_payroll_worksheet_form" model="ir.ui.view">
+            <field name="name">payroll.worksheet.form</field>
+            <field name="model">payroll.worksheet</field>
+            <field name="arch" type="xml">
+                <form string="Bảng tính lương">
+                    <header>
+                        <button name="action_calculate_salary"
+                                string="Tính lương"
+                                type="object"
+                                class="btn-primary"
+                                invisible="state == 'done'"/>
+                        <button name="action_reset_to_draft"
+                                string="Đưa về nháp"
+                                type="object"
+                                class="btn-secondary"
+                                invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button"
+                                    type="action"
+                                    name="%(action_payroll_worksheet)d"
+                                    icon="fa-users">
+                                <field name="line_ids" widget="statinfo"
+                                       string="Nhân viên"
+                                       help="Số nhân viên đã tính lương"/>
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Tên bảng tính..."/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="company_id"/>
+                                <field name="department_id"/>
+                            </group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
+                        </group>
+
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="total_contract_salary" 
+                                   string="Tổng Lương HĐ" 
+                                   class="text-primary fw-bold" 
+                                   readonly="1"/>
+                            <field name="total_calculated_salary" 
+                                   string="Tổng lương đã tính" 
+                                   class="text-success fw-bold" 
+                                   readonly="1"/>
+                                   
+                            <field name="total_maintenance_rate" 
+                                   string="Tổng Tỷ lệ Bảo trì" 
+                                   widget="percentage"
+                                   class="text-info fw-bold" 
+                                   readonly="1" 
+                                   invisible="state == 'draft'"/>
+                            <field name="total_employee_count" 
+                                   string="Tổng số nhân viên" 
+                                   readonly="1" 
+                                   invisible="state == 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        
+                        <div class="o_clearfix"/>
+
+                        <notebook>
+                            <page string="Chi tiết nhân viên">
+                                <field name="line_ids" nolabel="1">
+                                    <list editable="bottom">
+                                        <field name="employee_id" string="Nhân viên" width="25%"/>
+                                        <field name="employee_code" string="Mã NV" width="15%"/>
+                                        <field name="total_worked_days" string="Tổng ngày công" width="15%"/>
+                                        <field name="maintenance_support_rate" 
+                                               string="Tỷ lệ HTCV BT" 
+                                               widget="percentage" 
+                                               width="15%"/>
+                                        <field name="contract_salary" string="Lương HĐ" width="15%"/>
+                                        <field name="calculated_salary" string="Lương đã tính" width="15%"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_payroll_worksheet_line_list" model="ir.ui.view">
+            <field name="name">payroll.worksheet.line.list</field>
+            <field name="model">payroll.worksheet.line</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="worksheet_id"/>
+                    <field name="employee_id" width="25%"/>
+                    <field name="employee_code" width="15%"/>
+                    <field name="total_worked_days" string="Tổng ngày công" width="15%"/>
+                    <field name="maintenance_support_rate" 
+                           string="Tỷ lệ HTCV BT" 
+                           widget="percentage" 
+                           width="15%"/>
+                    <field name="contract_salary" string="Lương HĐ" width="15%"/>
+                    <field name="calculated_salary" string="Lương đã tính" width="15%"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="view_payroll_worksheet_smartbutton" model="ir.ui.view">
+            <field name="name">payroll.worksheet.smartbutton.placeholder</field>
+            <field name="model">payroll.worksheet</field>
+            <field name="inherit_id" ref="view_payroll_worksheet_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

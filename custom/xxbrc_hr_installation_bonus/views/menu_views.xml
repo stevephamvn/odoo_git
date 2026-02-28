@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top Menu -->
+    <menuitem id="menu_hr_installation_bonus_root"
+              name="Chi phí lắp đặt"
+              sequence="100"
+              web_icon="hr_installation_bonus,static/description/icon.png"/>
+
+    <!-- Sub Menu -->
+    <menuitem id="menu_hr_installation_bonus_management"
+              name="Quản lý chi phí"
+              parent="menu_hr_installation_bonus_root"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_installation_bonus_list"
+              name="Bảng tính chi phí lắp đặt tăng cường"
+              parent="menu_hr_installation_bonus_management"
+              action="action_hr_installation_bonus"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,10 @@
+<odoo>
+  <record id="action_ot_import_wizard" model="ir.actions.act_window">
+    <field name="name">Import OT</field>
+    <field name="res_model">ot.import.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>
+
+

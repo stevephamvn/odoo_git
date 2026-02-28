@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_employee_form_work_tab_layout_vn" model="ir.ui.view">
+    <field name="name">hr.employee.form.work.tab.layout.vn</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="priority" eval="120000"/>
+    <field name="arch" type="xml">
+
+      <!-- Đổ nội dung vào tab Work bạn đã tạo: x_work -->
+      <xpath expr="//page[@name='x_work']" position="inside">
+
+        <group col="3">
+
+          <!-- ===== HÀNG 1: Chức vụ Đảng / Ngày vào Đảng / Ngày chính thức ===== -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Chức vụ Đảng</div>
+              <field name="x_chuc_vu_dang_id" placeholder="VD: Bí thư, Đảng viên..." nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày vào Đảng</div>
+              <field name="x_ngay_vao_dang" nolabel="1"/>
+            </div>         
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày chính thức</div>
+              <field name="x_ngay_chinh_thuc" nolabel="1"/>
+            </div>
+          </group>
+           <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Trình độ chính trị</div>
+              <field name="x_trinh_do_chinh_tri" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- ===== HÀNG 2: Chức vụ Công Đoàn / Ngày vào Công đoàn / Chức vụ Đoàn TNCS ===== -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Chức vụ Công Đoàn</div>
+              <field name="x_chuc_vu_cong_doan_id" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày vào Công đoàn</div>
+              <field name="x_ngay_vao_cong_doan" nolabel="1"/>
+            </div>
+          </group>
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Chức vụ hội CCB</div>
+              <field name="x_chuc_vu_hoi_ccb" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Chức vụ Đoàn TNCS</div>
+              <field name="x_chuc_vu_doan_tncs_hcm" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- ===== HÀNG 3: Ngày vào đoàn / Ngày nhập ngũ / Chức vụ hội CCB ===== -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày vào đoàn</div>
+              <field name="x_ngay_vao_doan" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày nhập ngũ</div>
+              <field name="x_ngay_nhap_ngu" nolabel="1"/>
+            </div>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày xuất ngũ (lý do)</div>
+              <field name="x_ngay_xuat_ngu_ly_do" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- ===== HÀNG 5: Số sổ BHXH / Ngày cấp / Nơi cấp ===== -->
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Số sổ BHXH</div>
+              <field name="ssnid" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Ngày cấp</div>
+              <field name="x_ssnid_issue_date" nolabel="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Nơi cấp</div>
+              <field name="x_ssnid_issue_place" nolabel="1"/>
+            </div>
+          </group>
+
+          <!-- =======================================================
+               NGÂN HÀNG (CHUẨN res.partner.bank)
+               - Chọn / tạo: bank_account_id (res.partner.bank)
+               - Hiển thị: 4 related fields trên hr.employee
+               ======================================================= -->
+
+          <!-- Chọn / tạo tài khoản ngân hàng -->
+          <group colspan="3">
+            <div class="o_field_box o_hr_box mb-2">
+              <div class="o_form_label">Tài khoản ngân hàng</div>
+              <field name="bank_account_id"
+                 nolabel="1"
+                 context="{'default_partner_id': work_contact_id}"
+                 options="{'no_quick_create': False, 'no_create_edit': False}"/>
+            </div>
+          </group>
+
+          <!-- Hiển thị chi tiết -->
+          <group>
+            <div class="o_hr_readonly_box mb-2">
+              <div class="o_form_label">Số TK ngân hàng</div>
+              <field name="bank_acc_number" nolabel="1" readonly="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_hr_readonly_box mb-2">
+              <div class="o_form_label">Tên ngân hàng</div>
+              <field name="bank_name" nolabel="1" readonly="1"/>
+            </div>
+          </group>
+
+          <group>
+            <div class="o_hr_readonly_box mb-2">
+              <div class="o_form_label">Chi nhánh</div>
+              <field name="bank_branch" nolabel="1" readonly="1"/>
+            </div>
+            <div class="o_hr_readonly_box mb-2">
+              <div class="o_form_label">Chủ tài khoản</div>
+              <field name="bank_acc_holder_name" nolabel="1" readonly="1"/>
+            </div>
+          </group>
+
+         
+
+        </group>
+
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

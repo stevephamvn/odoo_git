@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VIEW CHO QUẬN/HUYỆN -->
+    <record id="view_res_district_tree" model="ir.ui.view">
+        <field name="name">res.district.tree</field>
+        <field name="model">res.district</field>
+        <field name="arch" type="xml">
+            <list string="Quận/Huyện">
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="state_id"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_res_district_form" model="ir.ui.view">
+        <field name="name">res.district.form</field>
+        <field name="model">res.district</field>
+        <field name="arch" type="xml">
+            <form string="Quận/Huyện">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="state_id"/>
+                        <field name="code"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VIEW CHO PHƯỜNG/XÃ -->
+    <record id="view_res_ward_tree" model="ir.ui.view">
+        <field name="name">res.ward.tree</field>
+        <field name="model">res.ward</field>
+        <field name="arch" type="xml">
+            <list string="Phường/Xã">
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="state_id"/>
+                <!-- <field name="district_id"/> -->
+                <field name="code"/>
+                <field name="type_ward"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_res_ward_form" model="ir.ui.view">
+        <field name="name">res.ward.form</field>
+        <field name="model">res.ward</field>
+        <field name="arch" type="xml">
+            <form string="Phường/Xã">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="state_id"/>
+                        <!-- <field name="district_id"/> -->
+                        <field name="code"/>
+                        <field name="type_ward"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION & MENU -->
+    <record id="action_res_district" model="ir.actions.act_window">
+        <field name="name">Quận/Huyện</field>
+        <field name="res_model">res.district</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_res_district_tree"/>
+    </record>
+
+    <record id="action_res_ward" model="ir.actions.act_window">
+        <field name="name">Phường/Xã</field>
+        <field name="res_model">res.ward</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_res_ward_tree"/>
+    </record>
+
+    <menuitem id="menu_config_address" name="Danh mục Địa chính" parent="hr.menu_human_resources_configuration" sequence="99"/>
+    <menuitem id="menu_res_district" action="action_res_district" parent="menu_config_address" sequence="1"/>
+    <menuitem id="menu_res_ward" action="action_res_ward" parent="menu_config_address" sequence="2"/>
+</odoo>

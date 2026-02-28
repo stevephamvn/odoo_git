@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="import_subscription_salary_wizard_form_view" model="ir.ui.view">
+            <field name="name">import.subscription.salary.wizard.form</field>
+            <field name="model">import.subscription.salary.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Lương Khoán từ Excel">
+                    <sheet>
+                        <group>
+                            <field name="sheet_id" readonly="1"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" 
+                                   widget="binary" 
+                                   string="Chọn file Excel"/>
+                        </group>
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                <h4>📋 Hướng dẫn Import Lương Khoán:</h4>
+                                <p>File Excel cần có 11 cột, theo đúng thứ tự (hàng tiêu đề sẽ được bỏ qua):</p>
+                                <ul>
+                                    <li><strong>Cột A: Mã Nhân Viên</strong> (Bắt buộc, dùng để tìm NV)</li>
+                                    <li><strong>Cột B: Họ tên</strong> (Không bắt buộc, chỉ để tham khảo)</li>
+                                    <li><strong>Cột C: Tỷ lệ % số hộ</strong> (Nhập số, vd: 96.5)</li>
+                                    <li><strong>Cột D: S.lượng DV chính (T.H.Cáp)</strong></li>
+                                    <li><strong>Cột E: S.lượng DV chính (Internet)</strong></li>
+                                    <li><strong>Cột F: S.lượng DV GTGT</strong></li>
+                                    <li><strong>Cột G: S.lượng DV (DVB-T2)</strong></li>
+                                    <li><strong>Cột H: Lương (THC)</strong></li>
+                                    <li><strong>Cột I: Lương (Internet)</strong></li>
+                                    <li><strong>Cột J: Lương (DV GTGT)</strong></li>
+                                    <li><strong>Cột K: Lương (DVB-T2)</strong></li>
+                                </ul>
+                                <p><em>Lưu ý: 4 cột 'Đơn giá' và 'Tổng mức lương' sẽ được tự động tính toán.</em></p>
+                            </div>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_import_file" string="Import" 
+                                type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="import_subscription_salary_results_wizard_form_view" model="ir.ui.view">
+            <field name="name">import.subscription.salary.results.wizard.form</field>
+            <field name="model">import.subscription.salary.results.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Kết quả Import (Có lỗi)">
+                    <group>
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Đã tìm thấy lỗi!</strong>
+                            <p>Quá trình import đã bị dừng lại. Vui lòng sửa các lỗi sau trong file Excel và thử lại:</p>
+                        </div>
+                        <field name="error_log" nolabel="1" widget="text"
+                               placeholder="Không có lỗi nào..."/>
+                    </group>
+                    <footer>
+                        <button string="Đóng" class="btn-primary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_import_subscription_salary" model="ir.actions.act_window">
+            <field name="name">Import Lương Khoán</field>
+            <field name="res_model">import.subscription.salary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

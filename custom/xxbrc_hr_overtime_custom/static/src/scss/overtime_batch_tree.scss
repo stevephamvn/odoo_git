@@ -1,0 +1,27 @@
+/* ==========================================
+   Odoo 18 - Batch Overtime List
+   Fix che cột Tổng tiền
+   ========================================== */
+
+   .o_list_view.overtime_department_batch_tree {
+
+    /* Cho phép bảng co giãn tốt hơn */
+    table {
+        table-layout: auto;
+    }
+
+    /* Cột Tổng tiền */
+    th.o_col_total_amount,
+    td.o_col_total_amount {
+        min-width: 150px;
+        white-space: nowrap;
+        text-align: right;
+        font-weight: 600;
+    }
+
+    /* many2many_tags không ăn quá nhiều ngang */
+    .o_field_many2many_tags {
+        max-width: 260px;
+        white-space: normal;
+    }
+}

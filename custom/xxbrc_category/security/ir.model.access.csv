@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_category_header_manager,access_category_header_manager,model_xxbrc_category_header,,1,1,1,1
+access_category_detail_manager,access_category_detail_manager,model_xxbrc_category_detail,,1,1,1,1

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Root Menu -->
+        <menuitem id="menu_hr_decision_root"
+            name="Quản lý Quyết định"
+            sequence="11"
+            groups="base.group_user"
+            web_icon="hr,static/description/icon.png"/>
+
+        <!-- Action for Decision List -->
+        <record id="action_hr_decision" model="ir.actions.act_window">
+            <field name="name">Danh sách quyết định</field>
+            <field name="res_model">hr.decision</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_hr_decision_list"/>
+            <field name="search_view_id" ref="view_hr_decision_search"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Tạo quyết định nhân sự đầu tiên</p>
+            </field>
+        </record>
+
+        <!-- Action for Decision Type -->
+        <record id="action_hr_decision_type" model="ir.actions.act_window">
+            <field name="name">Loại quyết định</field>
+            <field name="res_model">hr.decision.type</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_hr_decision_type_list"/>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- Sub Menu: Decision List -->
+        <menuitem id="menu_hr_decision"
+            name="Danh sách quyết định"
+            parent="menu_hr_decision_root"
+            action="action_hr_decision"
+            sequence="10"
+            groups="base.group_user"/>
+
+        <!-- Sub Menu: Decision Type (Configuration) -->
+        <menuitem id="menu_hr_decision_config"
+            name="Cấu hình"
+            parent="menu_hr_decision_root"
+            sequence="90"
+            groups="base.group_user"/>
+
+        <menuitem id="menu_hr_decision_type"
+            name="Loại quyết định"
+            parent="menu_hr_decision_config"
+            action="action_hr_decision_type"
+            sequence="10"
+            groups="base.group_user"/>
+    </data>
+</odoo>

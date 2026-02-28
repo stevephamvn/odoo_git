@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Tạo category header LIST_OT_PHIM -->
+  <record id="category_header_list_ot_phim" model="xxbrc.category.header">
+    <field name="name">Danh mục OT Theo bộ phim</field>
+    <field name="code">LIST_OT_PHIM</field>
+  </record>
+
+  <!-- Tạo category detail: Tổ trưởng -->
+  <record id="category_detail_to_truong" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_header_list_ot_phim"/>
+    <field name="name">Tổ trưởng</field>
+    <field name="code">to_truong</field>
+    <field name="value">200000</field>
+  </record>
+
+  <!-- Tạo category detail: Tổ viên -->
+  <record id="category_detail_to_vien" model="xxbrc.category.detail">
+    <field name="category_id" ref="category_header_list_ot_phim"/>
+    <field name="name">Tổ viên</field>
+    <field name="code">to_vien</field>
+    <field name="value">800000</field>
+  </record>
+</odoo>
+

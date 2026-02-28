@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_hr_installation_bonus_tree" model="ir.ui.view">
+        <field name="name">hr.installation.bonus.tree</field>
+        <field name="model">hr.installation.bonus</field>
+        <field name="arch" type="xml">
+            <list string="Bảng tính chi phí lắp đặt tăng cường" 
+                  decoration-muted="state == 'draft'"
+                  decoration-info="state == 'confirmed'"
+                  decoration-success="state == 'done'">
+                <field name="name" string="Số chứng từ"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="marketing_area" string="Khu vực"/>
+                <field name="team_leader_id" string="Đội tiếp thị" widget="many2one_avatar_employee"/>
+                <field name="period_date" string="Tháng/Năm"/>
+                <field name="total_salary_cost" string="Tổng chi phí" sum="Tổng cộng" widget="monetary" options="{'currency_field': False}"/>
+                <field name="total_coefficient" string="Tổng hệ số" sum="Tổng" optional="hide"/>
+                <field name="state" widget="badge" 
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hr_installation_bonus_form" model="ir.ui.view">
+        <field name="name">hr.installation.bonus.form</field>
+        <field name="model">hr.installation.bonus</field>
+        <field name="arch" type="xml">
+            <form string="Bảng tính chi phí lắp đặt tăng cường">
+                <header>
+                    <button name="action_confirm" 
+                            string="Xác nhận" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done" 
+                            string="Hoàn thành" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_draft" 
+                            string="Về nháp" 
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" readonly="1" placeholder="Tự động sinh số..."/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="company_id" 
+                                   groups="base.group_multi_company" 
+                                   options="{'no_create': True}"
+                                   widget="selection"/>
+                            <field name="marketing_area" 
+                                   placeholder="Ví dụ: Tân Bình, Quận 1"/>
+                            <field name="team_leader_id" 
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   widget="many2one_avatar_employee"/>
+                            <field name="settlement_employee_id" 
+                                   string="NV quyết toán VT"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   widget="many2one_avatar_employee"/>
+                        </group>
+                        <group string="Chi phí &amp; Hệ số">
+                            <field name="period_date" 
+                                   widget="date"/>
+                            <field name="total_salary_cost" 
+                                   widget="monetary" 
+                                   options="{'currency_field': False}"/>
+                            <field name="total_coefficient" 
+                                   readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Chi tiết nhân viên" name="employee_lines">
+                            <field name="line_ids" nolabel="1">
+                                <list string="Danh sách nhân viên" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="employee_id" 
+                                           options="{'no_create': True, 'no_create_edit': True}"/>
+                                    <field name="employee_code" 
+                                           string="Mã NV"
+                                           readonly="1"/>
+                                    <field name="department_id" 
+                                           readonly="1"/>
+                                    <field name="position_coefficient" 
+                                           string="HS chức danh"/>
+                                    <field name="work_coefficient" 
+                                           string="HS công việc"/>
+                                    <field name="participation_days" 
+                                           string="Số ngày"/>
+                                    <field name="total_coefficient" 
+                                           string="Tổng HS thực lĩnh"
+                                           readonly="1" 
+                                           sum="Tổng"/>
+                                    <field name="salary_amount" 
+                                           string="Tiền lương"
+                                           readonly="1" 
+                                           sum="Tổng cộng"
+                                           widget="monetary" 
+                                           options="{'currency_field': False}"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                            
+                            <group class="oe_subtotal_footer oe_right" colspan="2">
+                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                                    <label for="total_coefficient" string="Tổng hệ số thực lĩnh"/>
+                                </div>
+                                <field name="total_coefficient" readonly="1" nolabel="1" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group class="oe_subtotal_footer oe_right" colspan="2">
+                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                                    <label for="total_salary_cost" string="Tổng chi phí lương"/>
+                                </div>
+                                <field name="total_salary_cost" 
+                                       readonly="1" 
+                                       nolabel="1"
+                                       widget="monetary" 
+                                       options="{'currency_field': False}"
+                                       class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                 
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_hr_installation_bonus_search" model="ir.ui.view">
+        <field name="name">hr.installation.bonus.search</field>
+        <field name="model">hr.installation.bonus</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm bảng tính">
+                <field name="name" string="Số chứng từ" filter_domain="[('name','ilike',self)]"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="marketing_area" string="Khu vực" filter_domain="[('marketing_area','ilike',self)]"/>
+                <field name="team_leader_id" string="Đội tiếp thị"/>
+                <field name="settlement_employee_id" string="NV quyết toán"/>
+                <field name="period_date" string="Tháng/Năm"/>
+                
+                <separator/>
+                <filter string="Nháp" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Đã xác nhận" name="confirmed" domain="[('state','=','confirmed')]"/>
+                <filter string="Hoàn thành" name="done" domain="[('state','=','done')]"/>
+                
+                <separator/>
+                <filter string="Tháng này" name="this_month" 
+                        domain="[('period_date','&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                ('period_date','&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Năm nay" name="this_year" 
+                        domain="[('period_date','&gt;=', context_today().strftime('%Y-01-01')),
+                                ('period_date','&lt;=', context_today().strftime('%Y-12-31'))]"/>
+                
+                <separator/>
+                <filter string="Bản ghi của tôi" name="my_records" 
+                        domain="[('create_uid','=',uid)]"/>
+                
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Công ty" name="group_company" 
+                            context="{'group_by': 'company_id'}" 
+                            groups="base.group_multi_company"/>
+                    <filter string="Khu vực" name="group_area" 
+                            context="{'group_by': 'marketing_area'}"/>
+                    <filter string="Đội tiếp thị" name="group_team" 
+                            context="{'group_by': 'team_leader_id'}"/>
+                    <filter string="Tháng" name="group_month" 
+                            context="{'group_by': 'period_date:month'}"/>
+                    <filter string="Trạng thái" name="group_state" 
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hr_installation_bonus" model="ir.actions.act_window">
+        <field name="name">Bảng tính chi phí lắp đặt tăng cường</field>
+        <field name="res_model">hr.installation.bonus</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_this_year': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bảng tính chi phí lắp đặt tăng cường mới
+            </p>
+            <p>
+                Quản lý và phân bổ chi phí lắp đặt tăng cường cho nhân viên theo khu vực và đội nhóm.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ===== SALARY RULE CATEGORY CHO OT ===== -->
+        <record id="hr_salary_rule_category_overtime" model="hr.salary.rule.category">
+            <field name="name">Overtime</field>
+            <field name="code">OT</field>
+        </record>
+
+        <!-- ===== 3 SALARY RULES CHO OT (KHÔNG gắn struct_id) ===== -->
+        
+        <!-- Rule 1: OT Ngày thường 150% -->
+        <record id="hr_salary_rule_ot_normal" model="hr.salary.rule">
+            <field name="name">OT Ngày thường (150%)</field>
+            <field name="code">OT_NORMAL_PAY</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="hr_salary_rule_category_overtime"/>
+            <!-- BỎ struct_id -->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.OT_NORMAL and worked_days.OT_NORMAL.number_of_hours > 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Lương giờ = Lương cơ bản / (26 ngày * 8 giờ)
+hourly_wage = contract.wage / (26 * 8)
+
+# Hệ số 150%
+result = worked_days.OT_NORMAL.number_of_hours * hourly_wage * 1.5
+            </field>
+        </record>
+        
+        <!-- Rule 2: OT Ngày nghỉ 200% -->
+        <record id="hr_salary_rule_ot_weekend" model="hr.salary.rule">
+            <field name="name">OT Ngày nghỉ (200%)</field>
+            <field name="code">OT_WEEKEND_PAY</field>
+            <field name="sequence">20</field>
+            <field name="category_id" ref="hr_salary_rule_category_overtime"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.OT_WEEKEND and worked_days.OT_WEEKEND.number_of_hours > 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+hourly_wage = contract.wage / (26 * 8)
+result = worked_days.OT_WEEKEND.number_of_hours * hourly_wage * 2.0
+            </field>
+        </record>
+        
+        <!-- Rule 3: OT Ngày lễ 300% -->
+        <record id="hr_salary_rule_ot_holiday" model="hr.salary.rule">
+            <field name="name">OT Ngày lễ (300%)</field>
+            <field name="code">OT_HOLIDAY_PAY</field>
+            <field name="sequence">30</field>
+            <field name="category_id" ref="hr_salary_rule_category_overtime"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.OT_HOLIDAY and worked_days.OT_HOLIDAY.number_of_hours > 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+hourly_wage = contract.wage / (26 * 8)
+result = worked_days.OT_HOLIDAY.number_of_hours * hourly_wage * 3.0
+            </field>
+        </record>
+
+        <!-- Rule 4: Tổng lương OT -->
+        <record id="hr_salary_rule_ot_total" model="hr.salary.rule">
+            <field name="name">Tổng lương OT</field>
+            <field name="code">OT_TOTAL</field>
+            <field name="sequence">100</field>
+            <field name="category_id" ref="hr_salary_rule_category_overtime"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Tổng tất cả các khoản OT
+result = categories.OT
+            </field>
+            <field name="appears_on_payslip" eval="True"/>
+        </record>
+
+        <!-- ===== SALARY STRUCTURE CHO OT (Gắn rules qua rule_ids) ===== -->
+        <record id="hr_payroll_structure_overtime" model="hr.payroll.structure">
+            <field name="name">Lương làm thêm giờ</field>
+            <field name="code">OVERTIME</field>
+            <!-- Gắn các rules vào structure bằng Many2many -->
+            <field name="rule_ids" eval="[
+                Command.link(ref('hr_salary_rule_ot_normal')),
+                Command.link(ref('hr_salary_rule_ot_weekend')),
+                Command.link(ref('hr_salary_rule_ot_holiday')),
+                Command.link(ref('hr_salary_rule_ot_total')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

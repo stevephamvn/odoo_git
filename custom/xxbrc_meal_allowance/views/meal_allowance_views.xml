@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST VIEW -->
+    <record id="view_xxbrc_meal_allowance_tree" model="ir.ui.view">
+        <field name="name">xxbrc.meal.allowance.list</field>
+        <field name="model">xxbrc.meal.allowance</field>
+        <field name="arch" type="xml">
+            <list string="Tiền ăn giữa ca" 
+                  decoration-success="meal_allowance_amount &gt; 0"
+                  decoration-muted="meal_allowance_amount == 0"
+                  default_order="year desc, month desc">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="standard_meal_days"/>
+                <field name="actual_work_days"/>
+                <field name="meal_days"/>
+                <field name="meal_allowance_amount" sum="Tổng tiền ăn" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_xxbrc_meal_allowance_form" model="ir.ui.view">
+        <field name="name">xxbrc.meal.allowance.form</field>
+        <field name="model">xxbrc.meal.allowance</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu nhập Tiền ăn giữa ca">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" placeholder="Tự động tạo..."/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group name="period_info" string="Kỳ tính">
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group name="calculation" string="Số liệu">
+                            <field name="standard_meal_days"/>
+                            <field name="actual_work_days"/>
+                            <field name="meal_days"/>
+                            <field name="meal_allowance_amount" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Ghi chú" name="notes">
+                            <field name="notes" placeholder="Nhập ghi chú..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_xxbrc_meal_allowance_search" model="ir.ui.view">
+        <field name="name">xxbrc.meal.allowance.search</field>
+        <field name="model">xxbrc.meal.allowance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                
+                <filter string="Có tiền ăn" name="has_allowance" 
+                        domain="[('meal_allowance_amount', '&gt;', 0)]"/>
+                <filter string="Không có tiền ăn" name="no_allowance" 
+                        domain="[('meal_allowance_amount', '=', 0)]"/>
+                
+                <separator/>
+                <group expand="0" string="Gom nhóm">
+                    <filter string="Công ty" name="group_by_company" 
+                            context="{'group_by': 'company_id'}"/>
+                    <filter string="Năm" name="group_by_year" 
+                            context="{'group_by': 'year'}"/>
+                    <filter string="Tháng" name="group_by_month" 
+                            context="{'group_by': 'month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_xxbrc_meal_allowance" model="ir.actions.act_window">
+        <field name="name">Tiền ăn giữa ca</field>
+        <field name="res_model">xxbrc.meal.allowance</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có dữ liệu tiền ăn giữa ca
+            </p>
+            <p>
+                Nhấn "Tạo mới" để nhập dữ liệu tiền ăn cho tháng mới.
+            </p>
+        </field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_xxbrc_meal_root"
+              name="Quản lý Tiền ăn"
+              sequence="10"
+              web_icon="xxbrc_meal_allowance,static/description/icon.png"/>
+
+    <menuitem id="menu_xxbrc_meal_allowance"
+              name="Tiền ăn giữa ca"
+              parent="menu_xxbrc_meal_root"
+              action="action_xxbrc_meal_allowance"
+              sequence="10"/>
+</odoo>

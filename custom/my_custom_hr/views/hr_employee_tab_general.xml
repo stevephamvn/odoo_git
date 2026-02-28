@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_employee_form_tabs_skeleton_vn" model="ir.ui.view">
+    <field name="name">hr.employee.form.tabs.skeleton.vn</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="priority" eval="99999"/>
+    <field name="arch" type="xml">
+
+      <!-- 1) Ẩn toàn bộ tab gốc để tránh trùng / sai thứ tự -->
+      <xpath expr="//notebook/page[@name='public']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//notebook/page[@name='personal_information']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//notebook/page[@name='hr_settings']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+     <!-- <xpath expr="//notebook/page[@name='skills_resume']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath> -->
+
+      <!-- 2) Chèn khung 5 tab trống đúng thứ tự, đứng đầu notebook -->
+      <xpath expr="//notebook/page[1]" position="before">
+
+        <page name="x_general_info" string="Thông tin chung">
+          <group>
+            <div class="o_form_label">(Khung tab - sẽ bổ sung nội dung sau)</div>
+          </group>
+        </page>
+
+        <!-- <page name="x_private" string="Private">
+          <group>
+            <div class="o_form_label">(Khung tab - sẽ bổ sung nội dung sau)</div>
+          </group>
+        </page> -->
+
+        <page name="x_work" string="Thông tin công việc">
+          
+        </page>
+
+        <page name="x_other_info" string="Thông tin Bản thân">
+          <!-- <group>
+            <div class="o_form_label">(Khung tab - sẽ bổ sung nội dung sau)</div>
+          </group> -->
+        </page>
+
+        <!-- <page name="x_work_history" string="Quá trình công tác">
+         
+        </page> -->
+
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ========================================================= -->
+        <!-- Tree View: Chi tiết chấm công trên phiếu lương            -->
+        <!-- Model: hr.payslip.attendance.detail                       -->
+        <!-- ========================================================= -->
+        <record id="view_hr_payslip_attendance_detail_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.attendance.detail.tree</field>
+            <field name="model">hr.payslip.attendance.detail</field>
+            <field name="arch" type="xml">
+                <!-- 
+                    Giao diện dạng danh sách (List View) 
+                    Không cho phép tạo, sửa, xóa (chỉ xem dữ liệu chấm công)
+                -->
+                <list string="Chi tiết chấm công" create="false" edit="false" delete="false">
+                    <!-- Ngày chấm công -->
+                    <field name="date"/> 
+
+                    <!-- Thứ trong tuần -->
+                    <field name="day_of_week"/>
+
+                    <!-- Giờ vào/ra - dùng widget datetime để hiển thị đúng định dạng -->
+                    <field name="check_in" widget="datetime"/>
+                    <field name="check_out" widget="datetime"/>
+
+                    <!-- Tổng số giờ làm việc trong ngày -->
+                    <field name="worked_hours" sum="Tổng giờ làm"/>
+
+                    <!-- Loại tăng ca (nếu có) -->
+                    <field name="overtime_type"/>
+
+                    <!-- Giờ làm việc chuẩn và giờ OT -->
+                    <field name="standard_hours"/>
+                    <field name="overtime_hours" sum="Tổng OT"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- Tree View: Chi tiết tính lương                            -->
+        <!-- Model: hr.payslip.salary.detail                           -->
+        <!-- ========================================================= -->
+        <record id="view_hr_payslip_salary_detail_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.salary.detail.tree</field>
+            <field name="model">hr.payslip.salary.detail</field>
+            <field name="arch" type="xml">
+                <!-- 
+                    Giao diện dạng danh sách (List View) 
+                    Hiển thị chi tiết lương theo ngày / loại giờ làm
+                    Không cho phép tạo, sửa, xóa (readonly)
+                -->
+                <list string="Chi tiết tính lương" create="false" edit="false" delete="false">
+                    <field name="date"/>
+                    <field name="day_of_week"/>
+                    <field name="overtime_type"/>
+                    <field name="worked_hours"/>
+                    <field name="standard_hours"/>
+                    <field name="overtime_hours"/>
+
+                    <!-- Đơn giá theo giờ (có định dạng tiền tệ) -->
+                    <field name="hourly_rate" widget="monetary"/>
+
+                    <!-- Hệ số hoặc tỷ lệ tính tăng ca -->
+                    <field name="overtime_rate"/>
+
+                    <!-- Các khoản lương chi tiết -->
+                    <field name="standard_salary" widget="monetary" sum="Tổng lương chuẩn"/>
+                    <field name="overtime_salary" widget="monetary" sum="Tổng lương OT"/>
+                    <field name="total_salary" widget="monetary" sum="Tổng lương"/>
+
+                    <!-- Tiền tệ - ẩn khỏi giao diện -->
+                    <field name="currency_id" invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- Form View Kế thừa: hr.payslip                             -->
+        <!-- Thêm 2 tab mới: Chi tiết chấm công & Chi tiết tính lương  -->
+        <!-- ========================================================= -->
+        <record id="view_hr_payslip_form_with_details" model="ir.ui.view">
+            <field name="name">hr.payslip.form.with.details</field>
+            <field name="model">hr.payslip</field>
+
+            <!-- Kế thừa form gốc của mô-đun om_hr_payroll -->
+            <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_form"/> 
+
+            <field name="arch" type="xml">
+
+                <!-- 
+                    Thêm 2 trang (tab) mới vào notebook chính của form payslip 
+                -->
+                <notebook position="inside">
+
+                    <!-- Tab 1: Hiển thị chi tiết chấm công -->
+                    <page string="Chi tiết chấm công" name="attendance_details">
+                        <field name="attendance_detail_ids" readonly="1"/>
+                    </page>
+
+                    <!-- Tab 2: Hiển thị chi tiết tính lương -->
+                    <page string="Chi tiết tính lương" name="salary_details">
+                        <field name="salary_detail_ids" readonly="1"/>
+                    </page>
+
+                </notebook>
+            </field>
+        </record>
+
+    </data>
+</odoo>

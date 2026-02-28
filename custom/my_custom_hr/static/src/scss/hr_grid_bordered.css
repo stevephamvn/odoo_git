@@ -1,0 +1,93 @@
+/* Border cho list editable trong tab HR */
+.o_list_table_bordered .o_list_table,
+.o_list_table_bordered table.o_list_table {
+    border: 1px solid #d0d7de;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Header - giảm z-index để không che dropdown */
+.o_list_table_bordered thead th {
+    border-bottom: 1px solid #d0d7de !important;
+    background: #f6f8fa;
+    position: relative;
+    z-index: 1;
+}
+
+/* Cell */
+.o_list_table_bordered td,
+.o_list_table_bordered th {
+    border-right: 1px solid #d0d7de !important;
+}
+
+/* Bỏ border phải của cột cuối */
+.o_list_table_bordered td:last-child,
+.o_list_table_bordered th:last-child {
+    border-right: none !important;
+}
+
+/* Border ngang giữa các dòng */
+.o_list_table_bordered tbody tr:not(:last-child) td {
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Input trong cell */
+.o_list_table_bordered .o_input,
+.o_list_table_bordered input,
+.o_list_table_bordered select,
+.o_list_table_bordered textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Fix dropdown many2one/selection bị cắt trong notebook/tab */
+.o_form_view .o_notebook,
+.o_form_view .o_notebook_content,
+.o_form_view .tab-pane.active {
+    overflow: visible !important;
+}
+
+/* Dropdown autocomplete many2one - z-index CAO NHẤT */
+.o-autocomplete.dropdown-menu,
+.ui-autocomplete,
+.o-dropdown--menu,
+.dropdown-menu.show {
+    z-index: 99999 !important;
+    /* cao hơn mọi element, kể cả header */
+}
+
+/* Cell đang edit phải có z-index cao hơn header */
+.o_list_table_bordered tbody tr.o_selected_row td,
+.o_list_table_bordered tbody td.o_selected_cell,
+.o_list_table_bordered tbody td:focus,
+.o_list_table_bordered tbody td:focus-within {
+    position: relative;
+    z-index: 100 !important;
+}
+
+.o_form_sheet_bg,
+.o_form_sheet,
+.o_form_view {
+    overflow: visible !important;
+}
+
+/* Tránh list view tạo stacking context che dropdown */
+.o_list_view,
+.o_list_renderer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Wrapper - BỎ padding để table chiếm full width */
+.o_hr_grid_wrap {
+    width: 100%;
+    padding: 0 16px;
+}
+
+/* Table chiếm full width, không tạo khoảng trắng */
+.o_hr_grid_wrap table.o_list_table {
+    width: 100% !important;
+    max-width: 100%;
+}

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shift_duty_payroll_user,shift.duty.payroll.user,model_shift_duty_payroll,base.group_user,1,0,0,0
+access_shift_duty_payroll_manager,shift.duty.payroll.manager,model_shift_duty_payroll,hr.group_hr_manager,1,1,1,1
+access_shift_duty_payroll_line_user,shift.duty.payroll.line.user,model_shift_duty_payroll_line,base.group_user,1,0,0,0
+access_shift_duty_payroll_line_manager,shift.duty.payroll.line.manager,model_shift_duty_payroll_line,hr.group_hr_manager,1,1,1,1
+access_import_shift_payroll_wizard_manager,import.shift.payroll.wizard.manager,model_import_shift_payroll_wizard,hr.group_hr_manager,1,1,1,1
+access_export_shift_payroll_wizard_manager,export.shift.payroll.wizard.manager,model_export_shift_payroll_wizard,hr.group_hr_manager,1,1,1,1

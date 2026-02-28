@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mở rộng Form view của hr.department để thêm trường Mã phòng/ban -->
+    <record id="view_department_form_inherit_custom" model="ir.ui.view">
+        <field name="name">hr.department.form.inherit.custom</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm trường mã phòng/ban sau trường name -->
+            <field name="name" position="after">
+                <field name="x_department_code" placeholder="Nhập mã phòng/ban..."/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Mở rộng Tree view của hr.department để hiển thị Mã phòng/ban -->
+    <record id="view_department_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">hr.department.tree.inherit.custom</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_tree"/>
+        <field name="arch" type="xml">
+            <!-- Thêm cột mã phòng/ban sau cột name -->
+            <field name="manager_id" position="before">
+                <field name="x_department_code" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

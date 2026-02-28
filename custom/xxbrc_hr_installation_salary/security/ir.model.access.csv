@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_installation_salary_sheet_user,installation.salary.sheet user,model_installation_salary_sheet,base.group_user,1,1,1,1
+access_installation_salary_line_user,installation.salary.line user,model_installation_salary_line,base.group_user,1,1,1,1
+access_import_installation_salary_wizard_user,import.installation.salary.wizard user,model_import_installation_salary_wizard,base.group_user,1,1,1,1

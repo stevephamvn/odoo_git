@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="hr_salary_grade_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.grade.form</field>
+        <field name="model">hr.salary.grade</field>
+        <field name="arch" type="xml">
+            <form string="Bậc lương">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin chính">
+                            <field name="code"/>
+                            <field name="position"/>
+                            <field name="grade"/>
+                            <field name="coefficient"/>
+                        </group>
+                        <group string="Khác">
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="Ghi chú..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="hr_salary_grade_view_tree" model="ir.ui.view">
+        <field name="name">hr.salary.grade.tree</field>
+        <field name="model">hr.salary.grade</field>
+        <field name="arch" type="xml">
+            <list string="Danh mục bậc lương" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="position"/>
+                <field name="grade"/>
+                <field name="coefficient"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="hr_salary_grade_view_search" model="ir.ui.view">
+        <field name="name">hr.salary.grade.search</field>
+        <field name="model">hr.salary.grade</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm bậc lương">
+                <field name="code"/>
+                <field name="position"/>
+                <field name="grade"/>
+                <filter name="filter_active" string="Đang hoạt động" domain="[('active', '=', True)]"/>
+                <filter name="filter_inactive" string="Không hoạt động" domain="[('active', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_position" string="Chức vụ" context="{'group_by': 'position'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="hr_salary_grade_action" model="ir.actions.act_window">
+        <field name="name">Danh mục bậc lương</field>
+        <field name="res_model">hr.salary.grade</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_salary_grade_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bậc lương đầu tiên
+            </p>
+            <p>
+                Danh mục bậc lương cho phép bạn quản lý các mức lương theo chức vụ và bậc.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_hr_salary_grade"
+              name="Danh mục bậc lương"
+              parent="hr_contract.menu_human_resources_configuration_contract"
+              action="hr_salary_grade_action"
+              sequence="10"/>
+</odoo>

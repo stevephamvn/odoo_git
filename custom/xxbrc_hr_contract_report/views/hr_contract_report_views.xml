@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extended Contract Form View - Thêm các trường và nút In hợp đồng -->
+    <record id="hr_contract_report_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.report.form.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm nút In hợp đồng vào header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_export_contract_word" 
+                        string="In hợp đồng" 
+                        type="object" 
+                        class="btn-secondary"
+                        icon="fa-file-word-o"/>
+                <button name="action_export_contract_word_leader" 
+                        string="In hợp đồng Lãnh đạo" 
+                        type="object" 
+                        class="btn-secondary"
+                        icon="fa-file-word-o"/>
+            </xpath>
+            
+            <!-- Thêm bậc lương sau loại hợp đồng -->
+            <xpath expr="//field[@name='contract_type_id']" position="after">
+                <field name="salary_grade_id"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extended Contract List View -->
+    <record id="hr_contract_report_view_tree" model="ir.ui.view">
+        <field name="name">hr.contract.report.tree.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='contract_type_id']" position="after">
+                <field name="salary_grade_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extended Contract Search View -->
+    <record id="hr_contract_report_view_search" model="ir.ui.view">
+        <field name="name">hr.contract.report.search.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter name="filter_trial" string="Đang thử việc" domain="[('trial_date_end', '>=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_no_trial" string="Đã hết thử việc" domain="['|', ('trial_date_end', '=', False), ('trial_date_end', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_structure_type_id']" position="after">
+                <filter name="group_by_contract_type" string="Loại HĐ" context="{'group_by': 'contract_type_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

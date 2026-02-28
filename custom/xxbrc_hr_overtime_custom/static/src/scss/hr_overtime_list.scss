@@ -1,0 +1,39 @@
+/* =====================================================
+   Odoo 18 – HR Overtime Department Batch List View
+   ===================================================== */
+
+   .o_list_view.overtime_department_batch_tree {
+
+    /* 1. many2many_tags: wrap + giới hạn chiều ngang */
+    .o_field_many2many_tags {
+        max-width: 260px;
+        white-space: normal;
+
+        .o_tag {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    /* 2. Cột Tổng tiền (monetary / number) */
+    td.o_monetary_cell,
+    td.o_list_number {
+        min-width: 150px;
+        white-space: nowrap;
+        text-align: right;
+        font-weight: 600;
+    }
+
+    th.o_monetary_cell,
+    th.o_list_number {
+        min-width: 150px;
+        text-align: right;
+    }
+
+    /* 3. Badge trạng thái gọn hơn */
+    .o_field_widget.o_field_badge {
+        white-space: nowrap;
+        padding-inline: 6px;
+    }
+}

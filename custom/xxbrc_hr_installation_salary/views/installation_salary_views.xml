@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Line Form View - 3 Tabs -->
+        <record id="installation_salary_line_form_view" model="ir.ui.view">
+            <field name="name">installation.salary.line.form</field>
+            <field name="model">installation.salary.line</field>
+            <field name="arch" type="xml">
+                <form string="Chi tiết lương">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id" domain="[('company_id', '=', parent.company_id)]"/>
+                            </group>
+                            <group>
+                                <field name="tong_luong" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <!-- Tab 1: TRUYỀN HÌNH CÁP -->
+                            <page string="TRUYỀN HÌNH CÁP" name="cable_tv">
+                                <group>
+                                    <label for="sl_lap_dat_thc_analog" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dat_thc_analog" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dat_thc_analog" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_diem_phu_analog" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_diem_phu_analog" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_diem_phu_analog" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_diem_chinh_kts" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_diem_chinh_kts" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_diem_chinh_kts" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_diem_phu_kts" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_diem_phu_kts" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_diem_phu_kts" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                </group>
+                            </page>
+                            
+                            <!-- Tab 2: INTERNET -->
+                            <page string="INTERNET VÀ CÁC DỊCH VỤ GIA TĂNG" name="internet">
+                                <group>
+                                    <label for="sl_lap_dat_internet" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dat_internet" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dat_internet" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_lap_dau_kts" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dau_kts" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dau_kts" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_lap_dat_vod_android" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dat_vod_android" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dat_vod_android" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_lap_dat_kts_dvbt" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dat_kts_dvbt" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dat_kts_dvbt" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_lap_dat_phong_ks" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_lap_dat_phong_ks" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_lap_dat_phong_ks" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_trong_db" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_trong_db" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_trong_db" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_ngoai_db" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_ngoai_db" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_ngoai_db" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_thao_day_di_doi" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_thao_day_di_doi" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_thao_day_di_doi" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_internet" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_internet" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_internet" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_kts_vod" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_kts_vod" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_kts_vod" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_cai_dat_noi_mang" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_cai_dat_noi_mang" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_cai_dat_noi_mang" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_cai_dat_ngoai_mang" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_cai_dat_ngoai_mang" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_cai_dat_ngoai_mang" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                </group>
+                            </page>
+                            
+                            <!-- Tab 3: GPON -->
+                            <page string="INTERNET &amp; TRUYỀN HÌNH HẠ TẦNG GPON" name="gpon">
+                                <group>
+                                    <label for="sl_thi_cong_cap_quang" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_thi_cong_cap_quang" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_thi_cong_cap_quang" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_he_thong_truyen_hinh" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_he_thong_truyen_hinh" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_he_thong_truyen_hinh" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_he_thong_internet" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_he_thong_internet" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_he_thong_internet" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_trong_db_gpon" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_trong_db_gpon" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_trong_db_gpon" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_ngoai_db_gpon" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_ngoai_db_gpon" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_ngoai_db_gpon" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_thao_day_di_doi_gpon" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_thao_day_di_doi_gpon" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_thao_day_di_doi_gpon" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                    
+                                    <label for="sl_di_doi_internet_gpon" style="white-space: nowrap;"/>
+                                    <div class="o_row">
+                                        <field name="sl_di_doi_internet_gpon" nolabel="1" style="width: 100px;"/>
+                                        <field name="dg_di_doi_internet_gpon" nolabel="1" readonly="1" style="width: 150px;"/>
+                                    </div>
+                                </group>
+                            </page>
+                        </notebook>
+                        
+                        <field name="currency_id" invisible="1"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Line List View - Editable -->
+        <record id="installation_salary_line_list_view" model="ir.ui.view">
+            <field name="name">installation.salary.line.list</field>
+            <field name="model">installation.salary.line</field>
+            <field name="arch" type="xml">
+                <list string="Chi tiết lương">
+                    <field name="x_manhanvien" string="Mã NV" optional="show"/>
+                    <field name="employee_id" required="1" domain="[('company_id', '=', parent.company_id)]"/>
+                    <field name="tong_luong" sum="Tổng cộng" widget="monetary" readonly="1"/>
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Sheet Form View -->
+        <record id="installation_salary_sheet_form_view" model="ir.ui.view">
+            <field name="name">installation.salary.sheet.form</field>
+            <field name="model">installation.salary.sheet</field>
+            <field name="arch" type="xml">
+                <form string="Bảng tính lương Lắp đặt">
+                    <header>
+                        <button name="action_confirm" string="Xác nhận" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_done" string="Hoàn thành" 
+                                type="object" class="oe_highlight"
+                                invisible="state != 'confirmed'"/>
+                        <button name="action_draft" string="Đặt về nháp" 
+                                type="object"
+                                invisible="state == 'done'"/>
+                        <field name="state" widget="statusbar" 
+                               statusbar_visible="draft,confirmed,done"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_import_installation_salary)d" 
+                                    string="Import Excel" 
+                                    type="action" 
+                                    class="oe_stat_button" 
+                                    icon="fa-upload"
+                                    invisible="state != 'draft'"/>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <label for="month" string="Tháng/Năm"/>
+                                <div class="o_row">
+                                    <field name="month" required="1" 
+                                           readonly="state != 'draft'"/>
+                                    <span>/</span>
+                                    <field name="year" required="1" 
+                                           readonly="state != 'draft'"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"
+                                       readonly="state != 'draft'"/>
+                                <field name="total_luong" widget="monetary"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Chi tiết lương nhân viên">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="line_ids" readonly="state == 'done'"
+                                       context="{'default_sheet_id': id}"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Sheet List View -->
+        <record id="installation_salary_sheet_list_view" model="ir.ui.view">
+            <field name="name">installation.salary.sheet.list</field>
+            <field name="model">installation.salary.sheet</field>
+            <field name="arch" type="xml">
+                <list string="Bảng tính lương Lắp đặt" default_order="year desc, month desc">
+                    <field name="name"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="total_luong" widget="monetary" sum="Tổng cộng"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'done'"
+                           decoration-info="state == 'confirmed'"
+                           decoration-muted="state == 'draft'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="installation_salary_sheet_action" model="ir.actions.act_window">
+            <field name="name">Bảng tính lương Lắp đặt</field>
+            <field name="res_model">installation.salary.sheet</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem
+            id="menu_installation_salary_sheet"
+            name="Bảng tính lương Lắp đặt"
+            parent="xxbrc_hr_installation_price.menu_hr_installation_root"
+            action="installation_salary_sheet_action"
+            sequence="20"/>
+
+        <!-- Sequence -->
+        <record id="seq_installation_salary_sheet" model="ir.sequence">
+            <field name="name">Installation Salary Sheet</field>
+            <field name="code">installation.salary.sheet</field>
+            <field name="prefix">LUONG-LD</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

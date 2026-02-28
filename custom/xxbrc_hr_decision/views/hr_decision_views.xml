@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ===================== HR DECISION TYPE ===================== -->
+        <!-- Tree view for Decision Type -->
+        <record id="view_hr_decision_type_list" model="ir.ui.view">
+            <field name="name">hr.decision.type.list</field>
+            <field name="model">hr.decision.type</field>
+            <field name="arch" type="xml">
+                <list string="Loại quyết định">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form view for Decision Type -->
+        <record id="view_hr_decision_type_form" model="ir.ui.view">
+            <field name="name">hr.decision.type.form</field>
+            <field name="model">hr.decision.type</field>
+            <field name="arch" type="xml">
+                <form string="Loại quyết định">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ===================== HR DECISION ===================== -->
+        <!-- Tree/List view for Decision -->
+        <record id="view_hr_decision_list" model="ir.ui.view">
+            <field name="name">hr.decision.list</field>
+            <field name="model">hr.decision</field>
+            <field name="arch" type="xml">
+                <list string="Danh sách quyết định" default_order="date_sign desc">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name" string="Mã phiếu" optional="hide"/>
+                    <field name="decision_number" string="Số quyết định"/>
+                    <field name="date_sign" string="Ngày ký"/>
+                    <field name="date_effective" string="Ngày có hiệu lực"/>
+                    <field name="date_expiry" string="Ngày hết hiệu lực" optional="show"/>
+                    <field name="type_id" string="Loại quyết định"/>
+                    <field name="job_id" string="Chức danh" optional="show"/>
+                    <field name="summary" string="Trích yếu"/>
+                    <button type="object" name="action_download_attachment" 
+                            string="Tải file"
+                            icon="fa-download" 
+                            title="Tải file quyết định"
+                            class="btn-link"
+                            invisible="not scan_attachment_ids"/>
+                    <field name="scan_attachment_ids" column_invisible="1"/>
+                    <field name="state" string="Trạng thái" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-danger="state == 'cancelled'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form view for Decision -->
+        <record id="view_hr_decision_form" model="ir.ui.view">
+            <field name="name">hr.decision.form</field>
+            <field name="model">hr.decision</field>
+            <field name="arch" type="xml">
+                <form string="Quyết định nhân sự">
+                    <header>
+                        <button name="action_confirm" string="Xác nhận" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_cancel" string="Hủy" type="object" invisible="state != 'draft'"/>
+                        <button name="action_set_draft" string="Đặt lại nháp" type="object" invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                    </header>
+                    <sheet>
+                        <!-- <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div> -->
+                        <div class="oe_edit_only">
+                            <label for="type_id"/>
+                            <field name="type_id"/>
+                            <field name="type_code" invisible="1"/>
+                        </div>
+                        <group>
+                            <group string="Thông tin quyết định">
+                                <field name="decision_number"/>
+                                
+                                <field name="company_currency_id" invisible="1"/>
+                                <!-- <field name="job_id" invisible="type_code != 'QD_BO_NHIEM'" options="{'no_create': True}"/> -->          
+                                <field name="date_sign"/>
+                                <field name="date_effective"/>
+                                <field name="date_expiry"/>
+                            </group>
+                            <!-- <group string="Phạm vi áp dụng">
+                                <field name="scope" widget="radio"/>
+                                <field name="employee_ids" widget="many2many_tags" invisible="scope not in ['individual', 'both']"/>
+                                <field name="department_ids" widget="many2many_tags" invisible="scope not in ['collective', 'both']"/>
+                            </group> -->
+                            <group string="Thông tin chi tiết">
+                                <field name="company_id"/>
+                                <field name="job_id"/>    
+                                <field name="scope" invisible="1"/>
+                                <field name="employee_ids" widget="many2many_tags"/>
+                                <field name="salary_grade" 
+                                       invisible="type_code not in ['QD_BO_NHIEM', 'QD_NANG_LUONG', 'QD_DIEU_DONG']"/>
+                                <field name="salary_level" 
+                                       invisible="type_code not in ['QD_BO_NHIEM', 'QD_NANG_LUONG', 'QD_DIEU_DONG']"
+                                       widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                <field name="concurrent_salary" 
+                                       invisible="type_code != 'QD_KIEM_NHIEM'"
+                                       widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                            </group>
+                        </group>
+                        <group string="Trích yếu">
+                            <field name="summary" nolabel="1" placeholder="Nhập trích yếu quyết định..."/>
+                        </group>
+                        <group string="Tài liệu đính kèm">
+                            <field name="scan_attachment_ids" widget="many2many_binary" string="Bản scan quyết định đã ký"/>
+                            <field name="appendix_attachment_ids" widget="many2many_binary" string="Tài liệu đính kèm"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view for Decision -->
+        <record id="view_hr_decision_search" model="ir.ui.view">
+            <field name="name">hr.decision.search</field>
+            <field name="model">hr.decision</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm quyết định">
+                    <field name="name"/>
+                    <field name="decision_number"/>
+                    <field name="summary"/>
+                    <field name="type_id"/>
+                    <field name="employee_ids"/>
+                    <field name="department_ids"/>
+                    <filter name="filter_draft" string="Nháp" domain="[('state', '=', 'draft')]"/>
+                    <filter name="filter_confirmed" string="Đã xác nhận" domain="[('state', '=', 'confirmed')]"/>
+                    <filter name="filter_cancelled" string="Đã hủy" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter name="filter_individual" string="Cá nhân" domain="[('scope', '=', 'individual')]"/>
+                    <filter name="filter_collective" string="Tập thể" domain="[('scope', '=', 'collective')]"/>
+                    <filter name="filter_both" string="Cả cá nhân và tập thể" domain="[('scope', '=', 'both')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter name="group_by_type" string="Loại quyết định" context="{'group_by': 'type_id'}"/>
+                        <filter name="group_by_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                        <filter name="group_by_scope" string="Phạm vi" context="{'group_by': 'scope'}"/>
+                        <filter name="group_by_date" string="Ngày ký" context="{'group_by': 'date_sign:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

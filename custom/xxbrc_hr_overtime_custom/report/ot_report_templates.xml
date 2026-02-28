@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="ot_report_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="docset">
+        <t t-set="o" t-value="docset"/>
+      </t>
+      <!-- Force Unicode-safe font to avoid broken Vietnamese in PDF -->
+      <style type="text/css">
+        * { font-family: "Calibri", "Helvetica", sans-serif !important; }
+        h2 { font-family: "Calibri", "Helvetica", sans-serif !important; }
+      </style>
+      <div class="page">
+        <h2 style="text-align:center">Báo cáo Tổng hợp OT</h2>
+        <table class="table table-sm" style="width:100%; border-collapse: collapse;" border="1">
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>NV</th>
+              <th>Phòng ban</th>
+              <th>Kỳ OT</th>
+              <th>Giờ OT</th>
+              <th>Loại OT</th>
+              <th>Đơn giá giờ</th>
+              <th>Thành tiền</th>
+              <th>Người duyệt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <t t-foreach="docs" t-as="o">
+              <tr>
+                <td><span t-esc="o.name"/></td>
+                <td><span t-esc="o.employee_id.name"/></td>
+                <td><span t-esc="o.department_id.name"/></td>
+                <td><span t-esc="('%s/%s' % (o.payroll_period or '', o.payroll_year or ''))"/></td>
+                <td><span t-esc="o.hours"/></td>
+                <td><span t-esc="(o.ot_category_detail_id and o.ot_category_detail_id.name) or (o.ot_type_id and o.ot_type_id.name)"/></td>
+                <td><span t-esc="o.hourly_wage"/></td>
+                <td><span t-esc="o.amount"/></td>
+                <td><span t-esc="o.create_uid.name"/></td>
+              </tr>
+            </t>
+          </tbody>
+        </table>
+      </div>
+    </t>
+  </template>
+
+  <report
+      id="action_report_ot"
+      model="hr.overtime"
+      string="OT Report"
+      report_type="qweb-pdf"
+      name="hr_overtime_custom.ot_report"
+      file="hr_overtime_custom.ot_report"
+      attachment="(object.name or 'OT_Report') + '.pdf'"/>
+
+  <template id="ot_sport_report_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="docset">
+        <t t-set="o" t-value="docset"/>
+      </t>
+      <!-- Force Unicode-safe font to avoid broken Vietnamese in PDF -->
+      <style type="text/css">
+        * { font-family: "Calibri", "Helvetica", sans-serif !important; }
+        h2 { font-family: "Calibri", "Helvetica", sans-serif !important; }
+        .table-responsive { overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; font-size: 12px; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+      </style>
+      <div class="page">
+        <h2 style="text-align:center">Bảng Thanh Toán Phòng Thể Thao</h2>
+        <div style="margin-bottom: 20px;">
+          <strong>Số chứng từ:</strong> <span t-esc="o.name"/><br/>
+          <strong>Công ty:</strong> <span t-esc="o.company_id.name"/><br/>
+          <strong>Phòng/Ban:</strong>
+          <t t-foreach="o.department_ids" t-as="dept">
+            <span t-esc="dept.name"/>
+            <t t-if="not dept_last">, </t>
+          </t><br/>
+          <strong>Năm:</strong> <span t-esc="o.payroll_year"/><br/>
+          <strong>Tháng:</strong>
+          <t t-foreach="o.payroll_period_ids" t-as="period">
+            <span t-esc="period.name"/>
+            <t t-if="not period_last">, </t>
+          </t><br/>
+          <strong>Tổng tiền:</strong> <span t-esc="o.total_amount" t-options='{"widget": "monetary", "display_currency": "VND"}'/>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <!-- ROW 1: HEADER CẤP 1 (CHƯƠNG TRÌNH) -->
+            <tr>
+              <th rowspan="4">STT</th>
+              <th rowspan="4">HỌ VÀ TÊN</th>
+              <th colspan="6">A. CHƯƠNG TRÌNH THỂ THAO TRỰC TIẾP</th>
+              <th colspan="8">B. CHƯƠNG TRÌNH BẢN TIN CUỐI TUẦN</th>
+              <th colspan="12">C. CHƯƠNG TRÌNH TRƯỚC, GIỮA VÀ SAU TRẬN ĐẤU</th>
+              <th colspan="2">D. CT TALK SHOW</th>
+              <th rowspan="4">TỔNG CỘNG CT</th>
+              <th rowspan="4">Thực nhận CT A</th>
+              <th rowspan="4">Thực nhận CT B</th>
+              <th rowspan="4">Thực nhận CT C</th>
+              <th rowspan="4">CT Talk Show (D)</th>
+              <th rowspan="4">TỔNG THỰC NHẬN</th>
+              <th rowspan="4">TÀI KHOẢN VIETINBANK</th>
+            </tr>
+            <!-- ROW 2: HEADER CẤP 2 (VAI TRÒ) -->
+            <tr>
+              <!-- CT A -->
+              <th colspan="4">BLV</th>
+              <th colspan="2" rowspan="2">KỸ THUẬT, THU DỰNG</th>
+              <!-- CT B -->
+              <th colspan="2">BIÊN TẬP VIÊN</th>
+              <th colspan="2">KỸ THUẬT VIÊN</th>
+              <th colspan="2">DẪN CHƯƠNG TRÌNH - MC</th>
+              <th colspan="2">QUAY PHIM</th>
+              <!-- CT C -->
+              <th colspan="2">ĐẠO DIỄN</th>
+              <th colspan="2">TRỢ LÝ</th>
+              <th colspan="2">MC</th>
+              <th colspan="2">QUAY PHIM</th>
+              <th colspan="2">KỸ THUẬT VIÊN</th>
+              <th colspan="2">BIÊN TẬP VIÊN</th>
+              <!-- CT D -->
+              <th colspan="2">BLV, BTV</th>
+            </tr>
+            <!-- ROW 3: HEADER CẤP 3  -->
+            <tr>
+              <th colspan="2">BÓNG ĐÁ</th>
+              <th colspan="2">CẦU LÔNG</th>
+            </tr>
+            <!-- ROW 4: HEADER CẤP 4 (LOẠI NGÀY / LOẠI CA) -->
+            <tr>
+              <!-- CT A -->
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <!-- CT B -->
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <!-- CT C -->
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <th>Ngày thường</th>
+              <th>Ngày lễ</th>
+              <!-- CT D -->
+              <th>Trong giờ</th>
+              <th>Ngoài giờ</th>
+            </tr>
+            <!-- Data rows -->
+            <t t-set="stt" t-value="1"/>
+            <t t-foreach="o.line_sport_ids" t-as="line">
+              <tr>
+                <td><span t-esc="stt"/></td>
+                <td style="text-align: left;"><span t-esc="line.employee_id.name"/></td>
+                <!-- CT A -->
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'BLV_BONGDA' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'BLV_BONGDA' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'BLV_CAULONG' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'BLV_CAULONG' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'KYTHUAT_THU_DUNG' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_A' and line.role_id.code == 'KYTHUAT_THU_DUNG' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <!-- CT B -->
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'BIENTAPVIEN' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'BIENTAPVIEN' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'KYTHUATVIEN' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'KYTHUATVIEN' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'DAN_CHUONGTRINH' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'DAN_CHUONGTRINH' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'QUAY_PHIM' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_B' and line.role_id.code == 'QUAY_PHIM' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <!-- CT C -->
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'DAO_DIEN' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'DAO_DIEN' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'TRO_LY' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'TRO_LY' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'MC' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'MC' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'QUAY_PHIM_C' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'QUAY_PHIM_C' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'KYTHUATVIEN_C' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'KYTHUATVIEN_C' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'BIENTAPVIEN_C' and line.day_type_id.code == 'NGAY_THUONG'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_C' and line.role_id.code == 'BIENTAPVIEN_C' and line.day_type_id.code == 'NGAY_LE'"><span t-esc="line.amount"/></t></td>
+                <!-- CT D -->
+                <td><t t-if="line.program_id.code == 'CT_D' and line.role_id.code == 'BLV_BTV' and line.day_type_id.code == 'TRONG_GIO'"><span t-esc="line.amount"/></t></td>
+                <td><t t-if="line.program_id.code == 'CT_D' and line.role_id.code == 'BLV_BTV' and line.day_type_id.code == 'NGOAI_GIO'"><span t-esc="line.amount"/></t></td>
+                <!-- TỔNG CỘNG CT -->
+                <td><span t-esc="line.amount"/></td>
+                <!-- Các cột thực nhận - tạm thời để trống -->
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <t t-set="stt" t-value="stt + 1"/>
+            </t>
+          </table>
+        </div>
+      </div>
+    </t>
+  </template>
+
+  <report
+      id="action_report_ot_sport"
+      model="hr.overtime.department.batch"
+      string="Bảng Thanh Toán Phòng Thể Thao"
+      report_type="qweb-pdf"
+      name="hr_overtime_custom.ot_sport_report"
+      file="hr_overtime_custom.ot_sport_report"
+      attachment="(object.name or 'Sport_Report') + '.pdf'"/>
+</odoo>

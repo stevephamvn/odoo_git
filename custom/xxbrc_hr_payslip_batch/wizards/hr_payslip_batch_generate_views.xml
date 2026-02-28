@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Result Wizard Form View -->
+        <record id="view_hr_payslip_batch_generate_result_form" model="ir.ui.view">
+            <field name="name">hr.payslip.batch.generate.result.form</field>
+            <field name="model">hr.payslip.batch.generate.result</field>
+            <field name="arch" type="xml">
+                <form string="Kết quả tạo phiếu lương">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <i class="fa fa-check-circle" style="color: #28a745;"/> Kết quả tạo phiếu lương
+                            </h1>
+                        </div>
+                        
+                        <!-- Summary Statistics -->
+                        <group>
+                            <group>
+                                <div class="row">
+                                    <div class="col-4 text-center" style="padding: 15px; background-color: #e8f5e9; border-radius: 8px; margin: 5px;">
+                                        <div style="font-size: 32px; font-weight: bold; color: #2e7d32;">
+                                            <field name="success_count" readonly="1" nolabel="1"/>
+                                        </div>
+                                        <div style="color: #555; font-size: 14px; margin-top: 5px;">
+                                            <i class="fa fa-check"/> Thành công
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-4 text-center" style="padding: 15px; background-color: #ffebee; border-radius: 8px; margin: 5px;">
+                                        <div style="font-size: 32px; font-weight: bold; color: #c62828;">
+                                            <field name="failed_count" readonly="1" nolabel="1"/>
+                                        </div>
+                                        <div style="color: #555; font-size: 14px; margin-top: 5px;">
+                                            <i class="fa fa-times"/> Thất bại
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-4 text-center" style="padding: 15px; background-color: #e3f2fd; border-radius: 8px; margin: 5px;">
+                                        <div style="font-size: 32px; font-weight: bold; color: #1565c0;">
+                                            <field name="total_count" readonly="1" nolabel="1"/>
+                                        </div>
+                                        <div style="color: #555; font-size: 14px; margin-top: 5px;">
+                                            <i class="fa fa-users"/> Tổng số
+                                        </div>
+                                    </div>
+                                </div>
+                            </group>
+                        </group>
+                        
+                        <!-- Success List -->
+                        <group string="✅ Nhân viên tạo thành công" invisible="not success_employees">
+                            <field name="success_employees" 
+                                   nolabel="1" 
+                                   widget="text"
+                                   style="background-color: #f1f8f4; border: 1px solid #c3e6cb; border-radius: 5px; padding: 10px; font-family: monospace; white-space: pre-wrap;"/>
+                        </group>
+                        
+                        <!-- Failed List -->
+                        <group string="❌ Nhân viên thất bại (Chi tiết lỗi)" invisible="not failed_employees">
+                            <field name="failed_employees" 
+                                   nolabel="1" 
+                                   widget="text"
+                                   style="background-color: #fff3cd; border: 1px solid #f5c6cb; border-radius: 5px; padding: 10px; font-family: monospace; white-space: pre-wrap; color: #721c24;"/>
+                        </group>
+                        
+                        <field name="payslip_ids" invisible="1"/>
+                    </sheet>
+                    
+                    <footer>
+                        <button name="action_view_payslips" 
+                                string="Xem phiếu lương" 
+                                type="object" 
+                                class="btn-primary"
+                                invisible="not payslip_ids"
+                                data-hotkey="v"/>
+                        <button string="Đóng" 
+                                class="btn-secondary" 
+                                special="cancel"
+                                data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Wizard Form View -->
+        <record id="view_hr_payslip_batch_generate_form" model="ir.ui.view">
+            <field name="name">hr.payslip.batch.generate.form</field>
+            <field name="model">hr.payslip.batch.generate</field>
+            <field name="arch" type="xml">
+                <form string="Batch Generate Payslips">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <i class="fa fa-users"/> Tạo phiếu lương tự động
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group string="Thông tin bắt buộc">
+                                <field name="company_id" 
+                                       options="{'no_create': True, 'no_open': True}"
+                                       groups="base.group_multi_company"/>
+                                
+                                <field name="payroll_month" 
+                                       string="Chọn ngày trong tháng"
+                                       placeholder="Chọn 1 ngày bất kỳ trong tháng..."
+                                       help="Chọn bất kỳ ngày nào trong tháng (vd: 15/11/2025), hệ thống sẽ tự động tính cả tháng"/>
+                                
+                                <label for="payroll_month_display" string="Tháng lương"/>
+                                <div>
+                                    <field name="payroll_month_display" 
+                                           readonly="1" 
+                                           class="oe_inline"
+                                           style="font-size: 18px; font-weight: bold; color: #00a09d;"/>
+                                </div>
+                                
+                                <label for="date_from" string="Kỳ lương chi tiết"/>
+                                <div class="o_row">
+                                    <field name="date_from" readonly="1" class="oe_inline" style="font-weight: 500;"/> 
+                                    <span class="oe_inline" style="margin: 0 8px;"> đến </span>
+                                    <field name="date_to" readonly="1" class="oe_inline" style="font-weight: 500;"/>
+                                </div>
+                            </group>
+                            
+                            <group string="Tùy chọn">
+                                <field name="auto_compute" 
+                                       widget="boolean_toggle"
+                                       help="Automatically compute payslips after creation"/>
+                                
+                                <field name="auto_confirm" 
+                                       widget="boolean_toggle"
+                                       invisible="not auto_compute"
+                                       help="Automatically confirm payslips after computation"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Nhân viên">
+                            <field name="employee_ids" 
+                                   widget="many2many_tags"
+                                   options="{'no_create': True, 'color_field': 'color'}"
+                                   placeholder="Leave empty to generate for all employees with valid contracts..."
+                                   nolabel="1"/>
+                        </group>
+                        
+                        <group>
+                            <div class="alert alert-info" role="alert" style="margin-bottom: 0;">
+                                <i class="fa fa-info-circle"/> 
+                                <strong>Lưu ý:</strong>
+                                <ul style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;">
+                                    <li><strong>Chọn bất kỳ ngày nào</strong> trong tháng (vd: 15/11/2025) → Hệ thống tự động lấy <strong>cả tháng 11/2025</strong></li>
+                                    <li>Kỳ lương sẽ tự động tính từ <strong>ngày đầu đến ngày cuối tháng</strong></li>
+                                    <li>Hệ thống sẽ tự động lấy <strong>Cấu trúc lương</strong> từ hợp đồng của từng nhân viên</li>
+                                    <li>Chỉ tạo phiếu lương cho nhân viên có hợp đồng hợp lệ trong kỳ đã chọn</li>
+                                    <li>Dự kiến tạo cho <strong><field name="employee_count" readonly="1" class="oe_inline" style="font-weight: bold; color: #00a09d;"/></strong> nhân viên</li>
+                                    <li>Ngày công và OT được tính tự động từ dữ liệu chấm công</li>
+                                </ul>
+                            </div>
+                        </group>
+                    </sheet>
+                    
+                    <footer>
+                        <button name="action_generate_payslips" 
+                                string="Tạo Phiếu Lương" 
+                                type="object" 
+                                class="btn-primary"
+                                data-hotkey="q"/>
+                        <button string="Hủy" 
+                                class="btn-secondary" 
+                                special="cancel"
+                                data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action to open wizard -->
+        <record id="action_hr_payslip_batch_generate" model="ir.actions.act_window">
+            <field name="name">Tạo phiếu lương tự động</field>
+            <field name="res_model">hr.payslip.batch.generate</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <!-- Menu item -->
+        <menuitem 
+            id="menu_hr_payslip_batch_generate"
+            name="Generate Payslips (Batch)"
+            parent="om_hr_payroll.menu_hr_payroll_root"
+            action="action_hr_payslip_batch_generate"
+            sequence="17"/>
+            
+    </data>
+</odoo>

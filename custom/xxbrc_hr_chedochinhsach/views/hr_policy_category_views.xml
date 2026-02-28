@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="hr_policy_category_view_tree" model="ir.ui.view">
+        <field name="name">hr.policy.category.view.tree</field>
+        <field name="model">hr.policy.category</field>
+        <field name="arch" type="xml">
+            <list string="Danh mục Chính sách">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="policy_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="value_type"/>
+                <field name="value"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="hr_policy_category_view_form" model="ir.ui.view">
+        <field name="name">hr.policy.category.view.form</field>
+        <field name="model">hr.policy.category</field>
+        <field name="arch" type="xml">
+            <form string="Danh mục Chính sách">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <widget name="web_ribbon" title="Lưu trữ" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Tên chính sách..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="policy_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Thời gian áp dụng">
+                        <group>
+                            <field name="date_from"/>
+                        </group>
+                        <group>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group string="Giá trị áp dụng">
+                        <group>
+                            <field name="value_type"/>
+                            <field name="value"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="value_type != 'amount'"/>
+                        </group>
+                    </group>
+                    <group string="Chức vụ áp dụng">
+                        <field name="job_ids" widget="many2many_tags" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Mô tả">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="hr_policy_category_view_search" model="ir.ui.view">
+        <field name="name">hr.policy.category.view.search</field>
+        <field name="model">hr.policy.category</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Chính sách">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="policy_type"/>
+                <separator/>
+                <filter string="Ốm đau" name="filter_sick" domain="[('policy_type', '=', 'sick')]"/>
+                <filter string="Thai sản" name="filter_maternity" domain="[('policy_type', '=', 'maternity')]"/>
+                <filter string="Hiếu" name="filter_bereavement" domain="[('policy_type', '=', 'bereavement')]"/>
+                <filter string="Hỷ" name="filter_wedding" domain="[('policy_type', '=', 'wedding')]"/>
+                <filter string="Khác" name="filter_other" domain="[('policy_type', '=', 'other')]"/>
+                <separator/>
+                <filter string="Lưu trữ" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Loại chế độ" name="group_policy_type" context="{'group_by': 'policy_type'}"/>
+                    <filter string="Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="hr_policy_category_action" model="ir.actions.act_window">
+        <field name="name">Danh mục Chính sách</field>
+        <field name="res_model">hr.policy.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo danh mục chính sách chế độ mới
+            </p>
+            <p>
+                Quản lý các loại chính sách chế độ như ốm đau, thai sản, hiếu hỷ...
+            </p>
+        </field>
+    </record>
+</odoo>

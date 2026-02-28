@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- LIST VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_location_doc_list" model="ir.ui.view">
+        <field name="name">hr.location.doc.list</field>
+        <field name="model">hr.location.doc</field>
+        <field name="arch" type="xml">
+            <list string="Vị trí Hồ sơ Tài liệu">
+                <field name="name"/>
+                <field name="location_category_id" optional="show"/>
+                <field name="company_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="employee_id" optional="show"/>
+                <field name="document_count" sum="Tổng"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- FORM VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_location_doc_form" model="ir.ui.view">
+        <field name="name">hr.location.doc.form</field>
+        <field name="model">hr.location.doc</field>
+        <field name="arch" type="xml">
+            <form string="Vị trí Hồ sơ Tài liệu">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Tên vị trí..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin vị trí">
+                            <field name="location_category_id" options="{'no_create': True}"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="department_id" 
+                                   options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id)]"/>
+                            <field name="employee_id" 
+                                   options="{'no_create': True}"
+                                   domain="[('department_id', '=', department_id)]"/>
+                        </group>
+                        <group string="Số liệu">
+                            <field name="document_count"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Mô tả">
+                        <field name="description" nolabel="1" 
+                               placeholder="Ghi chú về vị trí lưu trữ..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- SEARCH VIEW -->
+    <!-- ========================================== -->
+    <record id="view_hr_location_doc_search" model="ir.ui.view">
+        <field name="name">hr.location.doc.search</field>
+        <field name="model">hr.location.doc</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Vị trí Hồ sơ">
+                <field name="name"/>
+                <field name="location_category_id"/>
+                <field name="company_id"/>
+                <field name="department_id"/>
+                <field name="employee_id"/>
+                <separator/>
+                <filter name="filter_active" string="Đang hoạt động" domain="[('active', '=', True)]"/>
+                <filter name="filter_inactive" string="Ngưng hoạt động" domain="[('active', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_company" string="Công ty" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_department" string="Phòng ban" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_employee" string="Nhân viên" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- ACTION -->
+    <!-- ========================================== -->
+    <record id="action_hr_location_doc" model="ir.actions.act_window">
+        <field name="name">Vị trí Hồ sơ Tài liệu</field>
+        <field name="res_model">hr.location.doc</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hr_location_doc_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo vị trí hồ sơ tài liệu đầu tiên
+            </p>
+            <p>
+                Quản lý vị trí lưu trữ hồ sơ tài liệu của nhân viên theo công ty, phòng ban.
+            </p>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- MENU: Nhân viên > Nhân viên > Vị trí Hồ sơ tài liệu -->
+    <!-- ========================================== -->
+    <menuitem id="menu_hr_location_doc"
+              name="Vị trí Hồ sơ Tài liệu"
+              parent="hr.menu_hr_employee_payroll"
+              action="action_hr_location_doc"
+              sequence="50"/>
+
+</odoo>

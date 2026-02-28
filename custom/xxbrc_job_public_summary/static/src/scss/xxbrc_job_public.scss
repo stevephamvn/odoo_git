@@ -1,0 +1,61 @@
+/* Wrapper spacing */
+.xxbrc-job-summary-wrap {
+    padding: 24px 0 8px 0;
+  }
+  
+  /* Card look */
+  .xxbrc-job-summary-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+  }
+  
+  /* Title */
+  .xxbrc-job-summary-title {
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0 0 14px 0;
+  }
+  
+  /* Content typography */
+  .xxbrc-job-summary-content {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(0,0,0,.78);
+  }
+  
+  /* Make lists look nice */
+  .xxbrc-job-summary-content ul,
+  .xxbrc-job-summary-content ol {
+    padding-left: 1.2rem;
+    margin: 10px 0 0 0;
+  }
+  
+  .xxbrc-job-summary-content li {
+    margin: 6px 0;
+  }
+  
+  /* Improve dash-like lines if user typed "- ..." in HTML */
+  .xxbrc-job-summary-content p {
+    margin: 0 0 10px 0;
+  }
+  
+  /* Empty state */
+  .xxbrc-job-empty {
+    margin: 0;
+    color: rgba(0,0,0,.55);
+    font-style: italic;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .xxbrc-job-summary-card {
+      padding: 16px 14px;
+      border-radius: 14px;
+    }
+    .xxbrc-job-summary-title {
+      font-size: 18px;
+    }
+  }

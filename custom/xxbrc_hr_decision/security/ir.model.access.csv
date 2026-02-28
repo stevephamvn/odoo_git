@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_decision_type_user,access.hr.decision.type.user,model_hr_decision_type,base.group_user,1,1,1,1
+access_hr_decision_user,access.hr.decision.user,model_hr_decision,base.group_user,1,1,1,1

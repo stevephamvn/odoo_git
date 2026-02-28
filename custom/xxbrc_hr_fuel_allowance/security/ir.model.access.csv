@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fuel_allowance_sheet_user,fuel.allowance.sheet user,model_fuel_allowance_sheet,base.group_user,1,1,1,1
+access_fuel_allowance_line_user,fuel.allowance.line user,model_fuel_allowance_line,base.group_user,1,1,1,1
+access_import_fuel_allowance_wizard_user,import.fuel.allowance.wizard user,model_import_fuel_allowance_wizard,base.group_user,1,1,1,1
+access_import_fuel_allowance_error_wizard_user,import.fuel.allowance.error.wizard user,model_import_fuel_allowance_error_wizard,base.group_user,1,1,1,1

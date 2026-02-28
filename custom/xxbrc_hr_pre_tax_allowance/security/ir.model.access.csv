@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pre_tax_allowance_user,pre.tax.allowance.user,model_pre_tax_allowance,base.group_user,1,1,1,1
+access_pre_tax_allowance_manager,pre.tax.allowance.manager,model_pre_tax_allowance,base.group_system,1,1,1,1

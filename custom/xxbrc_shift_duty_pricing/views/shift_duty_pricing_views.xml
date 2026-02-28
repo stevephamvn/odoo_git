@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View (thay vì Tree View) -->
+    <record id="view_shift_duty_pricing_tree" model="ir.ui.view">
+        <field name="name">shift.duty.pricing.tree</field>
+        <field name="model">shift.duty.pricing</field>
+        <field name="arch" type="xml">
+            <list string="Đơn giá ca trực">
+                <field name="company_id" readonly="1"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="shift_evening_4h_fuel" string="Ca 17h-21h (Xăng)" optional="hide"/>
+                <field name="shift_evening_4h_duty" string="Ca 17h-21h (Trực)" optional="hide"/>
+                <field name="shift_sunday_fuel" string="Ca CN (Xăng)" optional="hide"/>
+                <field name="shift_sunday_duty" string="Ca CN (Trực)" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_shift_duty_pricing_form" model="ir.ui.view">
+        <field name="name">shift.duty.pricing.form</field>
+        <field name="model">shift.duty.pricing</field>
+        <field name="arch" type="xml">
+            <form string="Đơn giá ca trực">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" invisible="1"/>
+                            <span class="text-muted">Đơn giá ca trực</span>
+                        </h1>
+                    </div>
+
+                    <group name="main_info">
+                        <group name="basic_info" string="Thông tin cơ bản">
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group name="date_info" string="Thời gian hiệu lực">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Đơn giá ca trực" name="shift_pricing">
+                            <group>
+                                <group string="Ca tối 17h → 21h (4 giờ/ca)" name="shift_1" class="o_group_shift_1">
+                                    <field name="shift_evening_4h_fuel" 
+                                           string="Phụ cấp xăng xe"/>
+                                    <field name="shift_evening_4h_duty" 
+                                           string="Đơn giá trực"/>
+                                </group>
+
+                                <group string="Ngày CN (7h/ca) 2 ca" name="shift_2" class="o_group_shift_2">
+                                    <field name="shift_sunday_fuel" 
+                                           string="Phụ cấp xăng xe"/>
+                                    <field name="shift_sunday_duty" 
+                                           string="Đơn giá trực"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <group string="Ca tối 10.5h (21H → 7H30 sáng)" name="shift_3" class="o_group_shift_3">
+                                    <field name="shift_night_10_5h_fuel" 
+                                           string="Phụ cấp xăng xe"/>
+                                    <field name="shift_night_10_5h_duty" 
+                                           string="Đơn giá trực"/>
+                                </group>
+
+                                <group string="Ca tối 14.5h (17h → 7h hôm sau)" name="shift_4" class="o_group_shift_4">
+                                    <field name="shift_evening_14_5h_fuel" 
+                                           string="Phụ cấp xăng xe"/>
+                                    <field name="shift_evening_14_5h_duty" 
+                                           string="Đơn giá trực"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Ghi chú" name="notes">
+                            <field name="note" placeholder="Thêm ghi chú..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_shift_duty_pricing_search" model="ir.ui.view">
+        <field name="name">shift.duty.pricing.search</field>
+        <field name="model">shift.duty.pricing</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm đơn giá ca trực">
+                <field name="company_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                
+                <filter string="Hiệu lực hiện tại" name="filter_current" 
+                        domain="[('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')), 
+                                ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Sắp hết hạn" name="filter_expiring" 
+                        domain="[('date_to', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                ('date_to', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="Công ty" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Ngày hiệu lực" name="group_date_from" context="{'group_by': 'date_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_shift_duty_pricing" model="ir.actions.act_window">
+        <field name="name">Đơn giá ca trực</field>
+        <field name="res_model">shift.duty.pricing</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_shift_duty_pricing_search"/>
+        <field name="context">{
+            'search_default_filter_current': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo đơn giá ca trực mới
+            </p>
+            <p>
+                Quản lý đơn giá cho các ca trực khác nhau theo công ty và thời gian hiệu lực.
+            </p>
+        </field>
+    </record>
+
+</odoo>

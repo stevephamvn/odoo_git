@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_hr_overtime_department_batch_tree" model="ir.ui.view">
+    <field name="name">hr.overtime.department.batch.tree</field>
+    <field name="model">hr.overtime.department.batch</field>
+    <field name="arch" type="xml">
+      <list class="overtime_department_batch_tree">
+        <field name="name"/>
+        <!-- <field name="company_id"/> -->
+        <field name="department_ids" widget="many2many_tags" options="{'limit': 2}"/>
+        <field name="payroll_period_ids" widget="many2many_tags" options="{'limit': 1}"/>
+        <field name="payroll_year"/>
+        <field name="calc_type"/>
+        <!-- <field name="film_name"/> -->
+        <field name="total_amount"
+          widget="monetary"
+          sum="Tổng tiền"
+          readonly="1"
+          class="text-o_col_total_amount text-end"/>
+          <field name="currency_id" readonly="1" column_invisible="1"/>
+        <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'confirmed'" decoration-muted="state == 'draft'"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_overtime_department_batch_form" model="ir.ui.view">
+    <field name="name">hr.overtime.department.batch.form</field>
+    <field name="model">hr.overtime.department.batch</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_confirm" string="Xác nhận" type="object"
+            class="btn-primary"
+            invisible="state != 'draft'"/>
+          <button name="action_post" string="Vào lương" type="object"
+            class="btn-success"
+            invisible="state != 'confirmed'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,posted"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <!-- <field name="company_id"/> -->
+              <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </group>
+            <group>
+              <field name="payroll_year"/>
+              <field name="payroll_period_ids" widget="many2many_tags"/>
+              <field name="calc_type"/>              
+              <field name="film_name" invisible="calc_type != 'he_so_phim'"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Nhập chi tiết nhân viên" name="input_lines">
+              <style>
+                .o_list_table tbody tr td .o_input_dropdown,
+                .o_list_table tbody tr td .ui-autocomplete,
+                .o_list_table tbody tr td .o_input,
+                .o_list_table tbody tr td .o_field_many2one {
+                  z-index: 99999 !important;
+                  position: relative;
+                }
+                .o_list_table tbody tr.editing {
+                  z-index: 10000 !important;
+                  position: relative;
+                }
+                .o_list_table tbody tr.editing td {
+                  background-color: white;
+                  position: relative;
+                  z-index: 10000 !important;
+                }
+                .o_list_table tbody tr.editing td .o_input_dropdown,
+                .o_list_table tbody tr.editing td .ui-autocomplete {
+                  z-index: 99999 !important;
+                  position: absolute !important;
+                }
+                .o_list_view .o_list_table {
+                  overflow: visible !important;
+                }
+                .o_list_view .table-responsive {
+                  overflow: visible !important;
+                }
+                .o_list_view {
+                  overflow: visible !important;
+                }
+              </style>
+              <field name="line_ids" nolabel="1"  invisible="calc_type == 'he_so_thethao'">
+                <list editable="bottom" create="1" delete="1" class="overtime_line_tree" options="{'column_invisible': []}">
+                  <field name="employee_id" domain="[('department_id', 'in', parent.department_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                  <field name="job_id" readonly="1"/>
+                  <field name="ot_category_detail_id" options="{'no_open': True}"/>
+                  <field name="value"/>
+                  <field name="total_salary"
+                      string="Tổng lương"
+                      class="o_col_total_salary"
+                      readonly="1"/>
+                  <field name="ot_value" readonly="1"/>
+                  <!-- <field name="hourly_wage" readonly="1"/> -->
+                        <field name="amount"
+                      readonly="1"/>
+                 <field name="currency_id" readonly="1" column_invisible="1" style="display: none !important;"/>
+                </list>
+                <form>
+                  <sheet>
+                    <group>
+                      
+                        <field name="employee_id" domain="[('department_id', 'in', parent.department_ids)]" options="{'no_create': True}"/>
+                        <field name="job_id" readonly="1"/>
+                        <field name="ot_category_detail_id"/>
+                        <field name="value"/>
+                        <field name="total_salary"
+                          string="Tổng lương"
+                     
+                          readonly="1"
+                          class="o_col_total_salary"/>
+                        <field name="ot_value" string="Định mức" readonly="1"/>
+                        <!-- <field name="hourly_wage" readonly="1"/> -->
+                        <field name="amount" readonly="1"/>
+                       <field name="currency_id" readonly="1" column_invisible="1" style="display: none !important;"  />
+                      
+                    </group>
+                  </sheet>
+                </form>
+              </field>
+             <group col="5">
+                  <group colspan="4"/>
+                  <group class="oe_right">
+                      <span class="o_form_label" style="font-weight:bold;">
+                        Tổng thanh toán:
+                      </span>
+                      <field name="total_amount"
+                           
+                            readonly="1"
+                            nolabel="1"
+                            class="text-end"
+                            style="font-weight:bold; text-align:right;display: block;"/>
+                      <field name="currency_id" readonly="1" invisible="1" style="display: none !important;"/>
+                  </group>
+              </group>
+            </page>
+            <page string="Bảng thanh toán" name="payment_table">
+              <div class="oe_button_box" name="button_box">
+                <button name="action_export_excel" string="Xuất Excel" type="object" class="oe_stat_button" icon="fa-file-excel-o"/>
+              </div>
+              <field name="summary_html" nolabel="1"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_hr_overtime_department_batch_search" model="ir.ui.view">
+    <field name="name">hr.overtime.department.batch.search</field>
+    <field name="model">hr.overtime.department.batch</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <!-- <field name="company_id"/> -->
+        <field name="department_ids"/>
+        <field name="payroll_period_ids"/>
+        <field name="payroll_year"/>
+        <field name="calc_type"/>
+        <field name="film_name"/>
+        <filter string="Nháp" name="draft" domain="[('state', '=', 'draft')]"/>
+        <filter string="Xác nhận" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+        <filter string="Đã vào lương" name="posted" domain="[('state', '=', 'posted')]"/>
+        <group expand="0" string="Nhóm">
+          <!-- <filter string="Theo Công ty" name="group_company" context="{'group_by': 'company_id'}"/> -->
+          <filter string="Theo Phòng ban" name="group_department" context="{'group_by': 'department_ids'}"/>
+          <filter string="Theo Tháng" name="group_period" context="{'group_by': 'payroll_period_ids'}"/>
+          <filter string="Theo Năm" name="group_year" context="{'group_by': 'payroll_year'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_hr_overtime_department_batch" model="ir.actions.act_window">
+    <field name="name">Bảng ngoài giờ, trực cho phòng ban</field>
+    <field name="res_model">hr.overtime.department.batch</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('calc_type', 'in', ['he_so_gio', 'he_so_m', 'he_so_phim'])]</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Tạo bảng ngoài giờ, trực mới
+      </p>
+      <p>
+        Tạo bảng ngoài giờ, trực cho phòng ban với thông tin chi tiết nhân viên.
+      </p>
+    </field>
+  </record>
+
+  <!-- Form view riêng cho phòng thể thao -->
+  <record id="view_hr_overtime_department_batch_sport_form" model="ir.ui.view">
+    <field name="name">hr.overtime.department.batch.sport.form</field>
+    <field name="model">hr.overtime.department.batch</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_confirm" string="Xác nhận" type="object"
+            class="btn-primary"
+            invisible="state != 'draft'"/>
+          <button name="action_post" string="Vào lương" type="object"
+            class="btn-success"
+            invisible="state != 'confirmed'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,posted"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <!-- <field name="company_id"/> -->
+              <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            
+              <field name="payroll_year"/>
+              <field name="payroll_period_ids" widget="many2many_tags"/>
+              <field name="calc_type" invisible="1"/>
+              <field name="total_amount" widget="monetary" readonly="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Nhập chi tiết nhân viên" name="input_lines">
+              <style>
+                .o_list_table tbody tr td .o_input_dropdown,
+                .o_list_table tbody tr td .ui-autocomplete,
+                .o_list_table tbody tr td .o_input,
+                .o_list_table tbody tr td .o_field_many2one {
+                  z-index: 99999 !important;
+                  position: relative;
+                }
+                .o_list_table tbody tr.editing {
+                  z-index: 10000 !important;
+                  position: relative;
+                }
+                .o_list_table tbody tr.editing td {
+                  background-color: white;
+                  position: relative;
+                  z-index: 10000 !important;
+                }
+                .o_list_table tbody tr.editing td .o_input_dropdown,
+                .o_list_table tbody tr.editing td .ui-autocomplete {
+                  z-index: 99999 !important;
+                  position: absolute !important;
+                }
+                .o_list_view .o_list_table {
+                  overflow: visible !important;
+                }
+                .o_list_view .table-responsive {
+                  overflow: visible !important;
+                }
+                .o_list_view {
+                  overflow: visible !important;
+                }
+              </style>
+              <field name="line_sport_ids" nolabel="1" context="{'default_batch_id': id}">
+                <list editable="bottom" create="1" delete="1" options="{'column_invisible': []}">
+                  <field name="employee_id" domain="[('department_id', 'in', parent.department_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                  <field name="job_id" readonly="1"/>
+                  <field name="program_id" options="{'no_open': True}"/>
+                  <field name="role_id" options="{'no_open': True}"/>
+                  <field name="day_type_id" options="{'no_open': True}"/>
+                  <field name="value"/>
+                  <field name="hourly_wage" readonly="1"/>
+                  <field name="amount" readonly="1"/>
+                  <field name="currency_id" readonly="1" column_invisible="1"/>
+                </list>
+              </field>
+              <group col="5">
+                  <group colspan="4"/>
+                  <group class="oe_right">
+                      <span class="o_form_label" style="font-weight:bold;">
+                        Tổng thanh toán:
+                      </span>
+                      <field name="total_amount"
+                            widget="monetary"
+                            readonly="1"
+                            nolabel="1"
+                            class="oe_inline"
+                            style="font-weight:bold; text-align:right;display: block;"/>
+                      <field name="currency_id" readonly="1" invisible="1"/>
+                  </group>
+              </group>
+            </page>
+            <page string="Bảng thanh toán" name="payment_table">
+              <div class="oe_button_box" name="button_box">
+                <button name="action_export_excel" string="Xuất Excel" type="object" class="oe_stat_button" icon="fa-file-excel-o"/>
+              </div>
+              <field name="summary_html" nolabel="1"/>
+            </page>
+          </notebook>
+        </sheet>
+        <!-- <div class="alert alert-info" role="alert" style="margin-top: 10px;">
+          <small><i class="fa fa-info-circle"></i> <strong>Mẹo:</strong> Bạn có thể lưu các giá trị hiện tại làm mặc định bằng cách click menu ⋮ (More) ở góc trên bên phải → "Save as Default"</small>
+        </div> -->
+      </form>
+    </field>
+  </record>
+
+  <record id="action_hr_overtime_department_batch_sport" model="ir.actions.act_window">
+    <field name="name">Bảng ngoài giờ, trực cho phòng ban (Phòng thể thao)</field>
+    <field name="res_model">hr.overtime.department.batch</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_hr_overtime_department_batch_tree')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_hr_overtime_department_batch_sport_form')})]"/>
+    <field name="domain">[('calc_type', '=', 'he_so_thethao')]</field>
+    <field name="context">{'default_calc_type': 'he_so_thethao'}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Tạo bảng ngoài giờ, trực cho phòng thể thao
+      </p>
+      <p>
+        Tạo bảng ngoài giờ, trực cho phòng thể thao với thông tin chi tiết nhân viên theo chương trình và vai trò.
+      </p>
+    </field>
+  </record>
+
+  <!-- Tree view cho line thể thao -->
+  <record id="view_hr_overtime_department_batch_line_sport_tree" model="ir.ui.view">
+    <field name="name">hr.overtime.department.batch.line.sport.tree</field>
+    <field name="model">hr.overtime.department.batch.line.sport</field>
+    <field name="arch" type="xml">
+      <list editable="bottom" create="1" delete="1">
+        <field name="employee_id" domain="[('department_id', 'in', parent.department_ids)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="job_id" readonly="1"/>
+        <field name="program_id" options="{'no_open': True}"/>
+        <field name="role_id" options="{'no_open': True}"/>
+        <field name="day_type_id" options="{'no_open': True}"/>
+        <field name="value"/>
+        <field name="hourly_wage" readonly="1"/>
+        <field name="amount" readonly="1"/>
+        <field name="currency_id" readonly="1" column_invisible="1"/>
+      </list>
+    </field>
+  </record>
+</odoo>
+
