@@ -55,7 +55,7 @@ class HrSeniorityReportWizard(models.TransientModel):
         ws.title = "Báo cáo Thâm niên"
 
         header_font = Font(bold=True, size=12)
-        header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+        header_fill = PatternFill(start_color="#FFFFF0", end_color="#FFFFF0", fill_type="solid")
         header_font_white = Font(bold=True, size=11, color="FFFFFF")
         center_align = Alignment(horizontal='center', vertical='center', wrap_text=True)
         left_align = Alignment(horizontal='left', vertical='center', wrap_text=True)
@@ -66,16 +66,28 @@ class HrSeniorityReportWizard(models.TransientModel):
             bottom=Side(style='thin')
         )
 
-        ws.merge_cells('A1:L1')
-        ws['A1'] = "BÁO CÁO THÂM NIÊN CÔNG TÁC"
-        ws['A1'].font = Font(bold=True, size=16)
+        ws.merge_cells('A1:D1')
+        ws['A1'] = "CÔNG TY TNHH TRUYỀN HÌNH CÁP SÀI GÒN TOURIST"
+        ws['A1'].font = Font(bold=True, size=14)
         ws['A1'].alignment = center_align
 
-        ws.merge_cells('A2:L2')
-        ws['A2'] = f"Ngày báo cáo: {self.date_report.strftime('%d/%m/%Y')}"
+        ws.merge_cells('A2:D2')
+        ws['A2'] = "31-33 Đinh Công Tráng, P. Tân Định, Q.1. TP. Hồ Chí Minh"
+        ws['A2'].font = Font(bold=True, size=14)
         ws['A2'].alignment = center_align
 
-        headers = [
+
+        ws.merge_cells('A3:L3')
+        ws['A3'] = "BÁO CÁO THÂM NIÊN CÔNG TÁC"
+        ws['A3'].font = Font(bold=True, size=16)
+        ws['A3'].alignment = center_align
+
+        ws.merge_cells('A4:L4')
+        ws['A4'] = f"Ngày báo cáo: {self.date_report.strftime('%d/%m/%Y')}"
+        ws['A4'].alignment = center_align
+
+        # Header dòng 1 (các cột merge 2 dòng, trừ Thâm niên)
+        headers_row1 = [
             'STT',
             'Mã bộ phận',
             'Tên bộ phận',
@@ -84,26 +96,60 @@ class HrSeniorityReportWizard(models.TransientModel):
             'Chức danh chuyên môn',
             'Giới tính',
             'Ngày sinh',
-            'Thâm niên (Năm)',
-            'Thâm niên (Tháng)',
-            'Thâm niên (Ngày)',
+            'Thâm niên',  # Sẽ merge 3 cột
             'Ghi chú',
         ]
+        
+        # Header dòng 2 (chỉ có các cột con của Thâm niên)
+        headers_row2_seniority = ['Năm', 'Tháng', 'Ngày']
 
-        header_row = 4
-        for col, header in enumerate(headers, 1):
-            cell = ws.cell(row=header_row, column=col, value=header)
-            cell.font = header_font_white
+        header_row1 = 6
+        header_row2 = 7
+        
+        # Cột 1-8: STT đến Ngày sinh - merge 2 dòng
+        for col in range(1, 9):
+            ws.merge_cells(start_row=header_row1, start_column=col, end_row=header_row2, end_column=col)
+            cell = ws.cell(row=header_row1, column=col, value=headers_row1[col - 1])
+            cell.font = header_font
             cell.fill = header_fill
             cell.alignment = center_align
             cell.border = thin_border
+            # Border cho ô merge phía dưới
+            ws.cell(row=header_row2, column=col).border = thin_border
+        
+        # Cột 9-11: Thâm niên - merge 3 cột trên dòng 1
+        ws.merge_cells(start_row=header_row1, start_column=9, end_row=header_row1, end_column=11)
+        cell = ws.cell(row=header_row1, column=9, value='Thâm niên')
+        cell.font = header_font
+        cell.fill = header_fill
+        cell.alignment = center_align
+        cell.border = thin_border
+        ws.cell(row=header_row1, column=10).border = thin_border
+        ws.cell(row=header_row1, column=11).border = thin_border
+        
+        # Dòng 2: Năm, Tháng, Ngày
+        for idx, sub_header in enumerate(headers_row2_seniority):
+            cell = ws.cell(row=header_row2, column=9 + idx, value=sub_header)
+            cell.font = header_font
+            cell.fill = header_fill
+            cell.alignment = center_align
+            cell.border = thin_border
+        
+        # Cột 12: Ghi chú - merge 2 dòng
+        ws.merge_cells(start_row=header_row1, start_column=12, end_row=header_row2, end_column=12)
+        cell = ws.cell(row=header_row1, column=12, value='Ghi chú')
+        cell.font = header_font
+        cell.fill = header_fill
+        cell.alignment = center_align
+        cell.border = thin_border
+        ws.cell(row=header_row2, column=12).border = thin_border
 
-        col_widths = [6, 12, 25, 15, 30, 25, 10, 15, 12, 12, 12, 20]
+        col_widths = [6, 12, 25, 15, 30, 25, 10, 15, 8, 8, 8, 20]
         for i, width in enumerate(col_widths, 1):
             ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = width
 
         report_date = self.date_report
-        row = header_row + 1
+        row = header_row2 + 1
         for idx, emp in enumerate(employees, 1):
             start_date = emp.first_contract_date
             if start_date:
@@ -119,7 +165,7 @@ class HrSeniorityReportWizard(models.TransientModel):
 
             dept_code = ''
             if emp.department_id:
-                dept_code = getattr(emp.department_id, 'code', '') or ''
+                dept_code = getattr(emp.department_id, 'x_department_code', '') or ''
 
             emp_code = getattr(emp, 'x_manhanvien', '') or getattr(emp, 'barcode', '') or ''
 
