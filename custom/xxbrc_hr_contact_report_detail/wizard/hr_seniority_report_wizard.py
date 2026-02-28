@@ -54,9 +54,11 @@ class HrSeniorityReportWizard(models.TransientModel):
         ws = wb.active
         ws.title = "Báo cáo Thâm niên"
 
-        header_font = Font(bold=True, size=12)
-        header_fill = PatternFill(start_color="#FFFFF0", end_color="#FFFFF0", fill_type="solid")
-        header_font_white = Font(bold=True, size=11, color="FFFFFF")
+        # Font Times New Roman cho toàn bộ file
+        font_name = 'Times New Roman'
+        header_font = Font(name=font_name, bold=True, size=12)
+        header_fill = PatternFill(start_color="FFFFF0", end_color="FFFFF0", fill_type="solid")
+        normal_font = Font(name=font_name, size=11)
         center_align = Alignment(horizontal='center', vertical='center', wrap_text=True)
         left_align = Alignment(horizontal='left', vertical='center', wrap_text=True)
         thin_border = Border(
@@ -68,22 +70,22 @@ class HrSeniorityReportWizard(models.TransientModel):
 
         ws.merge_cells('A1:D1')
         ws['A1'] = "CÔNG TY TNHH TRUYỀN HÌNH CÁP SÀI GÒN TOURIST"
-        ws['A1'].font = Font(bold=True, size=14)
-        ws['A1'].alignment = center_align
+        ws['A1'].font = Font(name=font_name, bold=False, size=11)
+        ws['A1'].alignment = left_align
 
         ws.merge_cells('A2:D2')
         ws['A2'] = "31-33 Đinh Công Tráng, P. Tân Định, Q.1. TP. Hồ Chí Minh"
-        ws['A2'].font = Font(bold=True, size=14)
-        ws['A2'].alignment = center_align
-
+        ws['A2'].font = Font(name=font_name, bold=False, size=11)
+        ws['A2'].alignment = left_align
 
         ws.merge_cells('A3:L3')
         ws['A3'] = "BÁO CÁO THÂM NIÊN CÔNG TÁC"
-        ws['A3'].font = Font(bold=True, size=16)
+        ws['A3'].font = Font(name=font_name, bold=True, size=16)
         ws['A3'].alignment = center_align
 
         ws.merge_cells('A4:L4')
         ws['A4'] = f"Ngày báo cáo: {self.date_report.strftime('%d/%m/%Y')}"
+        ws['A4'].font = Font(name=font_name, size=11)
         ws['A4'].alignment = center_align
 
         # Header dòng 1 (các cột merge 2 dòng, trừ Thâm niên)
@@ -186,6 +188,7 @@ class HrSeniorityReportWizard(models.TransientModel):
 
             for col, value in enumerate(data, 1):
                 cell = ws.cell(row=row, column=col, value=value)
+                cell.font = normal_font
                 cell.border = thin_border
                 if col in [1, 7, 9, 10, 11]:
                     cell.alignment = center_align
@@ -194,7 +197,8 @@ class HrSeniorityReportWizard(models.TransientModel):
 
             row += 1
 
-        ws.cell(row=row + 1, column=1, value=f"Tổng số nhân viên: {len(employees)}")
+        total_cell = ws.cell(row=row + 1, column=1, value=f"Tổng số nhân viên: {len(employees)}")
+        total_cell.font = Font(name=font_name, bold=True, size=11)
         ws.merge_cells(start_row=row + 1, start_column=1, end_row=row + 1, end_column=3)
 
         output = io.BytesIO()
