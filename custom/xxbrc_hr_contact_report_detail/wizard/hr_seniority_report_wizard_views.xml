@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form view cho wizard -->
+    <record id="hr_seniority_report_wizard_form" model="ir.ui.view">
+        <field name="name">hr.seniority.report.wizard.form</field>
+        <field name="model">hr.seniority.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất Báo cáo Thâm niên Công tác">
+                <group>
+                    <group>
+                        <field name="date_report"/>
+                        <field name="include_inactive"/>
+                    </group>
+                    <group>
+                        <field name="department_ids" widget="many2many_tags" 
+                            options="{'no_create': True}"
+                            placeholder="Để trống để lấy tất cả bộ phận"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_export_excel" type="object" 
+                        string="Xuất Excel" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action mở wizard -->
+    <record id="action_hr_seniority_report_wizard" model="ir.actions.act_window">
+        <field name="name">Xuất Báo cáo Thâm niên Công tác</field>
+        <field name="res_model">hr.seniority.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree view hiển thị thâm niên trên danh sách nhân viên -->
+    <record id="view_employee_tree_seniority" model="ir.ui.view">
+        <field name="name">hr.employee.tree.seniority</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="seniority_display" string="Thâm niên" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Form view bổ sung thâm niên -->
+    <record id="view_employee_form_seniority" model="ir.ui.view">
+        <field name="name">hr.employee.form.seniority</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='first_contract_date']" position="after">
+                <field name="seniority_display" string="Thâm niên công tác" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action mở báo cáo thâm niên -->
+    <record id="action_hr_seniority_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo Thâm niên Công tác</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <!-- Menu Báo cáo trong module Nhân sự -->
+    <menuitem id="menu_hr_report_seniority_root"
+        name="Báo cáo Thống kê Chi tiết"
+        parent="hr.menu_hr_root"
+        sequence="50"/>
+
+    <menuitem id="menu_hr_seniority_report"
+        name="Báo cáo Thâm niên Công tác"
+        parent="menu_hr_report_seniority_root"
+        action="action_hr_seniority_report_wizard"
+        sequence="10"/>
+
+</odoo>
